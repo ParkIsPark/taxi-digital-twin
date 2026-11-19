@@ -1,0 +1,16 @@
+event,call_id,request_minute,event_minute,origin,destination,passengers,taxi,day_type,seed
+requested,1,426.654,426.658,C1,C1,1,,weekday,1907
+assigned,1,426.654,426.658,C1,C1,1,Taxi 02,weekday,1907
+requested,2,451.429,451.437,C3,C1,1,,weekday,1907
+assigned,2,451.429,451.437,C3,C1,1,Taxi 03,weekday,1907
+picked_up,2,451.429,456.967,C3,C1,1,Taxi 03,weekday,1907
+requested,3,502.556,502.559,B3,B1,1,,weekday,1907
+assigned,3,502.556,502.559,B3,B1,1,Taxi 01,weekday,1907
+requested,4,542.655,542.658,C2,B2,1,,weekday,1907
+requested,5,560.435,560.442,C3,A3,1,,weekday,1907
+requested,6,564.717,564.724,A1,B2,1,,weekday,1907
+requested,7,571.441,571.455,B3,C1,3,,weekday,1907
+requested,8,597.907,597.911,B2,C3,1,,weekday,1907
+picked_up,1,426.654,608.514,C1,C1,1,Taxi 02,weekday,1907
+dropped_off,2,451.429,622.785,C3,C1,1,Taxi 03,weekday,1907
+assigned,4,542.655,622.785,C2,B2,1,Taxi 03,weekday,1907

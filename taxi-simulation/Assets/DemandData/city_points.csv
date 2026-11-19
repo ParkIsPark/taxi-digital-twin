@@ -1,0 +1,10 @@
+point_id,tlc_zone_id,neighborhood,street_z,stop_x,stop_z,spawn_x,spawn_z
+A1,143,Lincoln Square West,72,-154,81,-154,86
+A2,142,Lincoln Square East,72,0,81,0,87
+A3,237,Upper East Side South,72,154,81,154,86
+B1,246,West Chelsea/Hudson Yards,-74,-154,-62,-154,-57
+B2,161,Midtown Center,-74,0,-63,0,-58
+B3,162,Midtown East,-74,154,-62,154,-54
+C1,68,East Chelsea,-200,-154,-196.6,-154,-192
+C2,90,Flatiron,-200,0,-196.6,0,-192
+C3,107,Gramercy,-200,154,-196.6,154,-192

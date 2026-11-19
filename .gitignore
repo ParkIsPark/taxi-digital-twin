@@ -1,0 +1,24 @@
+/.codex-attachments/
+/docs/index.bleve/
+/output/
+/Kakaomobility.zip
+/taxi-simulation/docs/
+/taxi-preprocessor/output/
+/taxi-preprocessor/tlc_output/
+/taxi-preprocessor/AI_검토_실험.md
+/taxi-preprocessor/과제_보고서_초안.md
+__pycache__/
+*.py[cod]
+/.venv/
+
+# Provided Codyssey assets restored from the distribution archive.
+/taxi-simulation/Assets/00_Model/
+/taxi-simulation/Assets/00_Model.meta
+/taxi-simulation/Assets/Map/
+/taxi-simulation/Assets/Map.meta
+/taxi-simulation/Assets/object/
+/taxi-simulation/Assets/object.meta
+/taxi-simulation/Assets/effect/
+/taxi-simulation/Assets/effect.meta
+/taxi-simulation/Assets/animation/
+/taxi-simulation/Assets/animation.meta

@@ -1,0 +1,251 @@
+{
+  "status": "passed",
+  "error": "",
+  "note": "The supplied clip is vehicle wheel animation, not a scooter clip. Sampling is separate from TaxiCity's scripted movement.",
+  "clip": {
+    "path": "Assets/animation/carwheel_move_1.anim",
+    "guid": "2b39acbfb613f9b41bab7d68e24a09a4"
+  },
+  "clipLengthSeconds": 0.6666666865348816,
+  "coursePrefab": {
+    "path": "Assets/effect/Kakao_MapSetting.prefab",
+    "guid": "25682507a38774048a7f835dfdca3653"
+  },
+  "vehiclePrefab": {
+    "path": "Assets/object/obs_car_2.prefab",
+    "guid": "de1bb4c23250d9248824c4c279a07413"
+  },
+  "vehicleAnimationRoot": "obs_car_2",
+  "candidatePrefabCount": 4,
+  "candidatePrefabsInspected": 3,
+  "rotationBindings": [
+    {
+      "path": "Sportage_Wheel_L_01",
+      "property": "m_LocalRotation.w",
+      "type": "UnityEngine.Transform",
+      "resolvedTransform": "obs_car_2/Sportage_Wheel_L_01"
+    },
+    {
+      "path": "Sportage_Wheel_L_01",
+      "property": "m_LocalRotation.x",
+      "type": "UnityEngine.Transform",
+      "resolvedTransform": "obs_car_2/Sportage_Wheel_L_01"
+    },
+    {
+      "path": "Sportage_Wheel_L_01",
+      "property": "m_LocalRotation.y",
+      "type": "UnityEngine.Transform",
+      "resolvedTransform": "obs_car_2/Sportage_Wheel_L_01"
+    },
+    {
+      "path": "Sportage_Wheel_L_01",
+      "property": "m_LocalRotation.z",
+      "type": "UnityEngine.Transform",
+      "resolvedTransform": "obs_car_2/Sportage_Wheel_L_01"
+    },
+    {
+      "path": "Sportage_Wheel_L_02",
+      "property": "m_LocalRotation.w",
+      "type": "UnityEngine.Transform",
+      "resolvedTransform": "obs_car_2/Sportage_Wheel_L_02"
+    },
+    {
+      "path": "Sportage_Wheel_L_02",
+      "property": "m_LocalRotation.x",
+      "type": "UnityEngine.Transform",
+      "resolvedTransform": "obs_car_2/Sportage_Wheel_L_02"
+    },
+    {
+      "path": "Sportage_Wheel_L_02",
+      "property": "m_LocalRotation.y",
+      "type": "UnityEngine.Transform",
+      "resolvedTransform": "obs_car_2/Sportage_Wheel_L_02"
+    },
+    {
+      "path": "Sportage_Wheel_L_02",
+      "property": "m_LocalRotation.z",
+      "type": "UnityEngine.Transform",
+      "resolvedTransform": "obs_car_2/Sportage_Wheel_L_02"
+    },
+    {
+      "path": "Sportage_Wheel_R_01",
+      "property": "m_LocalRotation.w",
+      "type": "UnityEngine.Transform",
+      "resolvedTransform": "obs_car_2/Sportage_Wheel_R_01"
+    },
+    {
+      "path": "Sportage_Wheel_R_01",
+      "property": "m_LocalRotation.x",
+      "type": "UnityEngine.Transform",
+      "resolvedTransform": "obs_car_2/Sportage_Wheel_R_01"
+    },
+    {
+      "path": "Sportage_Wheel_R_01",
+      "property": "m_LocalRotation.y",
+      "type": "UnityEngine.Transform",
+      "resolvedTransform": "obs_car_2/Sportage_Wheel_R_01"
+    },
+    {
+      "path": "Sportage_Wheel_R_01",
+      "property": "m_LocalRotation.z",
+      "type": "UnityEngine.Transform",
+      "resolvedTransform": "obs_car_2/Sportage_Wheel_R_01"
+    },
+    {
+      "path": "Sportage_Wheel_R_02",
+      "property": "m_LocalRotation.w",
+      "type": "UnityEngine.Transform",
+      "resolvedTransform": "obs_car_2/Sportage_Wheel_R_02"
+    },
+    {
+      "path": "Sportage_Wheel_R_02",
+      "property": "m_LocalRotation.x",
+      "type": "UnityEngine.Transform",
+      "resolvedTransform": "obs_car_2/Sportage_Wheel_R_02"
+    },
+    {
+      "path": "Sportage_Wheel_R_02",
+      "property": "m_LocalRotation.y",
+      "type": "UnityEngine.Transform",
+      "resolvedTransform": "obs_car_2/Sportage_Wheel_R_02"
+    },
+    {
+      "path": "Sportage_Wheel_R_02",
+      "property": "m_LocalRotation.z",
+      "type": "UnityEngine.Transform",
+      "resolvedTransform": "obs_car_2/Sportage_Wheel_R_02"
+    }
+  ],
+  "wheels": [
+    {
+      "bindingPath": "Sportage_Wheel_L_01",
+      "resolvedTransform": "obs_car_2/Sportage_Wheel_L_01",
+      "localRotationAt0": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "localRotationAt1": [
+        0.19495436549186707,
+        0.0,
+        0.0,
+        0.9808123707771301
+      ],
+      "angleDegrees": 22.48408317565918
+    },
+    {
+      "bindingPath": "Sportage_Wheel_L_02",
+      "resolvedTransform": "obs_car_2/Sportage_Wheel_L_02",
+      "localRotationAt0": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "localRotationAt1": [
+        0.19495436549186707,
+        0.0,
+        0.0,
+        0.9808123707771301
+      ],
+      "angleDegrees": 22.48408317565918
+    },
+    {
+      "bindingPath": "Sportage_Wheel_R_01",
+      "resolvedTransform": "obs_car_2/Sportage_Wheel_R_01",
+      "localRotationAt0": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "localRotationAt1": [
+        0.19495436549186707,
+        0.0,
+        0.0,
+        0.9808123707771301
+      ],
+      "angleDegrees": 22.48408317565918
+    },
+    {
+      "bindingPath": "Sportage_Wheel_R_02",
+      "resolvedTransform": "obs_car_2/Sportage_Wheel_R_02",
+      "localRotationAt0": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "localRotationAt1": [
+        0.19495436549186707,
+        0.0,
+        0.0,
+        0.9808123707771301
+      ],
+      "angleDegrees": 22.48408317565918
+    }
+  ],
+  "sampleTime0Seconds": 0.0,
+  "sampleTime1Seconds": 0.0416666679084301,
+  "volumes": [
+    {
+      "hierarchyPath": "Kakao_MapSetting/Global Volume",
+      "activeInHierarchy": true,
+      "enabled": true,
+      "isGlobal": true,
+      "prefabSource": {
+        "path": "Assets/effect/Kakao_MapSetting.prefab",
+        "guid": "25682507a38774048a7f835dfdca3653"
+      },
+      "profile": {
+        "path": "Assets/00_Model/02_Kakao/01_Scenes/02_Kakao/KakaoMobility_03.asset",
+        "guid": "4ce0866a980a5154d87bf49a85760773"
+      },
+      "profileComponents": [
+        "UnityEngine.Rendering.HighDefinition.PhysicallyBasedSky",
+        "UnityEngine.Rendering.HighDefinition.Exposure",
+        "UnityEngine.Rendering.HighDefinition.Bloom",
+        "UnityEngine.Rendering.HighDefinition.Fog",
+        "UnityEngine.Rendering.HighDefinition.Tonemapping",
+        "UnityEngine.Rendering.HighDefinition.ShadowsMidtonesHighlights",
+        "UnityEngine.Rendering.HighDefinition.VolumetricClouds",
+        "UnityEngine.Rendering.HighDefinition.IndirectLightingController",
+        "UnityEngine.Rendering.HighDefinition.HDShadowSettings",
+        "UnityEngine.Rendering.HighDefinition.ScreenSpaceAmbientOcclusion",
+        "UnityEngine.Rendering.HighDefinition.GlobalIllumination",
+        "UnityEngine.Rendering.HighDefinition.VisualEnvironment",
+        "UnityEngine.Rendering.HighDefinition.Vignette",
+        "UnityEngine.Rendering.HighDefinition.ColorCurves",
+        "UnityEngine.Rendering.HighDefinition.ChromaticAberration",
+        "UnityEngine.Rendering.HighDefinition.LiftGammaGain",
+        "UnityEngine.Rendering.HighDefinition.WhiteBalance",
+        "UnityEngine.Rendering.HighDefinition.CloudLayer",
+        "UnityEngine.Rendering.HighDefinition.MicroShadowing"
+      ]
+    }
+  ],
+  "courseLightsAndProbes": [
+    {
+      "hierarchyPath": "Kakao_MapSetting/Directional Light (1)",
+      "type": "UnityEngine.Light",
+      "activeInHierarchy": true,
+      "prefabSource": {
+        "path": "Assets/effect/Kakao_MapSetting.prefab",
+        "guid": "25682507a38774048a7f835dfdca3653"
+      }
+    },
+    {
+      "hierarchyPath": "Kakao_MapSetting/Reflection Probe (9)",
+      "type": "UnityEngine.ReflectionProbe",
+      "activeInHierarchy": true,
+      "prefabSource": {
+        "path": "Assets/effect/Kakao_MapSetting.prefab",
+        "guid": "25682507a38774048a7f835dfdca3653"
+      }
+    }
+  ],
+  "image0": "C:\\Users\\kk409\\Documents\\Konkuk\\3-2\\전심프\\output\\sdlc\\loop19\\m1\\course-assets\\wheel_sample_0.png",
+  "image1": "C:\\Users\\kk409\\Documents\\Konkuk\\3-2\\전심프\\output\\sdlc\\loop19\\m1\\course-assets\\wheel_sample_1.png",
+  "imageStatus": "captured using the existing StandardRequest/RenderTexture method; images are optional visual context"
+}

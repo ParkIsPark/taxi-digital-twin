@@ -1,0 +1,1 @@
+{"rows": 5184, "weather_present": 2592, "traffic_speed_present": 4968, "pre_issuance_key_lags": true, "missing_flags_follow_values": true, "rejects_duplicate_hourly_key": true, "rejects_explicit_tz_offset": true, "permit_features_in_table": false}

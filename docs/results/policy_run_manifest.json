@@ -1,0 +1,122 @@
+{
+  "kind": "retained verification output",
+  "unity_editor": "6000.3.27f1",
+  "runs": {
+    "baseline": {
+      "run": {
+        "mode": "baseline",
+        "seed": "1907",
+        "sample_fraction": "0.002",
+        "start_minute": "420",
+        "end_minute": "1350",
+        "scheduled_calls": "24",
+        "spawned_calls": "24",
+        "completed_trips": "3",
+        "sim_date": "2025-01-27",
+        "session_id": "0fbdb513619d4513a7d8a1cd87922a82",
+        "observations_sha256": "2917ccb663cac3cdcde1fba19ada6b97352ba0697dd2d8b450137f40cae04aea"
+      },
+      "ticks": 1620,
+      "predictions": 9720,
+      "predictions_sha256": "7eb0597a4fa1f36e8bd0fe75df86753de1aaab81fe1437e260db29b39b860fba"
+    },
+    "policy": {
+      "run": {
+        "mode": "policy",
+        "seed": "1907",
+        "sample_fraction": "0.002",
+        "start_minute": "420",
+        "end_minute": "1350",
+        "scheduled_calls": "24",
+        "spawned_calls": "24",
+        "completed_trips": "2",
+        "sim_date": "2025-01-27",
+        "session_id": "0fbdb513619d4513a7d8a1cd87922a82",
+        "observations_sha256": "2917ccb663cac3cdcde1fba19ada6b97352ba0697dd2d8b450137f40cae04aea"
+      },
+      "ticks": 1620,
+      "predictions": 9720,
+      "predictions_sha256": "7eb0597a4fa1f36e8bd0fe75df86753de1aaab81fe1437e260db29b39b860fba"
+    }
+  },
+  "scenario_clock": "synthetic weekday",
+  "source_settings": {
+    "selected_model": "hgb_poisson_15",
+    "selection_metric": "overall validation MAE",
+    "validation_mae": {
+      "hgb_poisson_15": 0.07690524967385394,
+      "hgb_poisson_31": 0.0777686705072944
+    },
+    "tie_break_order": [
+      "hgb_poisson_15",
+      "hgb_poisson_31"
+    ],
+    "candidate_configurations": {
+      "hgb_poisson_15": {
+        "loss": "poisson",
+        "max_leaf_nodes": 15,
+        "max_iter": 100,
+        "early_stopping": false,
+        "random_state": 42
+      },
+      "hgb_poisson_31": {
+        "loss": "poisson",
+        "max_leaf_nodes": 31,
+        "max_iter": 120,
+        "early_stopping": false,
+        "random_state": 42
+      }
+    },
+    "features": [
+      "last_observed",
+      "same_week",
+      "horizon_minutes",
+      "target_hour",
+      "target_day_of_week",
+      "target_day_of_month",
+      "target_month",
+      "target_minute_sin",
+      "target_minute_cos",
+      "point_A1",
+      "point_A2",
+      "point_A3",
+      "point_B1",
+      "point_B2",
+      "point_B3",
+      "point_C1",
+      "point_C2",
+      "point_C3"
+    ],
+    "validation_start": "2025-01-22T00:00:00",
+    "test_start": "2025-01-27T00:00:00",
+    "sim_date": "2025-01-27",
+    "sample_fraction": 0.002,
+    "seed": 1907,
+    "historical_original_volume": 1277968,
+    "historical_scaled_volume": 2574,
+    "train_scaled_target_volume": 12104,
+    "validation_scaled_target_volume": 3323,
+    "session_id": "0fbdb513619d4513a7d8a1cd87922a82",
+    "observations_sha256": "2917ccb663cac3cdcde1fba19ada6b97352ba0697dd2d8b450137f40cae04aea"
+  },
+  "zone_tick_supply_rows_changed": 78,
+  "policy_repositions": [
+    {
+      "event": "started",
+      "decision_minute": "425",
+      "event_minute": "425.000",
+      "taxi": "Taxi 01",
+      "origin": "A1",
+      "destination": "C1"
+    },
+    {
+      "event": "arrived",
+      "decision_minute": "425",
+      "event_minute": "743.334",
+      "taxi": "Taxi 01",
+      "origin": "A1",
+      "destination": "C1"
+    }
+  ],
+  "comparison_sha256": "9654075b0f8cb8959b567fb9297dc745493b7f407b3ac257861ee0ea9a060123"
+}

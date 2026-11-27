@@ -1,0 +1,69 @@
+{
+  "archive_name": "Kakaomobility.zip",
+  "checked_restored_paths": 703,
+  "all_archive_unitypackages": [
+    "Kakaomobility/Modeling/animation/carwheel_move.unitypackage",
+    "Kakaomobility/Modeling/animation/kickboard_fall.unitypackage",
+    "Kakaomobility/Modeling/effect/MapSetting_2.unitypackage",
+    "Kakaomobility/Modeling/map/street_main.unitypackage",
+    "Kakaomobility/Modeling/object/car_taxi.unitypackage",
+    "Kakaomobility/Modeling/object/obs_car_1.unitypackage",
+    "Kakaomobility/Modeling/object/obs_car_2.unitypackage",
+    "Kakaomobility/Modeling/object/obs_kickboard.unitypackage"
+  ],
+  "matching_course_assets_direct_scene_guid_references": {
+    "TaxiCity": {
+      "Assets/Map/street_main_1.prefab": {
+        "guid": "f8ba4c29a49e99240b25b57f7b21ae0d",
+        "archive_package": "map/street_main"
+      },
+      "Assets/object/car_taxi_1.prefab": {
+        "guid": "1f12fb69f2953934999501002643d8e8",
+        "archive_package": "object/car_taxi"
+      },
+      "Assets/object/obs_car_1.prefab": {
+        "guid": "ad7918253be5c7c46a19aeab2a6c9f73",
+        "archive_package": "object/obs_car_1"
+      },
+      "Assets/object/obs_car_2.prefab": {
+        "guid": "de1bb4c23250d9248824c4c279a07413",
+        "archive_package": "object/obs_car_2"
+      }
+    },
+    "TaxiDemandCity": {
+      "Assets/Map/street_main_1.prefab": {
+        "guid": "f8ba4c29a49e99240b25b57f7b21ae0d",
+        "archive_package": "map/street_main"
+      },
+      "Assets/object/car_taxi_1.prefab": {
+        "guid": "1f12fb69f2953934999501002643d8e8",
+        "archive_package": "object/car_taxi"
+      },
+      "Assets/object/obs_car_1.prefab": {
+        "guid": "ad7918253be5c7c46a19aeab2a6c9f73",
+        "archive_package": "object/obs_car_1"
+      },
+      "Assets/object/obs_car_2.prefab": {
+        "guid": "de1bb4c23250d9248824c4c279a07413",
+        "archive_package": "object/obs_car_2"
+      }
+    }
+  },
+  "animations_in_restored_packages": {
+    "Assets/animation/carwheel_move_1.anim": {
+      "guid": "2b39acbfb613f9b41bab7d68e24a09a4",
+      "archive_package": "animation/carwheel_move"
+    },
+    "Assets/animation/kickboard_fall_1.anim": {
+      "guid": "2654097b58c7715458d0fc4113626fb4",
+      "archive_package": "animation/kickboard_fall"
+    }
+  },
+  "effects_in_restored_packages": {
+    "Assets/effect/Kakao_MapSetting.prefab": {
+      "guid": "25682507a38774048a7f835dfdca3653",
+      "archive_package": "effect/MapSetting_2"
+    }
+  },
+  "scope": "Serialized direct scene GUID references plus restored package GUIDs. Transitive Animator or visual appearance are separate evidence."
+}

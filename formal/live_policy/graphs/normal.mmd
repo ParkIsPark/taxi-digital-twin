@@ -1,0 +1,18 @@
+---
+title: "Live policy"
+---
+stateDiagram-v2
+  s0: Choose inputs
+  s1: Inputs selected
+  s2: Input rejected
+  s3: Forecast ready: completed
+  s4: Stale response declined
+  s5: Current response: no repositioning
+  s6: Idle taxi repositioned
+  [*] --> s0
+  s0 --> s1: Choose inputs
+  s1 --> s3: Build completed forecast
+  s1 --> s2: Reject incomplete input
+  s3 --> s4: Decline stale response
+  s3 --> s5: Baseline mode or Passenger waiting or Busy taxi stays put
+  s3 --> s6: Reposition idle taxi

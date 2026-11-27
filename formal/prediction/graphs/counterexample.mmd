@@ -1,0 +1,29 @@
+---
+title: "발행 시점별 6개 예측 구간"
+---
+stateDiagram-v2
+  state "Legend" as legend {
+    lg0: Breaks AcceptedSameFold
+    lg1: Path to the AcceptedSameFold bug
+  }
+  class lg0 breaks
+  class lg1 bugPath
+  s0: 발행 시점 선택 대기
+  s1: 발행 시점 선택: 같은 분할에 모두 포함
+  s2: 발행 시점 선택: 분할 경계 통과
+  s3: 발행 시점 선택: 자료 범위 초과
+  s4: 같은 분할의 예측 승인
+  s5: 분할 경계를 넘은 예측 승인
+  s6: 예측 구간 거절
+  [*] --> s0
+  s0 --> s1: 발행 시점 선택: 같은 분할에 모두 포함
+  s0 --> s2: 발행 시점 선택: 분할 경계 통과
+  s0 --> s3: 발행 시점 선택: 자료 범위 초과
+  s1 --> s4: 같은 분할의 6개 구간 승인
+  s2 --> s5: 분할 경계를 넘는 구간을 실제로 승인
+  s3 --> s6: 자료 범위 초과 구간 거절
+  classDef breaks fill:#ffecee,stroke:#e72e3b,stroke-width:2.5px,color:#cd2834
+  class s0 bugPath
+  class s2 bugPath
+  class s5 breaks
+  class s5 bugPath

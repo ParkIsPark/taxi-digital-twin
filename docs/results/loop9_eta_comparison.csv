@@ -1,0 +1,5 @@
+date,run,n_requests,baseline_unpicked,policy_unpicked,baseline_cutoff_mean_wait_minutes,policy_cutoff_mean_wait_minutes,outcome,events_byte_equal,baseline_repeat_events_byte_equal,started,rejected,arrived,over30,cutoff,min_finite_rejected_eta_minutes
+2025-01-27,2025-01-27,21,17,17,425.722857,425.722857,tie,True,,0,46,0,0,0,83.5
+2025-01-28,2025-01-28,23,18,18,412.207913,412.207913,tie,True,,0,60,0,0,0,83.5
+2025-01-29,2025-01-29,24,19,19,424.982625,424.982625,tie,True,,0,45,0,0,0,83.5
+2025-01-27,2025-01-27-uncapped,21,17,19,425.722857,474.484810,baseline_win,False,True,2,0,2,2,0,

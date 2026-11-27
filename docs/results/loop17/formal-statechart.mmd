@@ -1,0 +1,18 @@
+---
+title: "Loop17 decision trace: OFF / ON (bounded)"
+---
+stateDiagram-v2
+  s0: ready
+  s1: first tick | blocked, no start | recorded
+  s2: first tick | allowed, start | recorded
+  s3: second tick | blocked, no start | recorded
+  s4: second tick | allowed, start | recorded
+  s5: second tick | allowed, no start | recorded
+  [*] --> s0
+  s0 --> s1: shared snapshot processed
+  s0 --> s2: shared snapshot processed
+  s1 --> s3: shared snapshot processed
+  s1 --> s4: shared snapshot processed
+  s2 --> s3: shared snapshot processed
+  s2 --> s5: shared snapshot processed
+  s2 --> s4: shared snapshot processed

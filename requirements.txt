@@ -1,0 +1,9 @@
+# Runtime dependencies used on Windows with Python 3.13.
+numpy==2.3.3
+pandas==2.3.2
+scikit-learn==1.7.2
+matplotlib==3.10.6
+pyarrow==26.0.0
+h3==4.5.1
+
+# Optional notebook UI: install jupyterlab separately (see README.md).

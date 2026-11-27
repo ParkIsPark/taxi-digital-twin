@@ -1,0 +1,84 @@
+{
+  "protocol": "loop19-v1",
+  "protocol_sha256": "1eb984eceb9e5863c30fc63af033a6a39011dcc49e046ac09736757ac21ad2e7",
+  "lock_sha256": "bfbcdf2fbedee67cc69d4d1b6ba71ada89526b22029f0916392ee97df2560bfc",
+  "selected_active_challenger": "Loop11/30",
+  "counts_sha256": "3cc661dbd6bbe319e8d20a793952aa7b90826f13db7abbf13e6d7a68a9502236",
+  "inputs": {
+    "2025-02-15": {
+      "calls_sha256": "0abc13b2b79cd92441ff7ccb34779cecd09f48dcaa8b90665da15d8127e479ad",
+      "frozen_e1_sha256": "3ec1f1bddbdad097c11bbf144c2fd28335f904d8d5621a7bd458445a3ad795ed"
+    },
+    "2025-02-16": {
+      "calls_sha256": "f0419abcf724388cdef64c0eff183239531db67ad9c2e9661512484d0559a1c1",
+      "frozen_e1_sha256": "a997bcc1b74d1d427469a949091e5537b0fd7b54b2eb140bea213cbd3177f0ab"
+    }
+  },
+  "numerical_policy": "Decimal arithmetic on the decimal strings written by compare() to comparison.csv; these values already contain comparator binary-float and input logging precision. No additional tolerance or rounding; waits are total scheduled-request-to-pickup or cutoff minutes; distance is simulation units.",
+  "daily_nonworse": {
+    "2025-02-15": true,
+    "2025-02-16": true
+  },
+  "pooled_strictly_better": true,
+  "pooled_cost_guard_passed": true,
+  "cost_guard_multiplier": "1.40",
+  "accepted": true,
+  "recommendation": "Loop11/30",
+  "criterion": "met",
+  "metrics": [
+    {
+      "scope": "2025-02-15",
+      "arm": "baseline",
+      "policy": "OFF",
+      "requested_calls": "21",
+      "unpicked_calls": "0",
+      "all_calls_wait_total_minutes": "373.111",
+      "nonrevenue_units": "12863.400373"
+    },
+    {
+      "scope": "2025-02-15",
+      "arm": "active",
+      "policy": "Loop11/30",
+      "requested_calls": "21",
+      "unpicked_calls": "0",
+      "all_calls_wait_total_minutes": "364.9649999999998",
+      "nonrevenue_units": "12611.177512"
+    },
+    {
+      "scope": "2025-02-16",
+      "arm": "baseline",
+      "policy": "OFF",
+      "requested_calls": "17",
+      "unpicked_calls": "0",
+      "all_calls_wait_total_minutes": "225.33400000000023",
+      "nonrevenue_units": "7732.403776"
+    },
+    {
+      "scope": "2025-02-16",
+      "arm": "active",
+      "policy": "Loop11/30",
+      "requested_calls": "17",
+      "unpicked_calls": "0",
+      "all_calls_wait_total_minutes": "225.33400000000023",
+      "nonrevenue_units": "7732.403776"
+    },
+    {
+      "scope": "pooled",
+      "arm": "baseline",
+      "policy": "OFF",
+      "requested_calls": "38",
+      "unpicked_calls": "0",
+      "all_calls_wait_total_minutes": "598.44500000000023",
+      "nonrevenue_units": "20595.804149"
+    },
+    {
+      "scope": "pooled",
+      "arm": "active",
+      "policy": "Loop11/30",
+      "requested_calls": "38",
+      "unpicked_calls": "0",
+      "all_calls_wait_total_minutes": "590.29900000000003",
+      "nonrevenue_units": "20343.581288"
+    }
+  ]
+}

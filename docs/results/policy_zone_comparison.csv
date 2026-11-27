@@ -1,0 +1,10 @@
+origin,baseline_requested_calls,policy_requested_calls,delta_requested_calls,baseline_picked_up_calls,policy_picked_up_calls,delta_picked_up_calls,baseline_unpicked_calls,policy_unpicked_calls,delta_unpicked_calls,baseline_all_calls_wait_mean_minutes,policy_all_calls_wait_mean_minutes,delta_all_calls_wait_mean_minutes
+A1,3,3,0,0,0,0,3,3,0,597.7003333333333,597.7003333333333,0.0
+A2,0,0,0,0,0,0,0,0,0,,,
+A3,3,3,0,0,0,0,3,3,0,464.90333333333336,464.90333333333336,0.0
+B1,3,3,0,0,0,0,3,3,0,332.06,332.06,0.0
+B2,3,3,0,0,0,0,3,3,0,451.11400000000003,451.11400000000003,0.0
+B3,2,2,0,1,1,0,1,1,0,650.918,703.8344999999999,52.91649999999993
+C1,3,3,0,1,1,0,2,2,0,225.94066666666666,225.94066666666666,0.0
+C2,2,2,0,1,1,0,1,1,0,536.4385,562.355,25.916500000000042
+C3,5,5,0,2,2,0,3,3,0,287.054,308.58720000000005,21.53320000000008

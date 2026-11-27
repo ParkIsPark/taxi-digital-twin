@@ -1,0 +1,38 @@
+---
+title: "배차 상태 (첫 번째 호출)"
+---
+stateDiagram-v2
+  state "Legend" as legend {
+    lg0: Breaks OneCallPerTaxi
+    lg1: Path to the OneCallPerTaxi bug
+  }
+  class lg0 breaks
+  class lg1 bugPath
+  s0: 호출 전
+  s1: 배차 대기
+  s2: 택시 배정
+  s3: 승차 진행
+  s4: 한 택시에 두 호출 배정
+  s5: 승객 탑승
+  s6: 하차 완료
+  [*] --> s0
+  s0 --> s1: 호출 접수
+  s1 --> s2: 택시 배정
+  s2 --> s2: 호출 접수
+  s2 --> s3: 승차 지점 도착
+  s2 --> s4: 운행 중인 택시에 다시 배정
+  s3 --> s5: 승차 완료
+  s3 --> s4: 운행 중인 택시에 다시 배정
+  s5 --> s6: 하차 후 빈 택시로 반환
+  s5 --> s4: 운행 중인 택시에 다시 배정
+  s4 --> s2: 하차로 중복 배정 해소
+  s4 --> s6: 하차로 중복 배정 해소
+  s4 --> s3: 하차로 중복 배정 해소
+  s6 --> s4: 운행 중인 택시에 다시 배정
+  s4 --> s5: 하차로 중복 배정 해소
+  classDef breaks fill:#ffecee,stroke:#e72e3b,stroke-width:2.5px,color:#cd2834
+  class s0 bugPath
+  class s1 bugPath
+  class s2 bugPath
+  class s4 breaks
+  class s4 bugPath

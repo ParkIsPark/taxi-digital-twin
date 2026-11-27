@@ -1,0 +1,1284 @@
+{
+  "candidate": {
+    "id": "regional-w0.2",
+    "rates": [
+      1.0407814559775068,
+      0.9886659496898089,
+      1.0055730158577236,
+      1.0336887423053098,
+      0.9921851605204037,
+      0.9560045411738016,
+      0.9886454330374289,
+      1.0050794475147806,
+      0.9645830286475381
+    ],
+    "w": 0.2
+  },
+  "code_sha256": "19578cfa089742a3c887e8ff4ef1f7fa99733d90a04d54a659b68d8ebea2b927",
+  "dependency_sha256": {
+    "module3_prediction/export_replay_forecasts.py": "85fb5befa9533f3ffb4b651f3aaac24f17bf09d6d81bfdcd561b7cfede665273",
+    "module3_prediction/loop7_features.py": "6ae756d0b7400ca3652d0a0d923b1b5267d2b8a844854723505264a376ba0e03",
+    "module3_prediction/train_transformer_loop7.py": "1232d9b2cc07e1a957e9e43e98890d3acac7134dcc8f0a462c3340c2d9daf242",
+    "scripts/prepare_loop16_counts.py": "8edd42b97f22a1ccf4e52e17ad8314f210ee88983c667d76f37814334cb1813f"
+  },
+  "device": "cuda",
+  "fit_counts_bytes": 14901032,
+  "fit_counts_sha256": "a5d740e4f71e7bf02727b811d653a2497a333aeef250585d2d33d2be559d2828",
+  "fit_dates": [
+    "2025-02-01",
+    "2025-02-02",
+    "2025-02-03",
+    "2025-02-04"
+  ],
+  "fit_forecast_sha256": {
+    "2025-01-27": "028913c9609a1b022a4539c7022dfe623e32d80450dc55f0f56c2f5c39233ccd",
+    "2025-02-01": "01f3a3889d4911997f73253ba21e7e604743d5a5471b81381cad33ce41071795",
+    "2025-02-02": "464bcf6719d91411d8189719c765f947f519f679df28d6b024f6414c3bd2ced8",
+    "2025-02-03": "33c3c43ec6f6cca02b621eaf7f00b4a78b06ad28676f0676e9f37f3762c69e2d",
+    "2025-02-04": "6679d64b5e6b3d90eaf23aabc1ef2fa0982fd15a3cc410b75b70a2e0ed74e54c",
+    "2025-02-05": "b1551f84195c035978d4f245a3c6518919e27814fbb1e27c25d9a2e3c2253046",
+    "2025-02-06": "e164766bae5ffe9e08789cbc23e456ad50a08a5d11e39a74a49c78da5ab616c6",
+    "2025-02-07": "90708ec08940a3e7de8817c5c1d5f552c4d3bccf3e4f79f186b53afda4b02e4e"
+  },
+  "fit_forecasts_provenance_sha256": "d5d50e092fd5ef57df318a41ecaa7166deae0c5e39034b400fa5e2fb270b211c",
+  "plan_path": "C:\\Users\\kk409\\Documents\\Konkuk\\3-2\\\uc804\uc2ec\ud504\\docs\\superpowers\\plans\\2026-11-27-loop16-forecast-calibration.md",
+  "plan_sha256": "9394c19c43f52ebc3ebb2752641bf054392e5d4fe71352e929dc333eab7f1b66",
+  "protocol": "loop16-v1",
+  "reference_path": "C:\\Users\\kk409\\Documents\\Konkuk\\3-2\\\uc804\uc2ec\ud504\\output\\sdlc\\loop7\\experiment\\predictions.csv",
+  "reference_sha256": "028913c9609a1b022a4539c7022dfe623e32d80450dc55f0f56c2f5c39233ccd",
+  "selected_checkpoints": [
+    {
+      "best_epoch": 10,
+      "candidate": "E1",
+      "checkpoint": "E1_seed1907.pt",
+      "epochs_run": 12,
+      "seed": 1907,
+      "sha256": "9f08a1cd4770b29b3c3a47cfb9b7084da9e5a20642d33271dd380786f6fa1887",
+      "total_samples": 261960,
+      "total_steps": 2052,
+      "validation": {
+        "by_horizon_minutes": {
+          "10": {
+            "actual_sum": 42764.0,
+            "count": 12915,
+            "mae": 1.4016752491397564,
+            "mean_poisson_deviance": 1.1435105628900544,
+            "predicted_sum": 42500.66609202698,
+            "ratio_predicted_to_actual": 0.9938421591064208
+          },
+          "15": {
+            "actual_sum": 42760.0,
+            "count": 12915,
+            "mae": 1.4024752697757035,
+            "mean_poisson_deviance": 1.1498446332283643,
+            "predicted_sum": 42048.44829580933,
+            "ratio_predicted_to_actual": 0.9833594082275334
+          },
+          "20": {
+            "actual_sum": 42757.0,
+            "count": 12915,
+            "mae": 1.4064655633958398,
+            "mean_poisson_deviance": 1.1527766947445888,
+            "predicted_sum": 42512.105259310454,
+            "ratio_predicted_to_actual": 0.9942724059057103
+          },
+          "25": {
+            "actual_sum": 42754.0,
+            "count": 12915,
+            "mae": 1.4111048636138093,
+            "mean_poisson_deviance": 1.1514456579646821,
+            "predicted_sum": 43327.57446742803,
+            "ratio_predicted_to_actual": 1.0134156913371388
+          },
+          "30": {
+            "actual_sum": 42754.0,
+            "count": 12915,
+            "mae": 1.407811112738814,
+            "mean_poisson_deviance": 1.1528647563556256,
+            "predicted_sum": 42326.14932662994,
+            "ratio_predicted_to_actual": 0.9899927334665748
+          },
+          "5": {
+            "actual_sum": 42772.0,
+            "count": 12915,
+            "mae": 1.3960759144655688,
+            "mean_poisson_deviance": 1.1371254877211552,
+            "predicted_sum": 42569.49912554771,
+            "ratio_predicted_to_actual": 0.995265573869534
+          }
+        },
+        "by_point": {
+          "A1": {
+            "actual_sum": 22955.0,
+            "count": 8610,
+            "mae": 1.196239446810556,
+            "mean_poisson_deviance": 1.0755538472300514,
+            "predicted_sum": 20925.040126226842,
+            "ratio_predicted_to_actual": 0.9115678556404636
+          },
+          "A2": {
+            "actual_sum": 25831.0,
+            "count": 8610,
+            "mae": 1.3695045841306137,
+            "mean_poisson_deviance": 1.2050277718913112,
+            "predicted_sum": 25670.75737018138,
+            "ratio_predicted_to_actual": 0.9937964991746886
+          },
+          "A3": {
+            "actual_sum": 34380.0,
+            "count": 8610,
+            "mae": 1.5180560903128293,
+            "mean_poisson_deviance": 1.1197143171942472,
+            "predicted_sum": 34005.055866762996,
+            "ratio_predicted_to_actual": 0.9890941206155612
+          },
+          "B1": {
+            "actual_sum": 33374.0,
+            "count": 8610,
+            "mae": 1.553971834911702,
+            "mean_poisson_deviance": 1.142816128731991,
+            "predicted_sum": 34034.39585417509,
+            "ratio_predicted_to_actual": 1.019787734589054
+          },
+          "B2": {
+            "actual_sum": 35345.0,
+            "count": 8610,
+            "mae": 1.5504791445701311,
+            "mean_poisson_deviance": 1.141177065632784,
+            "predicted_sum": 34681.43957375735,
+            "ratio_predicted_to_actual": 0.9812261868371014
+          },
+          "B3": {
+            "actual_sum": 20775.0,
+            "count": 8610,
+            "mae": 1.1627291852234063,
+            "mean_poisson_deviance": 1.1115459059382131,
+            "predicted_sum": 21470.87530309707,
+            "ratio_predicted_to_actual": 1.0334958027964896
+          },
+          "C1": {
+            "actual_sum": 34958.0,
+            "count": 8610,
+            "mae": 1.6211685046553612,
+            "mean_poisson_deviance": 1.168342363772659,
+            "predicted_sum": 36254.25459448993,
+            "ratio_predicted_to_actual": 1.0370803419672159
+          },
+          "C2": {
+            "actual_sum": 25025.0,
+            "count": 8610,
+            "mae": 1.3438136518598642,
+            "mean_poisson_deviance": 1.1932456532666857,
+            "predicted_sum": 24473.615892209113,
+            "ratio_predicted_to_actual": 0.9779666690193451
+          },
+          "C3": {
+            "actual_sum": 23918.0,
+            "count": 8610,
+            "mae": 1.322449517219774,
+            "mean_poisson_deviance": 1.173928635698762,
+            "predicted_sum": 23769.00798585266,
+            "ratio_predicted_to_actual": 0.9937707160236081
+          }
+        },
+        "by_target_hour": {
+          "0": {
+            "actual_sum": 4597.0,
+            "count": 3105,
+            "mae": 0.9892545568770257,
+            "mean_poisson_deviance": 1.2472775178095385,
+            "predicted_sum": 4751.875466525555,
+            "ratio_predicted_to_actual": 1.0336905517784543
+          },
+          "1": {
+            "actual_sum": 2940.0,
+            "count": 3240,
+            "mae": 0.7224823454417932,
+            "mean_poisson_deviance": 1.0566082230192513,
+            "predicted_sum": 2985.403929233551,
+            "ratio_predicted_to_actual": 1.0154435133447453
+          },
+          "10": {
+            "actual_sum": 13212.0,
+            "count": 3240,
+            "mae": 1.6284017396561894,
+            "mean_poisson_deviance": 1.137009512614103,
+            "predicted_sum": 13313.526208400726,
+            "ratio_predicted_to_actual": 1.007684393611923
+          },
+          "11": {
+            "actual_sum": 14280.0,
+            "count": 3240,
+            "mae": 1.7082543308352247,
+            "mean_poisson_deviance": 1.1134597287887742,
+            "predicted_sum": 13638.971604347229,
+            "ratio_predicted_to_actual": 0.9551100563268368
+          },
+          "12": {
+            "actual_sum": 14868.0,
+            "count": 3240,
+            "mae": 1.6970956459457491,
+            "mean_poisson_deviance": 1.1047952939264285,
+            "predicted_sum": 14491.318805217743,
+            "ratio_predicted_to_actual": 0.9746649721023503
+          },
+          "13": {
+            "actual_sum": 14970.0,
+            "count": 3240,
+            "mae": 1.8362925976146887,
+            "mean_poisson_deviance": 1.2683182149819854,
+            "predicted_sum": 14489.617588758469,
+            "ratio_predicted_to_actual": 0.967910326570372
+          },
+          "14": {
+            "actual_sum": 16374.0,
+            "count": 3240,
+            "mae": 1.91846464931229,
+            "mean_poisson_deviance": 1.2552545022850534,
+            "predicted_sum": 15203.461838245392,
+            "ratio_predicted_to_actual": 0.9285123878249293
+          },
+          "15": {
+            "actual_sum": 15990.0,
+            "count": 3240,
+            "mae": 1.8530133206167338,
+            "mean_poisson_deviance": 1.1194193084958644,
+            "predicted_sum": 16271.81024646759,
+            "ratio_predicted_to_actual": 1.0176241555014127
+          },
+          "16": {
+            "actual_sum": 16650.0,
+            "count": 3240,
+            "mae": 1.8793978622666112,
+            "mean_poisson_deviance": 1.1302366033556392,
+            "predicted_sum": 16732.6731235981,
+            "ratio_predicted_to_actual": 1.0049653527686546
+          },
+          "17": {
+            "actual_sum": 18534.0,
+            "count": 3240,
+            "mae": 1.946259879330058,
+            "mean_poisson_deviance": 1.1409091977744374,
+            "predicted_sum": 17976.459565639496,
+            "ratio_predicted_to_actual": 0.9699179651256877
+          },
+          "18": {
+            "actual_sum": 18918.0,
+            "count": 3240,
+            "mae": 1.9540252094651447,
+            "mean_poisson_deviance": 1.1037209886147226,
+            "predicted_sum": 18524.08872818947,
+            "ratio_predicted_to_actual": 0.9791779642768511
+          },
+          "19": {
+            "actual_sum": 16824.0,
+            "count": 3240,
+            "mae": 1.896002839744827,
+            "mean_poisson_deviance": 1.239606081033334,
+            "predicted_sum": 16994.916620492935,
+            "ratio_predicted_to_actual": 1.01015909536929
+          },
+          "2": {
+            "actual_sum": 2082.0,
+            "count": 3240,
+            "mae": 0.5608153932946331,
+            "mean_poisson_deviance": 0.8704290441528353,
+            "predicted_sum": 1902.4458832144737,
+            "ratio_predicted_to_actual": 0.9137588295938874
+          },
+          "20": {
+            "actual_sum": 13236.0,
+            "count": 3240,
+            "mae": 1.7503914373524394,
+            "mean_poisson_deviance": 1.2329551139332524,
+            "predicted_sum": 14190.61382162571,
+            "ratio_predicted_to_actual": 1.0721225310989506
+          },
+          "21": {
+            "actual_sum": 11664.0,
+            "count": 3240,
+            "mae": 1.5632538596789043,
+            "mean_poisson_deviance": 1.2440587802307563,
+            "predicted_sum": 11688.696182966232,
+            "ratio_predicted_to_actual": 1.0021172996370227
+          },
+          "22": {
+            "actual_sum": 9768.0,
+            "count": 3240,
+            "mae": 1.3605047056888357,
+            "mean_poisson_deviance": 1.2093867374130485,
+            "predicted_sum": 9666.857955276966,
+            "ratio_predicted_to_actual": 0.9896455728170522
+          },
+          "23": {
+            "actual_sum": 7728.0,
+            "count": 3105,
+            "mae": 1.3479197659834188,
+            "mean_poisson_deviance": 1.47146662882414,
+            "predicted_sum": 6975.324024766684,
+            "ratio_predicted_to_actual": 0.9026040404718794
+          },
+          "3": {
+            "actual_sum": 1410.0,
+            "count": 3240,
+            "mae": 0.44784314373715056,
+            "mean_poisson_deviance": 0.8381884270903999,
+            "predicted_sum": 1324.497223637998,
+            "ratio_predicted_to_actual": 0.9393597330765944
+          },
+          "4": {
+            "actual_sum": 1026.0,
+            "count": 3240,
+            "mae": 0.4350529126317045,
+            "mean_poisson_deviance": 0.8390554663908231,
+            "predicted_sum": 1045.417333945632,
+            "ratio_predicted_to_actual": 1.0189252767501287
+          },
+          "5": {
+            "actual_sum": 1674.0,
+            "count": 3240,
+            "mae": 0.5525016582007577,
+            "mean_poisson_deviance": 0.9247829704564346,
+            "predicted_sum": 1934.944766663015,
+            "ratio_predicted_to_actual": 1.1558809836696624
+          },
+          "6": {
+            "actual_sum": 4878.0,
+            "count": 3240,
+            "mae": 0.9626697147518029,
+            "mean_poisson_deviance": 1.2479926368087995,
+            "predicted_sum": 4681.7572764754295,
+            "ratio_predicted_to_actual": 0.9597698393758568
+          },
+          "7": {
+            "actual_sum": 8736.0,
+            "count": 3240,
+            "mae": 1.2857950160164893,
+            "mean_poisson_deviance": 1.2077704142149086,
+            "predicted_sum": 9460.834820628166,
+            "ratio_predicted_to_actual": 1.0829710188447992
+          },
+          "8": {
+            "actual_sum": 13302.0,
+            "count": 3240,
+            "mae": 1.6506419178144431,
+            "mean_poisson_deviance": 1.2692024399581616,
+            "predicted_sum": 13163.061517953873,
+            "ratio_predicted_to_actual": 0.9895550682569443
+          },
+          "9": {
+            "actual_sum": 12900.0,
+            "count": 3240,
+            "mae": 1.736457320753439,
+            "mean_poisson_deviance": 1.2959876817645843,
+            "predicted_sum": 13875.868034482002,
+            "ratio_predicted_to_actual": 1.075648684843566
+          }
+        },
+        "calibration": {
+          "actual_sum": 256561.0,
+          "count": 77490,
+          "mae": 1.404267995521582,
+          "mean_poisson_deviance": 1.1479279654840782,
+          "predicted_sum": 255284.44256675243,
+          "ratio_predicted_to_actual": 0.9950243511942674
+        },
+        "conditional_mae_given_observed_positive": 1.5526891870950537,
+        "conditional_pp": 0.9319970651013874,
+        "conditional_pp_predicted_positive_count": 59968,
+        "mae_30min_total": 3.9947463513107158,
+        "mae_all_horizons": 1.404267995521582,
+        "mae_horizon_30min": 1.407811112738814,
+        "mean_poisson_deviance": 1.1479279654840782,
+        "observed_positive_count": 61723,
+        "origins": 1435,
+        "target_values": 77490
+      }
+    },
+    {
+      "best_epoch": 11,
+      "candidate": "E1",
+      "checkpoint": "E1_seed1908.pt",
+      "epochs_run": 12,
+      "seed": 1908,
+      "sha256": "b7f48057ee00d1fb3b293a92e19191dead25d55732a9eecc7a9924bbc9fd9b70",
+      "total_samples": 261960,
+      "total_steps": 2052,
+      "validation": {
+        "by_horizon_minutes": {
+          "10": {
+            "actual_sum": 42764.0,
+            "count": 12915,
+            "mae": 1.3936664688849099,
+            "mean_poisson_deviance": 1.1413255678104224,
+            "predicted_sum": 41198.27212955803,
+            "ratio_predicted_to_actual": 0.9633867769515955
+          },
+          "15": {
+            "actual_sum": 42760.0,
+            "count": 12915,
+            "mae": 1.3987180919931972,
+            "mean_poisson_deviance": 1.144241795798468,
+            "predicted_sum": 41865.84137699008,
+            "ratio_predicted_to_actual": 0.9790889003037905
+          },
+          "20": {
+            "actual_sum": 42757.0,
+            "count": 12915,
+            "mae": 1.396809291884309,
+            "mean_poisson_deviance": 1.1455806210297756,
+            "predicted_sum": 41421.41954339668,
+            "ratio_predicted_to_actual": 0.9687634666463195
+          },
+          "25": {
+            "actual_sum": 42754.0,
+            "count": 12915,
+            "mae": 1.403508024547066,
+            "mean_poisson_deviance": 1.1512743829527283,
+            "predicted_sum": 41410.158767446876,
+            "ratio_predicted_to_actual": 0.968568058367565
+          },
+          "30": {
+            "actual_sum": 42754.0,
+            "count": 12915,
+            "mae": 1.4013196970942958,
+            "mean_poisson_deviance": 1.1511153845012627,
+            "predicted_sum": 41563.22992584109,
+            "ratio_predicted_to_actual": 0.9721483352631588
+          },
+          "5": {
+            "actual_sum": 42772.0,
+            "count": 12915,
+            "mae": 1.3914888447793103,
+            "mean_poisson_deviance": 1.1388312781657626,
+            "predicted_sum": 41076.13668990135,
+            "ratio_predicted_to_actual": 0.96035108692372
+          }
+        },
+        "by_point": {
+          "A1": {
+            "actual_sum": 22955.0,
+            "count": 8610,
+            "mae": 1.1879875563599958,
+            "mean_poisson_deviance": 1.05067510433281,
+            "predicted_sum": 21393.927300859243,
+            "ratio_predicted_to_actual": 0.9319942191618054
+          },
+          "A2": {
+            "actual_sum": 25831.0,
+            "count": 8610,
+            "mae": 1.3721217822590703,
+            "mean_poisson_deviance": 1.197353968920094,
+            "predicted_sum": 26165.373721845448,
+            "ratio_predicted_to_actual": 1.0129446681059753
+          },
+          "A3": {
+            "actual_sum": 34380.0,
+            "count": 8610,
+            "mae": 1.5198917895745871,
+            "mean_poisson_deviance": 1.1299246299971932,
+            "predicted_sum": 32879.2254499346,
+            "ratio_predicted_to_actual": 0.9563474534594125
+          },
+          "B1": {
+            "actual_sum": 33374.0,
+            "count": 8610,
+            "mae": 1.5598463202256636,
+            "mean_poisson_deviance": 1.145450215523832,
+            "predicted_sum": 33856.44925072789,
+            "ratio_predicted_to_actual": 1.0144558413953344
+          },
+          "B2": {
+            "actual_sum": 35345.0,
+            "count": 8610,
+            "mae": 1.5453536666246104,
+            "mean_poisson_deviance": 1.1502986677569327,
+            "predicted_sum": 33354.99292309582,
+            "ratio_predicted_to_actual": 0.9436976353966847
+          },
+          "B3": {
+            "actual_sum": 20775.0,
+            "count": 8610,
+            "mae": 1.1534518940644674,
+            "mean_poisson_deviance": 1.1057503270240812,
+            "predicted_sum": 20791.022672578692,
+            "ratio_predicted_to_actual": 1.0007712477775543
+          },
+          "C1": {
+            "actual_sum": 34958.0,
+            "count": 8610,
+            "mae": 1.5960056032868628,
+            "mean_poisson_deviance": 1.1703632610304961,
+            "predicted_sum": 33407.31332528591,
+            "ratio_predicted_to_actual": 0.9556414361601325
+          },
+          "C2": {
+            "actual_sum": 25025.0,
+            "count": 8610,
+            "mae": 1.3332637160203045,
+            "mean_poisson_deviance": 1.1929196385987444,
+            "predicted_sum": 23354.094992101192,
+            "ratio_predicted_to_actual": 0.9332305691149327
+          },
+          "C3": {
+            "actual_sum": 23918.0,
+            "count": 8610,
+            "mae": 1.3103433003590705,
+            "mean_poisson_deviance": 1.1658177322034458,
+            "predicted_sum": 23332.658796705306,
+            "ratio_predicted_to_actual": 0.9755271676856471
+          }
+        },
+        "by_target_hour": {
+          "0": {
+            "actual_sum": 4597.0,
+            "count": 3105,
+            "mae": 0.9866713420156503,
+            "mean_poisson_deviance": 1.2498636327657866,
+            "predicted_sum": 4680.514026299119,
+            "ratio_predicted_to_actual": 1.018167071198416
+          },
+          "1": {
+            "actual_sum": 2940.0,
+            "count": 3240,
+            "mae": 0.7249623179251765,
+            "mean_poisson_deviance": 1.063625128350879,
+            "predicted_sum": 2911.330145314336,
+            "ratio_predicted_to_actual": 0.9902483487463727
+          },
+          "10": {
+            "actual_sum": 13212.0,
+            "count": 3240,
+            "mae": 1.6198060269708987,
+            "mean_poisson_deviance": 1.1518813283899634,
+            "predicted_sum": 12508.617004871368,
+            "ratio_predicted_to_actual": 0.9467618078164827
+          },
+          "11": {
+            "actual_sum": 14280.0,
+            "count": 3240,
+            "mae": 1.7063876583988284,
+            "mean_poisson_deviance": 1.1197179614214776,
+            "predicted_sum": 13163.14261174202,
+            "ratio_predicted_to_actual": 0.9217886983012619
+          },
+          "12": {
+            "actual_sum": 14868.0,
+            "count": 3240,
+            "mae": 1.6996687825079317,
+            "mean_poisson_deviance": 1.1084219396598718,
+            "predicted_sum": 14169.381099939346,
+            "ratio_predicted_to_actual": 0.9530119114836795
+          },
+          "13": {
+            "actual_sum": 14970.0,
+            "count": 3240,
+            "mae": 1.8301474769910178,
+            "mean_poisson_deviance": 1.274135846140356,
+            "predicted_sum": 14163.669836997986,
+            "ratio_predicted_to_actual": 0.9461369296591841
+          },
+          "14": {
+            "actual_sum": 16374.0,
+            "count": 3240,
+            "mae": 1.927978385745743,
+            "mean_poisson_deviance": 1.2729113779206587,
+            "predicted_sum": 14911.158041238785,
+            "ratio_predicted_to_actual": 0.9106606840868929
+          },
+          "15": {
+            "actual_sum": 15990.0,
+            "count": 3240,
+            "mae": 1.8497579007972906,
+            "mean_poisson_deviance": 1.1157856079818975,
+            "predicted_sum": 16035.196207523346,
+            "ratio_predicted_to_actual": 1.0028265295511787
+          },
+          "16": {
+            "actual_sum": 16650.0,
+            "count": 3240,
+            "mae": 1.8902910634323402,
+            "mean_poisson_deviance": 1.143303382713302,
+            "predicted_sum": 16588.31612253189,
+            "ratio_predicted_to_actual": 0.9962952626145279
+          },
+          "17": {
+            "actual_sum": 18534.0,
+            "count": 3240,
+            "mae": 1.953274541798933,
+            "mean_poisson_deviance": 1.1337908490425515,
+            "predicted_sum": 17938.996517419815,
+            "ratio_predicted_to_actual": 0.9678966503409849
+          },
+          "18": {
+            "actual_sum": 18918.0,
+            "count": 3240,
+            "mae": 1.9479986296023852,
+            "mean_poisson_deviance": 1.0961225824262097,
+            "predicted_sum": 18334.342504262924,
+            "ratio_predicted_to_actual": 0.9691480338441127
+          },
+          "19": {
+            "actual_sum": 16824.0,
+            "count": 3240,
+            "mae": 1.8795629774714693,
+            "mean_poisson_deviance": 1.22527159771043,
+            "predicted_sum": 16502.713307261467,
+            "ratio_predicted_to_actual": 0.9809030734225789
+          },
+          "2": {
+            "actual_sum": 2082.0,
+            "count": 3240,
+            "mae": 0.5611609063042259,
+            "mean_poisson_deviance": 0.8720082025744839,
+            "predicted_sum": 1854.557522226125,
+            "ratio_predicted_to_actual": 0.89075769559372
+          },
+          "20": {
+            "actual_sum": 13236.0,
+            "count": 3240,
+            "mae": 1.7495206915302042,
+            "mean_poisson_deviance": 1.2344880530052886,
+            "predicted_sum": 13906.368906259537,
+            "ratio_predicted_to_actual": 1.0506473939452656
+          },
+          "21": {
+            "actual_sum": 11664.0,
+            "count": 3240,
+            "mae": 1.5679161998776743,
+            "mean_poisson_deviance": 1.2446578818370173,
+            "predicted_sum": 11636.468350350857,
+            "ratio_predicted_to_actual": 0.9976396047968842
+          },
+          "22": {
+            "actual_sum": 9768.0,
+            "count": 3240,
+            "mae": 1.3570998992448973,
+            "mean_poisson_deviance": 1.206137290414492,
+            "predicted_sum": 9612.386140227318,
+            "ratio_predicted_to_actual": 0.9840690151747868
+          },
+          "23": {
+            "actual_sum": 7728.0,
+            "count": 3105,
+            "mae": 1.339839191098912,
+            "mean_poisson_deviance": 1.466684118676016,
+            "predicted_sum": 6928.053722202778,
+            "ratio_predicted_to_actual": 0.8964872828937342
+          },
+          "3": {
+            "actual_sum": 1410.0,
+            "count": 3240,
+            "mae": 0.44990026831718877,
+            "mean_poisson_deviance": 0.8385905127251637,
+            "predicted_sum": 1304.737710595131,
+            "ratio_predicted_to_actual": 0.9253458940391
+          },
+          "4": {
+            "actual_sum": 1026.0,
+            "count": 3240,
+            "mae": 0.43072023988000036,
+            "mean_poisson_deviance": 0.8320688013555355,
+            "predicted_sum": 1013.3037380948663,
+            "ratio_predicted_to_actual": 0.9876254757259906
+          },
+          "5": {
+            "actual_sum": 1674.0,
+            "count": 3240,
+            "mae": 0.551389891412799,
+            "mean_poisson_deviance": 0.9155388062836327,
+            "predicted_sum": 1844.1928915157914,
+            "ratio_predicted_to_actual": 1.1016683939759806
+          },
+          "6": {
+            "actual_sum": 4878.0,
+            "count": 3240,
+            "mae": 0.95614071758349,
+            "mean_poisson_deviance": 1.2330050781724318,
+            "predicted_sum": 4454.988184824586,
+            "ratio_predicted_to_actual": 0.9132817107061472
+          },
+          "7": {
+            "actual_sum": 8736.0,
+            "count": 3240,
+            "mae": 1.2583662484255103,
+            "mean_poisson_deviance": 1.1954912346611402,
+            "predicted_sum": 8791.09284940362,
+            "ratio_predicted_to_actual": 1.0063064159115864
+          },
+          "8": {
+            "actual_sum": 13302.0,
+            "count": 3240,
+            "mae": 1.6126328988207712,
+            "mean_poisson_deviance": 1.260519758076925,
+            "predicted_sum": 12296.444381475449,
+            "ratio_predicted_to_actual": 0.9244056819632723
+          },
+          "9": {
+            "actual_sum": 12900.0,
+            "count": 3240,
+            "mae": 1.671319936970134,
+            "mean_poisson_deviance": 1.2531950685068767,
+            "predicted_sum": 12985.086610555649,
+            "ratio_predicted_to_actual": 1.0065958612833836
+          }
+        },
+        "calibration": {
+          "actual_sum": 256561.0,
+          "count": 77490,
+          "mae": 1.397585069863848,
+          "mean_poisson_deviance": 1.1453948383764032,
+          "predicted_sum": 248535.0584331341,
+          "ratio_predicted_to_actual": 0.9687172190361517
+        },
+        "conditional_mae_given_observed_positive": 1.5500921997907737,
+        "conditional_pp": 0.9340311669078792,
+        "conditional_pp_predicted_positive_count": 59422,
+        "mae_30min_total": 3.9405314581806907,
+        "mae_all_horizons": 1.397585069863848,
+        "mae_horizon_30min": 1.4013196970942958,
+        "mean_poisson_deviance": 1.1453948383764032,
+        "observed_positive_count": 61723,
+        "origins": 1435,
+        "target_values": 77490
+      }
+    },
+    {
+      "best_epoch": 3,
+      "candidate": "E1",
+      "checkpoint": "E1_seed1909.pt",
+      "epochs_run": 6,
+      "seed": 1909,
+      "sha256": "7acbbb1b0c6f7994113d899407875fcefbd98b4d1d0f81d232c0cc6a0191180a",
+      "total_samples": 130980,
+      "total_steps": 1026,
+      "validation": {
+        "by_horizon_minutes": {
+          "10": {
+            "actual_sum": 42764.0,
+            "count": 12915,
+            "mae": 1.4103965396486278,
+            "mean_poisson_deviance": 1.1555302783859505,
+            "predicted_sum": 42712.92835932225,
+            "ratio_predicted_to_actual": 0.9988057328435659
+          },
+          "15": {
+            "actual_sum": 42760.0,
+            "count": 12915,
+            "mae": 1.4340768807787236,
+            "mean_poisson_deviance": 1.1716227316050394,
+            "predicted_sum": 44507.21013024449,
+            "ratio_predicted_to_actual": 1.0408608543088047
+          },
+          "20": {
+            "actual_sum": 42757.0,
+            "count": 12915,
+            "mae": 1.420851080183068,
+            "mean_poisson_deviance": 1.1628687620852343,
+            "predicted_sum": 43326.11713527888,
+            "ratio_predicted_to_actual": 1.013310502029583
+          },
+          "25": {
+            "actual_sum": 42754.0,
+            "count": 12915,
+            "mae": 1.4297792148743542,
+            "mean_poisson_deviance": 1.1726937242247124,
+            "predicted_sum": 43538.32317008823,
+            "ratio_predicted_to_actual": 1.0183450243272731
+          },
+          "30": {
+            "actual_sum": 42754.0,
+            "count": 12915,
+            "mae": 1.4234194240676679,
+            "mean_poisson_deviance": 1.1659991316950526,
+            "predicted_sum": 43248.17604446411,
+            "ratio_predicted_to_actual": 1.0115585920490273
+          },
+          "5": {
+            "actual_sum": 42772.0,
+            "count": 12915,
+            "mae": 1.411581777060131,
+            "mean_poisson_deviance": 1.1472762724660546,
+            "predicted_sum": 43919.05798063055,
+            "ratio_predicted_to_actual": 1.0268179645709938
+          }
+        },
+        "by_point": {
+          "A1": {
+            "actual_sum": 22955.0,
+            "count": 8610,
+            "mae": 1.1957584232355833,
+            "mean_poisson_deviance": 1.07249090259526,
+            "predicted_sum": 21334.121194455773,
+            "ratio_predicted_to_actual": 0.929388856216762
+          },
+          "A2": {
+            "actual_sum": 25831.0,
+            "count": 8610,
+            "mae": 1.3799462153304813,
+            "mean_poisson_deviance": 1.2086261136719294,
+            "predicted_sum": 26330.058555997908,
+            "ratio_predicted_to_actual": 1.01932014076102
+          },
+          "A3": {
+            "actual_sum": 34380.0,
+            "count": 8610,
+            "mae": 1.523028078852665,
+            "mean_poisson_deviance": 1.133562602027198,
+            "predicted_sum": 34203.29273364693,
+            "ratio_predicted_to_actual": 0.9948601725900794
+          },
+          "B1": {
+            "actual_sum": 33374.0,
+            "count": 8610,
+            "mae": 1.6272914867904404,
+            "mean_poisson_deviance": 1.2014467241907756,
+            "predicted_sum": 36705.207873120904,
+            "ratio_predicted_to_actual": 1.099814462549317
+          },
+          "B2": {
+            "actual_sum": 35345.0,
+            "count": 8610,
+            "mae": 1.5700063456286883,
+            "mean_poisson_deviance": 1.1467260297445485,
+            "predicted_sum": 36369.01787956804,
+            "ratio_predicted_to_actual": 1.0289720718508428
+          },
+          "B3": {
+            "actual_sum": 20775.0,
+            "count": 8610,
+            "mae": 1.1899164535373483,
+            "mean_poisson_deviance": 1.1301745427087462,
+            "predicted_sum": 22345.757729172707,
+            "ratio_predicted_to_actual": 1.0756080736063878
+          },
+          "C1": {
+            "actual_sum": 34958.0,
+            "count": 8610,
+            "mae": 1.6197696178216967,
+            "mean_poisson_deviance": 1.1779786019091056,
+            "predicted_sum": 35685.63000833988,
+            "ratio_predicted_to_actual": 1.0208144060970274
+          },
+          "C2": {
+            "actual_sum": 25025.0,
+            "count": 8610,
+            "mae": 1.3596346227774498,
+            "mean_poisson_deviance": 1.2047792177982566,
+            "predicted_sum": 24460.27575902641,
+            "ratio_predicted_to_actual": 0.9774335967642921
+          },
+          "C3": {
+            "actual_sum": 23918.0,
+            "count": 8610,
+            "mae": 1.3298061309445057,
+            "mean_poisson_deviance": 1.188201616047245,
+            "predicted_sum": 23818.451086699963,
+            "ratio_predicted_to_actual": 0.9958379081319493
+          }
+        },
+        "by_target_hour": {
+          "0": {
+            "actual_sum": 4597.0,
+            "count": 3105,
+            "mae": 1.0179983742907044,
+            "mean_poisson_deviance": 1.276020889222017,
+            "predicted_sum": 4960.541859343648,
+            "ratio_predicted_to_actual": 1.079082414475451
+          },
+          "1": {
+            "actual_sum": 2940.0,
+            "count": 3240,
+            "mae": 0.7323076829314232,
+            "mean_poisson_deviance": 1.077055723022656,
+            "predicted_sum": 3072.802023664117,
+            "ratio_predicted_to_actual": 1.045170756348339
+          },
+          "10": {
+            "actual_sum": 13212.0,
+            "count": 3240,
+            "mae": 1.6408719606605577,
+            "mean_poisson_deviance": 1.1350486129786408,
+            "predicted_sum": 13690.983454227448,
+            "ratio_predicted_to_actual": 1.0362536674407696
+          },
+          "11": {
+            "actual_sum": 14280.0,
+            "count": 3240,
+            "mae": 1.7048963767510874,
+            "mean_poisson_deviance": 1.1070390132528614,
+            "predicted_sum": 14086.926587581635,
+            "ratio_predicted_to_actual": 0.9864794529118792
+          },
+          "12": {
+            "actual_sum": 14868.0,
+            "count": 3240,
+            "mae": 1.7103213570736073,
+            "mean_poisson_deviance": 1.1228676207586201,
+            "predicted_sum": 14878.977401733398,
+            "ratio_predicted_to_actual": 1.0007383240337233
+          },
+          "13": {
+            "actual_sum": 14970.0,
+            "count": 3240,
+            "mae": 1.847388779160417,
+            "mean_poisson_deviance": 1.2466300746774999,
+            "predicted_sum": 15191.014894247055,
+            "ratio_predicted_to_actual": 1.0147638539911192
+          },
+          "14": {
+            "actual_sum": 16374.0,
+            "count": 3240,
+            "mae": 1.9267406163392244,
+            "mean_poisson_deviance": 1.2273303747670306,
+            "predicted_sum": 16192.543861865997,
+            "ratio_predicted_to_actual": 0.988918032360205
+          },
+          "15": {
+            "actual_sum": 15990.0,
+            "count": 3240,
+            "mae": 1.92575665594619,
+            "mean_poisson_deviance": 1.1842234521670538,
+            "predicted_sum": 17510.93557691574,
+            "ratio_predicted_to_actual": 1.0951179222586456
+          },
+          "16": {
+            "actual_sum": 16650.0,
+            "count": 3240,
+            "mae": 1.943152509353779,
+            "mean_poisson_deviance": 1.172685232543063,
+            "predicted_sum": 17761.17440223694,
+            "ratio_predicted_to_actual": 1.0667372013355518
+          },
+          "17": {
+            "actual_sum": 18534.0,
+            "count": 3240,
+            "mae": 1.9864317300878924,
+            "mean_poisson_deviance": 1.1703596886418082,
+            "predicted_sum": 18545.233649730682,
+            "ratio_predicted_to_actual": 1.0006061103771815
+          },
+          "18": {
+            "actual_sum": 18918.0,
+            "count": 3240,
+            "mae": 1.9716077351275785,
+            "mean_poisson_deviance": 1.1436286034922953,
+            "predicted_sum": 18523.751362800598,
+            "ratio_predicted_to_actual": 0.9791601312401205
+          },
+          "19": {
+            "actual_sum": 16824.0,
+            "count": 3240,
+            "mae": 1.952378589797903,
+            "mean_poisson_deviance": 1.2895271616141342,
+            "predicted_sum": 17203.12474322319,
+            "ratio_predicted_to_actual": 1.022534756492106
+          },
+          "2": {
+            "actual_sum": 2082.0,
+            "count": 3240,
+            "mae": 0.569607207901132,
+            "mean_poisson_deviance": 0.8995900955998855,
+            "predicted_sum": 1887.1266974061728,
+            "ratio_predicted_to_actual": 0.9064009113382194
+          },
+          "20": {
+            "actual_sum": 13236.0,
+            "count": 3240,
+            "mae": 1.806066941147969,
+            "mean_poisson_deviance": 1.2733148824221876,
+            "predicted_sum": 14536.238232254982,
+            "ratio_predicted_to_actual": 1.0982349827935163
+          },
+          "21": {
+            "actual_sum": 11664.0,
+            "count": 3240,
+            "mae": 1.5743816167852025,
+            "mean_poisson_deviance": 1.257409237875762,
+            "predicted_sum": 11569.968203783035,
+            "ratio_predicted_to_actual": 0.991938289076049
+          },
+          "22": {
+            "actual_sum": 9768.0,
+            "count": 3240,
+            "mae": 1.3605643075741367,
+            "mean_poisson_deviance": 1.213725119373818,
+            "predicted_sum": 9472.832774817944,
+            "ratio_predicted_to_actual": 0.9697822251042121
+          },
+          "23": {
+            "actual_sum": 7728.0,
+            "count": 3105,
+            "mae": 1.3327772606590136,
+            "mean_poisson_deviance": 1.4561656506666936,
+            "predicted_sum": 7020.427797019482,
+            "ratio_predicted_to_actual": 0.9084404499248812
+          },
+          "3": {
+            "actual_sum": 1410.0,
+            "count": 3240,
+            "mae": 0.461193578813317,
+            "mean_poisson_deviance": 0.8367272178077898,
+            "predicted_sum": 1337.0523517243564,
+            "ratio_predicted_to_actual": 0.9482640792371322
+          },
+          "4": {
+            "actual_sum": 1026.0,
+            "count": 3240,
+            "mae": 0.44138371856584224,
+            "mean_poisson_deviance": 0.8492118926276724,
+            "predicted_sum": 1088.1255369782448,
+            "ratio_predicted_to_actual": 1.0605512056318176
+          },
+          "5": {
+            "actual_sum": 1674.0,
+            "count": 3240,
+            "mae": 0.5504728955343182,
+            "mean_poisson_deviance": 0.9164257800140233,
+            "predicted_sum": 1891.9214398264885,
+            "ratio_predicted_to_actual": 1.130180071580937
+          },
+          "6": {
+            "actual_sum": 4878.0,
+            "count": 3240,
+            "mae": 0.964502803903119,
+            "mean_poisson_deviance": 1.271855810828822,
+            "predicted_sum": 4333.95898462832,
+            "ratio_predicted_to_actual": 0.888470476553571
+          },
+          "7": {
+            "actual_sum": 8736.0,
+            "count": 3240,
+            "mae": 1.2788833024785107,
+            "mean_poisson_deviance": 1.2033631602730195,
+            "predicted_sum": 9203.337815910578,
+            "ratio_predicted_to_actual": 1.053495629110643
+          },
+          "8": {
+            "actual_sum": 13302.0,
+            "count": 3240,
+            "mae": 1.6349878543137033,
+            "mean_poisson_deviance": 1.267203074737527,
+            "predicted_sum": 13075.122026264668,
+            "ratio_predicted_to_actual": 0.9829440705356087
+          },
+          "9": {
+            "actual_sum": 12900.0,
+            "count": 3240,
+            "mae": 1.7652211166458365,
+            "mean_poisson_deviance": 1.3235075758055717,
+            "predicted_sum": 14217.691141843796,
+            "ratio_predicted_to_actual": 1.1021466001429299
+          }
+        },
+        "calibration": {
+          "actual_sum": 256561.0,
+          "count": 77490,
+          "mae": 1.421684152768762,
+          "mean_poisson_deviance": 1.1626651500770073,
+          "predicted_sum": 261251.8128200285,
+          "ratio_predicted_to_actual": 1.0182834211748026
+        },
+        "conditional_mae_given_observed_positive": 1.5724325512889685,
+        "conditional_pp": 0.9329137294394092,
+        "conditional_pp_predicted_positive_count": 59580,
+        "mae_30min_total": 4.129817538317892,
+        "mae_all_horizons": 1.421684152768762,
+        "mae_horizon_30min": 1.4234194240676679,
+        "mean_poisson_deviance": 1.1626651500770073,
+        "observed_positive_count": 61723,
+        "origins": 1435,
+        "target_values": 77490
+      }
+    }
+  ],
+  "selection_path": "C:\\Users\\kk409\\Documents\\Konkuk\\3-2\\\uc804\uc2ec\ud504\\output\\sdlc\\loop7\\experiment\\selection.json",
+  "selection_sha256": "dad05c5e17a545be104e006e47cc365733d2527193436a02bd09d22868e9eee7",
+  "test_dates": [
+    "2025-02-08",
+    "2025-02-09",
+    "2025-02-10",
+    "2025-02-11",
+    "2025-02-12",
+    "2025-02-13",
+    "2025-02-14"
+  ],
+  "validation": [
+    {
+      "candidate": {
+        "id": "C0",
+        "rates": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "w": 0.0
+      },
+      "mae_30min": 5.811171837684552,
+      "seasonal_missing": 0
+    },
+    {
+      "candidate": {
+        "id": "global-w0.0",
+        "rates": [
+          0.999115783192158,
+          0.999115783192158,
+          0.999115783192158,
+          0.999115783192158,
+          0.999115783192158,
+          0.999115783192158,
+          0.999115783192158,
+          0.999115783192158,
+          0.999115783192158
+        ],
+        "w": 0.0
+      },
+      "mae_30min": 5.812023775145568,
+      "seasonal_missing": 0
+    },
+    {
+      "candidate": {
+        "id": "global-w0.1",
+        "rates": [
+          0.999115783192158,
+          0.999115783192158,
+          0.999115783192158,
+          0.999115783192158,
+          0.999115783192158,
+          0.999115783192158,
+          0.999115783192158,
+          0.999115783192158,
+          0.999115783192158
+        ],
+        "w": 0.1
+      },
+      "mae_30min": 5.719810594805631,
+      "seasonal_missing": 0
+    },
+    {
+      "candidate": {
+        "id": "global-w0.2",
+        "rates": [
+          0.999115783192158,
+          0.999115783192158,
+          0.999115783192158,
+          0.999115783192158,
+          0.999115783192158,
+          0.999115783192158,
+          0.999115783192158,
+          0.999115783192158,
+          0.999115783192158
+        ],
+        "w": 0.2
+      },
+      "mae_30min": 5.698556112377285,
+      "seasonal_missing": 0
+    },
+    {
+      "candidate": {
+        "id": "global-w0.3",
+        "rates": [
+          0.999115783192158,
+          0.999115783192158,
+          0.999115783192158,
+          0.999115783192158,
+          0.999115783192158,
+          0.999115783192158,
+          0.999115783192158,
+          0.999115783192158,
+          0.999115783192158
+        ],
+        "w": 0.3
+      },
+      "mae_30min": 5.743881334665534,
+      "seasonal_missing": 0
+    },
+    {
+      "candidate": {
+        "id": "regional-w0.0",
+        "rates": [
+          1.0407814559775068,
+          0.9886659496898089,
+          1.0055730158577236,
+          1.0336887423053098,
+          0.9921851605204037,
+          0.9560045411738016,
+          0.9886454330374289,
+          1.0050794475147806,
+          0.9645830286475381
+        ],
+        "w": 0.0
+      },
+      "mae_30min": 5.791294653246404,
+      "seasonal_missing": 0
+    },
+    {
+      "candidate": {
+        "id": "regional-w0.1",
+        "rates": [
+          1.0407814559775068,
+          0.9886659496898089,
+          1.0055730158577236,
+          1.0336887423053098,
+          0.9921851605204037,
+          0.9560045411738016,
+          0.9886454330374289,
+          1.0050794475147806,
+          0.9645830286475381
+        ],
+        "w": 0.1
+      },
+      "mae_30min": 5.704018001212995,
+      "seasonal_missing": 0
+    },
+    {
+      "candidate": {
+        "id": "regional-w0.2",
+        "rates": [
+          1.0407814559775068,
+          0.9886659496898089,
+          1.0055730158577236,
+          1.0336887423053098,
+          0.9921851605204037,
+          0.9560045411738016,
+          0.9886454330374289,
+          1.0050794475147806,
+          0.9645830286475381
+        ],
+        "w": 0.2
+      },
+      "mae_30min": 5.687592979206457,
+      "seasonal_missing": 0
+    },
+    {
+      "candidate": {
+        "id": "regional-w0.3",
+        "rates": [
+          1.0407814559775068,
+          0.9886659496898089,
+          1.0055730158577236,
+          1.0336887423053098,
+          0.9921851605204037,
+          0.9560045411738016,
+          0.9886454330374289,
+          1.0050794475147806,
+          0.9645830286475381
+        ],
+        "w": 0.3
+      },
+      "mae_30min": 5.736787435339259,
+      "seasonal_missing": 0
+    }
+  ],
+  "validation_dates": [
+    "2025-02-05",
+    "2025-02-06",
+    "2025-02-07"
+  ]
+}

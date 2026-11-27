@@ -1,0 +1,101 @@
+{
+  "daily": [
+    {
+      "date": "2025-02-08",
+      "E1": {
+        "calls": 21,
+        "final_unpicked": 0,
+        "all_calls_mean_wait_minutes": 14.317311604817709,
+        "wait_mean_times_calls": 300.6635437011719,
+        "shortage_proxy_sum": 58,
+        "shortage_proxy_cell_count": 1683,
+        "mean_shortage_proxy": 0.0344622697563874,
+        "empty_distance_units": 28941.717511,
+        "reposition_starts": 31,
+        "reposition_arrivals": 31,
+        "snapshot_minutes": 187,
+        "decision_minutes": 180
+      },
+      "candidate": {
+        "calls": 21,
+        "final_unpicked": 0,
+        "all_calls_mean_wait_minutes": 16.016172863188245,
+        "wait_mean_times_calls": 336.3396301269531,
+        "shortage_proxy_sum": 65,
+        "shortage_proxy_cell_count": 1683,
+        "mean_shortage_proxy": 0.038621509209744505,
+        "empty_distance_units": 29461.853976,
+        "reposition_starts": 32,
+        "reposition_arrivals": 32,
+        "snapshot_minutes": 187,
+        "decision_minutes": 180
+      },
+      "candidate_nonworse": false
+    },
+    {
+      "date": "2025-02-12",
+      "E1": {
+        "calls": 24,
+        "final_unpicked": 0,
+        "all_calls_mean_wait_minutes": 17.977153778076172,
+        "wait_mean_times_calls": 431.4516906738281,
+        "shortage_proxy_sum": 80,
+        "shortage_proxy_cell_count": 1683,
+        "mean_shortage_proxy": 0.047534165181224004,
+        "empty_distance_units": 42562.369994,
+        "reposition_starts": 54,
+        "reposition_arrivals": 54,
+        "snapshot_minutes": 187,
+        "decision_minutes": 180
+      },
+      "candidate": {
+        "calls": 24,
+        "final_unpicked": 0,
+        "all_calls_mean_wait_minutes": 16.741912841796875,
+        "wait_mean_times_calls": 401.805908203125,
+        "shortage_proxy_sum": 75,
+        "shortage_proxy_cell_count": 1683,
+        "mean_shortage_proxy": 0.044563279857397504,
+        "empty_distance_units": 41761.442516,
+        "reposition_starts": 53,
+        "reposition_arrivals": 53,
+        "snapshot_minutes": 187,
+        "decision_minutes": 180
+      },
+      "candidate_nonworse": true
+    }
+  ],
+  "pooled": {
+    "E1": {
+      "calls": 45,
+      "final_unpicked": 0,
+      "wait_mean_times_calls": 732.115234375,
+      "all_calls_mean_wait_minutes": 16.269227430555556,
+      "shortage_proxy_sum": 138,
+      "shortage_proxy_cell_count": 3366,
+      "mean_shortage_proxy": 0.040998217468805706,
+      "empty_distance_units": 71504.087505,
+      "reposition_starts": 85,
+      "reposition_arrivals": 85
+    },
+    "candidate": {
+      "calls": 45,
+      "final_unpicked": 0,
+      "wait_mean_times_calls": 738.1455383300781,
+      "all_calls_mean_wait_minutes": 16.403234185112847,
+      "shortage_proxy_sum": 140,
+      "shortage_proxy_cell_count": 3366,
+      "mean_shortage_proxy": 0.041592394533571005,
+      "empty_distance_units": 71223.296492,
+      "reposition_starts": 85,
+      "reposition_arrivals": 85
+    },
+    "daily_nonworse_count": 1,
+    "pooled_strict_improvement": false,
+    "eligible": false,
+    "objective": "Minimize final unpicked calls, then F3 all-calls mean wait; daily non-worse and pooled strict improvement.",
+    "wait_definition": "Terminal assignment-effects F3 mean exported with round-trip floating precision, weighted by requested calls and compared without further rounding; the independent verifier reconciles against three-decimal event times within its tolerance.",
+    "shortage_proxy_definition": "Mean of max(0, pending minus idle) over 187 snapshots and nine zones per date; not latent demand.",
+    "empty_distance_definition": "Sum of pickup and reposition simulation distance units."
+  }
+}

@@ -1,0 +1,434 @@
+{
+  "snapshot": {
+    "source_lines": 263,
+    "sections": [
+      "A 1..98",
+      "B 99..142",
+      "C 143..201",
+      "D 202..263"
+    ],
+    "files": [
+      {
+        "bytes": 20631,
+        "sha256": "5f43d5fbab732593f5a8a2dfdba3227a97b25daa740d1007879603262937b053",
+        "path": "docs/ASSIGNMENT_SOURCE.md"
+      },
+      {
+        "bytes": 8125085,
+        "sha256": "2917ccb663cac3cdcde1fba19ada6b97352ba0697dd2d8b450137f40cae04aea",
+        "path": "module2_preprocessing/module2_output/observed_features.csv"
+      },
+      {
+        "bytes": 491076642,
+        "sha256": "fcdef276f4e9887f2beab30590165cdea74caef50a1313d71fa01ff6afacca3a",
+        "path": "output/sdlc/gpu-transformer/raw/fhvhv_tripdata_2025-01.parquet"
+      },
+      {
+        "bytes": 461632254,
+        "sha256": "2077477d4d841b8ec40a3839b629f08f45f6802ca016adc1e01d6d8cffd2cf23",
+        "path": "output/sdlc/loop12/fhvhv_tripdata_2025-02.parquet"
+      },
+      {
+        "bytes": 21473,
+        "sha256": "5e064edac7802ce8ae7b3f375ac5fba7dd365aa404a00bc43f5b42de76fd95e0",
+        "path": "output/sdlc/loop17/parity.json"
+      },
+      {
+        "bytes": 23241,
+        "sha256": "82308e84a08a7496f311a79b55f0fbfc2b8878f1b2feedf89009b57a046d2fae",
+        "path": "docs/results/loop17/summary.json"
+      }
+    ],
+    "git": {
+      "revision": "cd99b390a4839b4babf4f45c29eeec059510ba51",
+      "branch": "main",
+      "remote_tracking_cache": "cd99b390a4839b4babf4f45c29eeec059510ba51",
+      "remote_tracking_fetched_this_loop": false,
+      "top_level": [
+        ".gitignore",
+        "README.md",
+        "WORK_LOG.md",
+        "scripts",
+        "taxi-preprocessor",
+        "taxi-simulation"
+      ],
+      "working_tree_counts": [
+        {
+          "status": " D",
+          "count": 126
+        },
+        {
+          "status": " M",
+          "count": 4
+        },
+        {
+          "status": "??",
+          "count": 36
+        }
+      ]
+    },
+    "requested_paths": [
+      {
+        "worktree_exists": true,
+        "head_exists": false,
+        "tracked_entries": 0,
+        "path": "data"
+      },
+      {
+        "worktree_exists": true,
+        "head_exists": false,
+        "tracked_entries": 0,
+        "path": "module1_simulation"
+      },
+      {
+        "worktree_exists": true,
+        "head_exists": false,
+        "tracked_entries": 0,
+        "path": "module2_preprocessing"
+      },
+      {
+        "worktree_exists": true,
+        "head_exists": false,
+        "tracked_entries": 0,
+        "path": "module3_prediction"
+      },
+      {
+        "worktree_exists": true,
+        "head_exists": false,
+        "tracked_entries": 0,
+        "path": "module4_dispatch"
+      },
+      {
+        "worktree_exists": true,
+        "head_exists": false,
+        "tracked_entries": 0,
+        "path": "notebooks"
+      },
+      {
+        "worktree_exists": true,
+        "head_exists": false,
+        "tracked_entries": 0,
+        "path": "docs"
+      },
+      {
+        "worktree_exists": true,
+        "head_exists": true,
+        "tracked_entries": 1,
+        "path": "README.md"
+      },
+      {
+        "worktree_exists": true,
+        "head_exists": false,
+        "tracked_entries": 0,
+        "path": "REPORT.md"
+      }
+    ]
+  },
+  "source_and_input_hashes_rechecked": true,
+  "coverage": {
+    "nonblank_lines": 190,
+    "total_rows": 189,
+    "all_status": {
+      "해당 없음": 72,
+      "부분 충족": 36,
+      "충족": 72,
+      "범위 미확립": 6,
+      "선택 미수행": 3
+    },
+    "mandatory": {
+      "부분 충족": 16,
+      "충족": 60
+    },
+    "gaps": [
+      {
+        "shard": "mission",
+        "start": 11,
+        "end": 11,
+        "kind": "필수",
+        "status": "부분 충족",
+        "covered": [
+          11
+        ],
+        "item": "급증 수요 예측과 동적 배차 구현"
+      },
+      {
+        "shard": "mission",
+        "start": 34,
+        "end": 34,
+        "kind": "필수",
+        "status": "부분 충족",
+        "covered": [
+          34
+        ],
+        "item": "Decision Layer 배차·인센티브 최적화"
+      },
+      {
+        "shard": "mission",
+        "start": 63,
+        "end": 63,
+        "kind": "필수",
+        "status": "부분 충족",
+        "covered": [
+          63
+        ],
+        "item": "Map·Object·Effect·Animation으로 택시·승객 환경 구축"
+      },
+      {
+        "shard": "mission",
+        "start": 67,
+        "end": 67,
+        "kind": "필수",
+        "status": "부분 충족",
+        "covered": [
+          67
+        ],
+        "item": "차량 이동으로 교통 흐름 표현"
+      },
+      {
+        "shard": "mission",
+        "start": 72,
+        "end": 72,
+        "kind": "필수",
+        "status": "부분 충족",
+        "covered": [
+          72
+        ],
+        "item": "호출 로그를 학습 가능 형태로 가공"
+      },
+      {
+        "shard": "mission",
+        "start": 75,
+        "end": 75,
+        "kind": "필수",
+        "status": "부분 충족",
+        "covered": [
+          75
+        ],
+        "item": "날씨·교통·이벤트 외부 데이터 결합"
+      },
+      {
+        "shard": "mission",
+        "start": 97,
+        "end": 97,
+        "kind": "필수",
+        "status": "부분 충족",
+        "covered": [
+          97
+        ],
+        "item": "적용 전후 교통 흐름의 시각적 확인"
+      },
+      {
+        "shard": "deliverables",
+        "start": 101,
+        "end": 101,
+        "kind": "필수",
+        "status": "부분 충족",
+        "covered": [
+          101
+        ],
+        "item": "아래 내용을 모두 담은 GitHub Repository 제출"
+      },
+      {
+        "shard": "deliverables",
+        "start": 105,
+        "end": 105,
+        "kind": "필수",
+        "status": "부분 충족",
+        "covered": [
+          105
+        ],
+        "item": "`data/` 샘플 데이터 또는 로드 스크립트, 대용량 제외"
+      },
+      {
+        "shard": "deliverables",
+        "start": 106,
+        "end": 106,
+        "kind": "필수",
+        "status": "부분 충족",
+        "covered": [
+          106
+        ],
+        "item": "`module1_simulation/` 3D 도시 교통 시뮬레이션"
+      },
+      {
+        "shard": "deliverables",
+        "start": 107,
+        "end": 107,
+        "kind": "필수",
+        "status": "부분 충족",
+        "covered": [
+          107
+        ],
+        "item": "`module2_preprocessing/` 전처리·피처 코드"
+      },
+      {
+        "shard": "deliverables",
+        "start": 108,
+        "end": 108,
+        "kind": "필수",
+        "status": "부분 충족",
+        "covered": [
+          108
+        ],
+        "item": "`module3_prediction/` 학습·평가 코드"
+      },
+      {
+        "shard": "deliverables",
+        "start": 109,
+        "end": 109,
+        "kind": "필수",
+        "status": "부분 충족",
+        "covered": [
+          109
+        ],
+        "item": "`module4_dispatch/` 배차·인센티브 코드"
+      },
+      {
+        "shard": "deliverables",
+        "start": 110,
+        "end": 110,
+        "kind": "필수",
+        "status": "부분 충족",
+        "covered": [
+          110
+        ],
+        "item": "`notebooks/` 탐색·모델링 노트북"
+      },
+      {
+        "shard": "deliverables",
+        "start": 111,
+        "end": 111,
+        "kind": "필수",
+        "status": "부분 충족",
+        "covered": [
+          111
+        ],
+        "item": "`docs/` 보고서와 실행 가이드"
+      },
+      {
+        "shard": "requirements",
+        "start": 164,
+        "end": 164,
+        "kind": "필수",
+        "status": "부분 충족",
+        "covered": [
+          164
+        ],
+        "item": "차량 이동 Animation으로 교통 흐름 표현"
+      }
+    ]
+  },
+  "runtime": {
+    "current_unity_fixed": {
+      "result": "Taxi scene smoke passed: the taxi picked up and dropped off its passenger.",
+      "log": "output\\sdlc\\loop18\\m1-fixed-scene.log",
+      "scene": "module1_simulation/Assets/Scenes/TaxiCity.unity",
+      "scene_name_counts": {
+        "passengers": 5,
+        "taxis": 3,
+        "sedans": 5,
+        "suvs": 5,
+        "vans": 5,
+        "pickups": 5,
+        "autonomous_vehicle": 1,
+        "obstacles": 2
+      },
+      "imported_map_name_serialized": true,
+      "extent_evidence": "module1_simulation/Assets/Editor/TaxiCityBuilder.cs; A1-C3 asset point grid; independent historical render output/sdlc/unity/demand-camera.png",
+      "scope": "fresh headless fixed Taxi01 trip; no visual UI re-test and no new policy paired run",
+      "historical_screens_reviewed": [
+        "output/sdlc/unity/demand-camera.png",
+        "output/sdlc/gpu-transformer/visual/dashboard.png"
+      ]
+    },
+    "current_m2_gps": {
+      "fixture": "module2_preprocessing/example_gps_calls.csv",
+      "requests": 3,
+      "rectangular_rows": 432,
+      "h3_rows": 7440,
+      "h3_cells": 155,
+      "h3_holidays": [
+        "0",
+        "1"
+      ],
+      "h3_non_null_24_hour_lag": 3720,
+      "h3_non_null_24_hour_rolling_mean": 3720,
+      "external_columns": [
+        "events_active_permits",
+        "traffic_mean_speed_mph",
+        "traffic_observations",
+        "weather_prev_day_prcp_mm",
+        "weather_prev_day_tmax_c",
+        "weather_prev_day_tmin_c"
+      ],
+      "h3_extension": "h3 4.5.1 via pre-existing output/sdlc/preprocessing/deps; default Python did not include H3",
+      "log": "output\\sdlc\\loop18\\m2-checks.log",
+      "scope": "fixture GPS path only; model trains on distinct TLC zone counts"
+    },
+    "current_m3": {
+      "hgb_smoke": "Selected hgb_poisson_31: validation MAE 4.5525; test MAE 4.2487, RMSE 5.9149 (n=77490)\nArtifacts: output\\sdlc\\loop18\\prediction",
+      "hgb_results": "output\\sdlc\\loop18\\prediction",
+      "transformer_contract_tests": 5,
+      "test_log": "output\\sdlc\\loop18\\transformer-contract-tests.log",
+      "prior_gpu": {
+        "winner": "E1",
+        "validation_30m_mae": {
+          "E0": 4.074698563113256,
+          "E1": 4.021698449269766,
+          "E2": 4.034836137563025,
+          "E3": 4.053992101677981
+        },
+        "log": "output/sdlc/loop7/gpu-training.log"
+      },
+      "actual_vs_predicted_figure": {
+        "visually_reviewed": true,
+        "path": "output/sdlc/loop18/prediction/actual_vs_predicted.png"
+      }
+    },
+    "current_m4": {
+      "cli_multipliers": [
+        "1",
+        "1.5",
+        "1.26185503498625162"
+      ],
+      "hand_example": "PASS controlled example: demand 6, idle 2, gap 4, multiplier 1.4",
+      "loop17_py_parity_recheck": [
+        {
+          "arm": "E1",
+          "date": "2025-02-08",
+          "traced_ticks": 180,
+          "matched_csvs": 11
+        },
+        {
+          "arm": "E1",
+          "date": "2025-02-12",
+          "traced_ticks": 180,
+          "matched_csvs": 11
+        },
+        {
+          "arm": "candidate",
+          "date": "2025-02-08",
+          "traced_ticks": 180,
+          "matched_csvs": 11
+        },
+        {
+          "arm": "candidate",
+          "date": "2025-02-12",
+          "traced_ticks": 180,
+          "matched_csvs": 11
+        }
+      ]
+    },
+    "current_notebook": {
+      "local_file": "notebooks/taxi_demand_analysis.ipynb",
+      "code_cells": 7,
+      "code_cells_syntax_compiled": true,
+      "full_execution_this_loop": false,
+      "prior_run": "docs/SUBMISSION_VERIFICATION.md Loop 6 seven code cells executed; no fresh clone claim"
+    },
+    "formal": {
+      "source": "docs/results/loop17/summary.json",
+      "scope": "Reuse previous TLC bounded models for operational invariants, not proof of rubric compliance"
+    }
+  }
+}

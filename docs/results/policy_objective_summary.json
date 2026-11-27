@@ -1,0 +1,33 @@
+{
+  "settings": {
+    "incentive_step": 0.1,
+    "incentive_cap": 1.5,
+    "min_destination_gap": 0.15,
+    "sim_date": "2025-01-27",
+    "seed": 1907,
+    "sample_fraction": 0.002,
+    "session_id": "0fbdb513619d4513a7d8a1cd87922a82",
+    "observations_sha256": "2917ccb663cac3cdcde1fba19ada6b97352ba0697dd2d8b450137f40cae04aea",
+    "observation_cutoff_minute": 1350.0
+  },
+  "objective": "Minimize unpicked calls, then mean observed wait across all calls.",
+  "wait_definition": "Scheduled request to observed pickup, or to cutoff if unpicked.",
+  "result": "worse",
+  "unpicked_calls": {
+    "baseline": 19,
+    "policy": 19,
+    "delta_policy_minus_baseline": 0
+  },
+  "all_calls_wait_mean_minutes": {
+    "baseline": 417.71408333333335,
+    "policy": 428.7695833333333,
+    "delta_policy_minus_baseline": 11.055499999999938
+  },
+  "tradeoff": {
+    "nonrevenue_units": {
+      "baseline": 2920.75999,
+      "policy": 3161.491896,
+      "delta_policy_minus_baseline": 240.73190599999998
+    }
+  }
+}

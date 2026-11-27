@@ -1,0 +1,32 @@
+---
+title: "Live policy"
+---
+stateDiagram-v2
+  state "Legend" as legend {
+    lg0: Breaks RelocationRequiresIdle
+    lg1: Path to the RelocationRequiresIdle bug
+  }
+  class lg0 breaks
+  class lg1 bugPath
+  s0: Choose inputs
+  s1: Inputs selected
+  s2: Input rejected
+  s3: Forecast ready: completed
+  s4: Stale response declined
+  s5: Current response: no repositioning
+  s6: Busy taxi repositioned
+  s7: Idle taxi repositioned
+  [*] --> s0
+  s0 --> s1: Choose inputs
+  s1 --> s3: Build completed forecast
+  s1 --> s2: Reject incomplete input
+  s3 --> s4: Decline stale response
+  s3 --> s5: Baseline mode or Passenger waiting
+  s3 --> s6: Reposition busy taxi
+  s3 --> s7: Reposition idle taxi
+  classDef breaks fill:#ffecee,stroke:#e72e3b,stroke-width:2.5px,color:#cd2834
+  class s0 bugPath
+  class s1 bugPath
+  class s3 bugPath
+  class s6 breaks
+  class s6 bugPath

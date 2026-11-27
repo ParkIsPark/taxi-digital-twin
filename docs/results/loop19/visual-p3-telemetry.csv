@@ -1,0 +1,10 @@
+requested_minute,actual_minute,taxi,x,y,z,state,location
+425,425,"Taxi 01",-164,0.04,81,repositioning,"A1"
+425,425,"Taxi 02",0,0.04,-63,idle,"B2"
+425,425,"Taxi 03",164,0.04,-196.6,idle,"C3"
+450,450,"Taxi 01",-10.3667269,0.04,-74.3500061,pickup,"C1"
+450,450,"Taxi 02",217.036667,0.04,76.30643,repositioning,"B2"
+450,450,"Taxi 03",-221.7,0.04,-91.8864059,pickup,"C1"
+480,480,"Taxi 01",116,0.04,-62,repositioning,"B3"
+480,480,"Taxi 02",-125.031219,0.04,-74.3500061,pickup,"C1"
+480,480,"Taxi 03",35.02297,0.04,69.7,carrying,"B2"

@@ -1,0 +1,105 @@
+{
+  "algorithm": {
+    "events": "Exact hourly archive lookup in the separate descriptive sidecar only; no permit values or presence indicators are added to the learning table.",
+    "missing": "Missing rows and individual values remain blank; row and individual-value flags distinguish missing from observed zero.",
+    "observations": "Select the approved NYC Jan 1-2 window; require the full 5-minute by 9-point grid and preserve every original field verbatim. Counts are observed outcomes, not contemporaneous predictors.",
+    "timezone": "Naive America/New_York; aligned keys; ambiguous and nonexistent local times rejected.",
+    "traffic": "At issuance t use only the exact source key floor_hour(t)-2h, treating that key as measurement-hour start and imposing one extra hour after completion. No as-of fill or backfill.",
+    "weather": "At issuance t use only the exact source key floor_hour(t)-24h. Its previous-day values therefore refer to the day before that source key. No as-of fill or backfill."
+  },
+  "coverage": {
+    "event_archive_hours": 48,
+    "event_value_hours": 48,
+    "event_window_hours": 48,
+    "loop19_prev_day_prcp_mm": 2592,
+    "loop19_prev_day_tmax_c": 2592,
+    "loop19_prev_day_tmin_c": 2592,
+    "loop19_traffic_mean_speed_mph": 4968,
+    "loop19_traffic_observations": 4968,
+    "sample_rows": 5184,
+    "traffic_rows": 4968,
+    "weather_rows": 2592
+  },
+  "inputs": {
+    "events": {
+      "extraction": "See module2_preprocessing/GPS_FEATURES.md: fetch_nyc_example.ps1. Archive publication and revision timestamps are unavailable.",
+      "path": "module2_preprocessing\\module2_output\\nyc_events_example.csv",
+      "sha256": "b57768c7eb02a2ab57f26a04396731931072a833c38a374fa382c1f3ca0c916e",
+      "source": "NYC historical permitted event archive, active distinct permits per hour",
+      "url": "https://data.cityofnewyork.us/City-Government/NYC-Permitted-Event-Information-Historical/bkfu-528j/data"
+    },
+    "observations": {
+      "extraction": "See module2_preprocessing/MODULE2.md: calibrate_city_demand.py --fhv ... --yellow ... --weather ... --points ... --features ...; the supplied aggregate's original extraction and raw hash are not independently verified here.",
+      "path": "module2_preprocessing\\module2_output\\observed_features.csv",
+      "sha256": "2917ccb663cac3cdcde1fba19ada6b97352ba0697dd2d8b450137f40cae04aea",
+      "source": "NYC TLC HVFHV January 2025 aggregated observed_features.csv; raw rows are not retained",
+      "url": "https://d37ci6vzurychx.cloudfront.net/trip-data/fhvhv_tripdata_2025-01.parquet"
+    },
+    "traffic": {
+      "extraction": "See module2_preprocessing/GPS_FEATURES.md: fetch_nyc_example.ps1; positive speed and travel time records aggregated hourly.",
+      "path": "module2_preprocessing\\module2_output\\nyc_traffic_example.csv",
+      "sha256": "883e6ec1739cf1830353944a3051707e65f824130f7d2cc68c2ae51c7af062fa",
+      "source": "NYC DOT Manhattan speed proxy, not traffic volume; supported sensors only",
+      "url": "https://data.cityofnewyork.us/Transportation/DOT-Traffic-Speeds/i4gi-tjb9"
+    },
+    "weather": {
+      "extraction": "See module2_preprocessing/GPS_FEATURES.md: noaa_daily_to_features.py on noaa_example_raw.csv.",
+      "path": "module2_preprocessing\\module2_output\\noaa_example.csv",
+      "sha256": "4daead0c7d3b8f2a88522244b3927bd02bf9973cb833d6ff9b0f4c80ce0c1345",
+      "source": "NOAA Central Park daily summaries, transformed to previous-day hourly keys",
+      "url": "https://www.ncei.noaa.gov/access/services/data/v1?dataset=daily-summaries&stations=USW00094728&startDate=2024-12-31&endDate=2025-01-01&dataTypes=PRCP,TMIN,TMAX&units=metric&format=csv"
+    }
+  },
+  "learning_safety": {
+    "conditional_proxy_columns": [
+      "loop19_prev_day_prcp_mm",
+      "loop19_prev_day_tmin_c",
+      "loop19_prev_day_tmax_c",
+      "loop19_traffic_mean_speed_mph",
+      "loop19_traffic_observations"
+    ],
+    "conditions": "The lag rules are conservative assumptions, not verified publication timestamps. Historical source files may have been revised and are not point-in-time snapshots. Do not assume real-time availability or use these proxies in a causal backtest unless historical publication, latency, and revision evidence independently establishes availability at each issuance.",
+    "evaluation": "Split chronologically and fit preprocessing on training data only; no accuracy or feed-availability claim follows from this join.",
+    "events": "The descriptive sidecar is not a model input. No event count or presence feature is usable for causal learning without independently verifiable point-in-time snapshots and publication times.",
+    "original_columns": "Preserved for provenance, not automatically approved predictors. Original observed counts are outcomes and original weather or other context may leak; select inputs and lag outcomes explicitly.",
+    "verified_causal_external_features": []
+  },
+  "outputs": {
+    "descriptive_events": {
+      "path": "output\\sdlc\\loop19\\data\\tlc-exogenous-sample.csv.events-descriptive.csv",
+      "sha256": "23835d2d134b6b466787b6ba213fd4c92e32ca634fa7c19b0b62e77786999244"
+    },
+    "table": {
+      "path": "output\\sdlc\\loop19\\data\\tlc-exogenous-sample.csv",
+      "sha256": "cd275d3255aecc20243ff92087dce8b97177c83fee65b70f859e8337df6e91e7"
+    }
+  },
+  "reproduce": "python module2_preprocessing/join_loop19_exogenous.py --observations <observed_features.csv> --weather <noaa_example.csv> --traffic <nyc_traffic_example.csv> --events <nyc_events_example.csv> --output <output.csv>",
+  "schema": "loop19-exogenous-v1",
+  "units": {
+    "active_permits": "distinct permits",
+    "mean_speed_mph": "miles/hour",
+    "observations": "sensor records",
+    "prev_day_prcp_mm": "mm",
+    "prev_day_tmax_c": "degrees Celsius",
+    "prev_day_tmin_c": "degrees Celsius",
+    "request_count": "requests per point per five minutes"
+  },
+  "window": {
+    "end_exclusive_nyc": "2025-01-03T00:00",
+    "interval_minutes": 5,
+    "points": [
+      "A1",
+      "A2",
+      "A3",
+      "B1",
+      "B2",
+      "B3",
+      "C1",
+      "C2",
+      "C3"
+    ],
+    "rows": 5184,
+    "start_inclusive_nyc": "2025-01-01T00:00"
+  }
+}

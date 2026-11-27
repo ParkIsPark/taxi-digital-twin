@@ -1,0 +1,34 @@
+---
+title: "Loop16 forecast calibration admission"
+---
+stateDiagram-v2
+  s0: phase Start | fit None select None:None | lock None@None #35;0 first None@None | test false:None | unity false
+  s1: phase Fitted | fit Train select None:None | lock None@None #35;0 first None@None | test false:None | unity false
+  s2: phase Chosen | fit Train select Validation:C0 | lock None@None #35;0 first None@None | test false:None | unity false
+  s3: phase Chosen | fit Train select Validation:C1 | lock None@None #35;0 first None@None | test false:None | unity false
+  s4: phase Locked | fit Train select Validation:C0 | lock C0@hash-C0 #35;1 first C0@hash-C0 | test false:None | unity false
+  s5: phase Locked | fit Train select Validation:C1 | lock C1@hash-C1 #35;1 first C1@hash-C1 | test false:None | unity false
+  s6: phase Tested | fit Train select Validation:C0 | lock C0@hash-C0 #35;1 first C0@hash-C0 | test true:Equal | unity false
+  s7: phase Tested | fit Train select Validation:C1 | lock C1@hash-C1 #35;1 first C1@hash-C1 | test true:Better | unity false
+  s8: phase Tested | fit Train select Validation:C1 | lock C1@hash-C1 #35;1 first C1@hash-C1 | test true:Equal | unity false
+  s9: phase Tested | fit Train select Validation:C1 | lock C1@hash-C1 #35;1 first C1@hash-C1 | test true:Worse | unity false
+  s10: phase Done | fit Train select Validation:C0 | lock C0@hash-C0 #35;1 first C0@hash-C0 | test true:Equal | unity false
+  s11: phase Done | fit Train select Validation:C1 | lock C1@hash-C1 #35;1 first C1@hash-C1 | test true:Equal | unity false
+  s12: phase Done | fit Train select Validation:C1 | lock C1@hash-C1 #35;1 first C1@hash-C1 | test true:Worse | unity false
+  s13: phase Unity | fit Train select Validation:C1 | lock C1@hash-C1 #35;1 first C1@hash-C1 | test true:Better | unity true
+  s14: phase Done | fit Train select Validation:C1 | lock C1@hash-C1 #35;1 first C1@hash-C1 | test true:Better | unity true
+  [*] --> s0
+  s0 --> s1: fit: Train
+  s1 --> s2: select: C0
+  s1 --> s3: select: C1
+  s2 --> s4: lock
+  s3 --> s5: lock
+  s4 --> s6: read heldout: Equal
+  s5 --> s7: read heldout: Better
+  s5 --> s8: read heldout: Equal
+  s5 --> s9: read heldout: Worse
+  s6 --> s10: finish
+  s7 --> s13: enter Unity
+  s8 --> s11: finish
+  s9 --> s12: finish
+  s13 --> s14: finish

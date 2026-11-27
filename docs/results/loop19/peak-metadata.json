@@ -1,0 +1,38 @@
+{
+  "protocol": "docs/results/loop19/protocol.json",
+  "protocol_sha256": "1eb984eceb9e5863c30fc63af033a6a39011dcc49e046ac09736757ac21ad2e7",
+  "observations_sha256": "2917ccb663cac3cdcde1fba19ada6b97352ba0697dd2d8b450137f40cae04aea",
+  "selection_sha256": "1cad6d79c19382599d23fc312de710738eb3537214622fb29becf11d7633e978",
+  "evaluation_sha256": "59a349e85a0613fe1243bdb1295113743a0d865072d7db22cecb2580eedb8206",
+  "selected_model": "hgb_poisson_31",
+  "reproduced_validation_mae": {
+    "last_observed": 5.600232288037166,
+    "same_week": 5.784281842818428,
+    "hgb_poisson_15": 4.642786685383818,
+    "hgb_poisson_31": 4.552487084003074
+  },
+  "forecast_acceptance": {
+    "metric": "pooled_30min_mae_peak",
+    "split": "test",
+    "baseline": "last_observed",
+    "rule": "strictly lower",
+    "n": 1716,
+    "selected_model_mae": 28.62368928739572,
+    "baseline_mae": 42.54312354312354,
+    "criterion_met": true,
+    "result": "criterion met"
+  },
+  "test_predictions": "saved evaluation.csv; refit checked at rtol=atol=1e-10",
+  "other_predictions": "refit locked HGB; forecast.py causal baseline features",
+  "same_week_fallback": "forecast.build_features uses last_observed when prior-week data is missing",
+  "unit": "overlapping per-point forecast issues, each summing six five-minute horizons",
+  "evaluator_operational_choices": {
+    "status": "specified by this evaluator before scoring; the plan and protocol do not uniquely specify these details",
+    "threshold_scope": "per point, from training issues only",
+    "window": "six consecutive five-minute bins per issue; issues advance every five minutes and overlap",
+    "peak_comparison": "actual 30-minute sum >= its point's threshold, including ties"
+  },
+  "unchanged_gates": "forecast MAE must be strictly lower than last_observed; the protocol's operational cost guard remains 1.40 times baseline",
+  "empty_group_metrics": "null/blank; n=0",
+  "interpretation": "forecast acceptance is evaluated as preregistered; no policy effect is asserted"
+}

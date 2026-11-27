@@ -1,0 +1,39 @@
+---
+title: "Loop17 decision trace: OFF / ON (bounded)"
+---
+stateDiagram-v2
+  state "Legend" as legend {
+    lg0: Breaks AtMostOne
+    lg1: Path to the AtMostOne bug
+  }
+  class lg0 breaks
+  class lg1 bugPath
+  s0: ready
+  s1: first tick | blocked, no start | recorded
+  s2: first tick | allowed, start | recorded
+  s3: first tick | allowed, start | recorded | ranking mismatch, double start
+  s4: second tick | blocked, no start | recorded
+  s5: second tick | blocked, no start | recorded | ranking mismatch, double start
+  s6: second tick | allowed, start | recorded
+  s7: second tick | allowed, no start | recorded
+  s8: second tick | allowed, start | recorded | ranking mismatch, double start
+  s9: second tick | allowed, no start | recorded | ranking mismatch, double start
+  [*] --> s0
+  s0 --> s1: shared snapshot processed
+  s0 --> s2: shared snapshot processed
+  s0 --> s3: shared snapshot processed
+  s1 --> s4: shared snapshot processed
+  s1 --> s6: shared snapshot processed
+  s1 --> s8: shared snapshot processed
+  s2 --> s4: shared snapshot processed
+  s2 --> s7: shared snapshot processed
+  s2 --> s6: shared snapshot processed
+  s3 --> s5: shared snapshot processed
+  s3 --> s9: shared snapshot processed
+  classDef breaks fill:#ffecee,stroke:#e72e3b,stroke-width:2.5px,color:#cd2834
+  class s0 bugPath
+  class s3 breaks
+  class s3 bugPath
+  class s5 breaks
+  class s8 breaks
+  class s9 breaks

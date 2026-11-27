@@ -1,0 +1,57 @@
+{
+  "selected_model": "hgb_poisson_15",
+  "selection_metric": "overall validation MAE",
+  "validation_mae": {
+    "hgb_poisson_15": 0.07690524967385394,
+    "hgb_poisson_31": 0.0777686705072944
+  },
+  "tie_break_order": [
+    "hgb_poisson_15",
+    "hgb_poisson_31"
+  ],
+  "candidate_configurations": {
+    "hgb_poisson_15": {
+      "loss": "poisson",
+      "max_leaf_nodes": 15,
+      "max_iter": 100,
+      "early_stopping": false,
+      "random_state": 42
+    },
+    "hgb_poisson_31": {
+      "loss": "poisson",
+      "max_leaf_nodes": 31,
+      "max_iter": 120,
+      "early_stopping": false,
+      "random_state": 42
+    }
+  },
+  "features": [
+    "last_observed",
+    "same_week",
+    "horizon_minutes",
+    "target_hour",
+    "target_day_of_week",
+    "target_day_of_month",
+    "target_month",
+    "target_minute_sin",
+    "target_minute_cos",
+    "point_A1",
+    "point_A2",
+    "point_A3",
+    "point_B1",
+    "point_B2",
+    "point_B3",
+    "point_C1",
+    "point_C2",
+    "point_C3"
+  ],
+  "validation_start": "2025-01-22T00:00:00",
+  "test_start": "2025-01-27T00:00:00",
+  "sim_date": "2025-01-27",
+  "sample_fraction": 0.002,
+  "seed": 1907,
+  "historical_original_volume": 1277968,
+  "historical_scaled_volume": 2574,
+  "train_scaled_target_volume": 12104,
+  "validation_scaled_target_volume": 3323
+}

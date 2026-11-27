@@ -1,0 +1,27 @@
+---
+title: "셀별 시간 관측과 1시간 전 지연값"
+---
+stateDiagram-v2
+  state "Legend" as legend {
+    lg0: Breaks LagIsPreviousHour
+    lg1: Path to the LagIsPreviousHour bug
+  }
+  class lg0 breaks
+  class lg1 bugPath
+  s0: 관측 대기
+  s1: 현재 시간 관측 완료: 관측 0
+  s2: 현재 시간 관측 완료: 관측 1
+  s3: 1시간 전 지연값 게시: 잘못된 지연값 또는 출처
+  s4: 세 시간 처리 완료
+  [*] --> s0
+  s0 --> s1: 현재 시간 관측 0 기록
+  s0 --> s2: 현재 시간 관측 1 기록
+  s1 --> s3: 현재 시간 건수를 지연값에 사용
+  s2 --> s3: 현재 시간 건수를 지연값에 사용
+  s3 --> s0: 게시 후 현재 관측을 이력에 추가
+  s3 --> s4: 게시 후 현재 관측을 이력에 추가
+  classDef breaks fill:#ffecee,stroke:#e72e3b,stroke-width:2.5px,color:#cd2834
+  class s0 bugPath
+  class s1 bugPath
+  class s3 breaks
+  class s3 bugPath

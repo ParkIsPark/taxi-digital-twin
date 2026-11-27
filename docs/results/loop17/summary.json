@@ -1,0 +1,769 @@
+{
+  "days": [
+    {
+      "date": "2025-02-08",
+      "minute": 715,
+      "prior_starts_count": 0,
+      "prior_events_count": 27,
+      "boundary_equal": true,
+      "state": {
+        "fleet_equal": true,
+        "waiting_equal": true,
+        "input_supply_equal": true,
+        "minimum_shortage_equal": true,
+        "preset_equal": true
+      },
+      "classification": {
+        "classification": "destination_threshold_crossing",
+        "common_pretransition_inputs": true,
+        "threshold_screening": [
+          {
+            "point_id": "B1",
+            "screened_arm": "E1",
+            "net_shortage": 0.0734523480733232,
+            "minimum_shortage": 0.08
+          }
+        ],
+        "changed_points_by_field": {
+          "demand": [
+            "A1",
+            "A2",
+            "A3",
+            "B1",
+            "B2",
+            "B3",
+            "C1",
+            "C2",
+            "C3"
+          ],
+          "multiplier": [
+            "A1",
+            "A3",
+            "B1",
+            "B2",
+            "B3",
+            "C1",
+            "C2"
+          ],
+          "gap": [
+            "A1",
+            "A3",
+            "B1",
+            "B2",
+            "B3",
+            "C1",
+            "C2"
+          ],
+          "net_shortage": [
+            "A1",
+            "A2",
+            "A3",
+            "B1",
+            "B2",
+            "B3",
+            "C1",
+            "C2",
+            "C3"
+          ],
+          "rank": [
+            "B1"
+          ]
+        },
+        "chosen_destinations_by_arm": {
+          "B1": {
+            "E1": {
+              "rank": 0,
+              "demand": 0.0734523480733232,
+              "multiplier": 1.0146904696146646
+            },
+            "candidate": {
+              "rank": 1,
+              "demand": 0.0803414922394279,
+              "multiplier": 1.0160682984478857
+            }
+          }
+        },
+        "attempts_equal": false,
+        "note": "Common pretransition inputs require comparable measured prestate and equal same-tick event boundaries; differing boundary rows leave ordering and common state uncertain. Audited ranks reflect double-precision screening and ordering; displayed trace decimals may round across a cutoff or tie. Observed screening, rank, demand, multiplier and attempts are not a counterfactual causal test."
+      },
+      "split": {
+        "E1": {
+          "outcome": "no_start",
+          "start": [
+            "",
+            "",
+            ""
+          ],
+          "waiting": 0,
+          "threshold": 0.08,
+          "points": [
+            {
+              "point_id": "A1",
+              "net_shortage": 0.0541203937530515,
+              "rank": 0,
+              "multiplier": 1.0108240787506102,
+              "idle_taxis": 0,
+              "inbound_taxis": 0
+            },
+            {
+              "point_id": "B1",
+              "net_shortage": 0.0734523480733232,
+              "rank": 0,
+              "multiplier": 1.0146904696146646,
+              "idle_taxis": 0,
+              "inbound_taxis": 0
+            },
+            {
+              "point_id": "C2",
+              "net_shortage": 0.0535278034210202,
+              "rank": 0,
+              "multiplier": 1.010705560684204,
+              "idle_taxis": 0,
+              "inbound_taxis": 0
+            }
+          ],
+          "attempts": [],
+          "actual_reposition_at_split": [],
+          "next_two_assignments": {
+            "Taxi 01": [
+              {
+                "event": "assigned",
+                "call_id": "10",
+                "request_minute": "937.633",
+                "event_minute": "937.641",
+                "origin": "A2",
+                "destination": "A3",
+                "passengers": "1",
+                "taxi": "Taxi 01",
+                "day_type": "weekend",
+                "seed": "1907"
+              },
+              {
+                "event": "assigned",
+                "call_id": "14",
+                "request_minute": "1001.833",
+                "event_minute": "1001.838",
+                "origin": "C2",
+                "destination": "B2",
+                "passengers": "1",
+                "taxi": "Taxi 01",
+                "day_type": "weekend",
+                "seed": "1907"
+              }
+            ]
+          },
+          "terminal_mean_wait": 14.317311604817709
+        },
+        "candidate": {
+          "outcome": "started",
+          "start": [
+            "Taxi 01",
+            "A2",
+            "B1"
+          ],
+          "waiting": 0,
+          "threshold": 0.08,
+          "points": [
+            {
+              "point_id": "A1",
+              "net_shortage": 0.0538620017667012,
+              "rank": 0,
+              "multiplier": 1.0107724003533405,
+              "idle_taxis": 0,
+              "inbound_taxis": 0
+            },
+            {
+              "point_id": "B1",
+              "net_shortage": 0.0803414922394279,
+              "rank": 1,
+              "multiplier": 1.0160682984478857,
+              "idle_taxis": 0,
+              "inbound_taxis": 0
+            },
+            {
+              "point_id": "C2",
+              "net_shortage": 0.0538397560712627,
+              "rank": 0,
+              "multiplier": 1.0107679512142524,
+              "idle_taxis": 0,
+              "inbound_taxis": 0
+            }
+          ],
+          "attempts": [
+            {
+              "rank": 1,
+              "taxi": "Taxi 01",
+              "origin": "A2",
+              "destination": "B1",
+              "outcome": "started",
+              "eta": "7.4947810691002559",
+              "limit": "30",
+              "route_units": "258.44787621498108"
+            }
+          ],
+          "actual_reposition_at_split": [
+            {
+              "event": "started",
+              "decision_minute": "715",
+              "event_minute": "715.000",
+              "taxi": "Taxi 01",
+              "origin": "A2",
+              "destination": "B1"
+            },
+            {
+              "event": "arrived",
+              "decision_minute": "715",
+              "event_minute": "722.671",
+              "taxi": "Taxi 01",
+              "origin": "A2",
+              "destination": "B1"
+            }
+          ],
+          "next_two_assignments": {
+            "Taxi 01": [
+              {
+                "event": "assigned",
+                "call_id": "11",
+                "request_minute": "937.683",
+                "event_minute": "937.687",
+                "origin": "B1",
+                "destination": "B1",
+                "passengers": "1",
+                "taxi": "Taxi 01",
+                "day_type": "weekend",
+                "seed": "1907"
+              },
+              {
+                "event": "assigned",
+                "call_id": "16",
+                "request_minute": "1056.883",
+                "event_minute": "1056.891",
+                "origin": "B2",
+                "destination": "B1",
+                "passengers": "1",
+                "taxi": "Taxi 01",
+                "day_type": "weekend",
+                "seed": "1907"
+              }
+            ]
+          },
+          "terminal_mean_wait": 16.016172863188245
+        }
+      },
+      "first_changed_assignment_or_pickup_call": {
+        "date": "2025-02-08",
+        "call_id": "9",
+        "scheduled_minute": "817.817",
+        "origin": "C1",
+        "destination": "B1",
+        "passengers": 1,
+        "status": "after_first",
+        "E1_wait_minutes": "6.255",
+        "candidate_wait_minutes": "12.145",
+        "delta_wait_minutes": "5.890",
+        "delta_sign": "positive",
+        "changed": "true",
+        "E1_requested_minute": "817.817",
+        "E1_assigned_minute": "817.817",
+        "E1_picked_up_minute": "824.072",
+        "E1_dropped_off_minute": "841.937",
+        "E1_assigned_taxi": "Taxi 02",
+        "E1_pickup_taxi": "Taxi 02",
+        "E1_dropoff_taxi": "Taxi 02",
+        "E1_terminal_status": "dropped_off",
+        "candidate_requested_minute": "817.817",
+        "candidate_assigned_minute": "817.817",
+        "candidate_picked_up_minute": "829.962",
+        "candidate_dropped_off_minute": "846.006",
+        "candidate_assigned_taxi": "Taxi 03",
+        "candidate_pickup_taxi": "Taxi 03",
+        "candidate_dropoff_taxi": "Taxi 03",
+        "candidate_terminal_status": "dropped_off",
+        "running_delta_minutes": "-7.657"
+      },
+      "calls": 21,
+      "changed_call_histories": 14,
+      "event_wait_totals": {
+        "E1": 300.664,
+        "candidate": 336.34
+      },
+      "event_wait_delta": 35.676
+    },
+    {
+      "date": "2025-02-12",
+      "minute": 435,
+      "prior_starts_count": 2,
+      "prior_events_count": 0,
+      "boundary_equal": true,
+      "state": {
+        "fleet_equal": true,
+        "waiting_equal": true,
+        "input_supply_equal": true,
+        "minimum_shortage_equal": true,
+        "preset_equal": true
+      },
+      "classification": {
+        "classification": "destination_ranking_changed",
+        "common_pretransition_inputs": true,
+        "threshold_screening": [],
+        "changed_points_by_field": {
+          "demand": [
+            "A1",
+            "A2",
+            "A3",
+            "B1",
+            "B2",
+            "B3",
+            "C1",
+            "C2",
+            "C3"
+          ],
+          "multiplier": [
+            "A1",
+            "A2",
+            "A3",
+            "B1",
+            "B2",
+            "B3",
+            "C1",
+            "C2"
+          ],
+          "gap": [
+            "A1",
+            "A2",
+            "A3",
+            "B1",
+            "B2",
+            "B3",
+            "C1",
+            "C2"
+          ],
+          "net_shortage": [
+            "A1",
+            "A2",
+            "A3",
+            "B1",
+            "B2",
+            "B3",
+            "C1",
+            "C2",
+            "C3"
+          ],
+          "rank": [
+            "A1",
+            "B1",
+            "C2"
+          ]
+        },
+        "chosen_destinations_by_arm": {
+          "A1": {
+            "E1": {
+              "rank": 3,
+              "demand": 0.0878113660812374,
+              "multiplier": 1.0175622732162477
+            },
+            "candidate": {
+              "rank": 1,
+              "demand": 0.0979139531531231,
+              "multiplier": 1.0195827906306243
+            }
+          },
+          "C2": {
+            "E1": {
+              "rank": 1,
+              "demand": 0.0936325289408364,
+              "multiplier": 1.0187265057881674
+            },
+            "candidate": {
+              "rank": 2,
+              "demand": 0.0928865043658138,
+              "multiplier": 1.018577300873163
+            }
+          }
+        },
+        "attempts_equal": false,
+        "note": "Common pretransition inputs require comparable measured prestate and equal same-tick event boundaries; differing boundary rows leave ordering and common state uncertain. Audited ranks reflect double-precision screening and ordering; displayed trace decimals may round across a cutoff or tie. Observed screening, rank, demand, multiplier and attempts are not a counterfactual causal test."
+      },
+      "split": {
+        "E1": {
+          "outcome": "started",
+          "start": [
+            "Taxi 03",
+            "C3",
+            "C2"
+          ],
+          "waiting": 0,
+          "threshold": 0.08,
+          "points": [
+            {
+              "point_id": "A1",
+              "net_shortage": 0.0878113660812374,
+              "rank": 3,
+              "multiplier": 1.0175622732162477,
+              "idle_taxis": 0,
+              "inbound_taxis": 0
+            },
+            {
+              "point_id": "A2",
+              "net_shortage": 0.0809864012400306,
+              "rank": 4,
+              "multiplier": 1.0161972802480062,
+              "idle_taxis": 0,
+              "inbound_taxis": 0
+            },
+            {
+              "point_id": "B1",
+              "net_shortage": 0.0884289182027178,
+              "rank": 2,
+              "multiplier": 1.0176857836405435,
+              "idle_taxis": 0,
+              "inbound_taxis": 0
+            },
+            {
+              "point_id": "C2",
+              "net_shortage": 0.0936325289408364,
+              "rank": 1,
+              "multiplier": 1.0187265057881674,
+              "idle_taxis": 0,
+              "inbound_taxis": 0
+            }
+          ],
+          "attempts": [
+            {
+              "rank": 1,
+              "taxi": "Taxi 01",
+              "origin": "A1",
+              "destination": "C2",
+              "outcome": "relocating",
+              "eta": "",
+              "limit": "",
+              "route_units": ""
+            },
+            {
+              "rank": 1,
+              "taxi": "Taxi 02",
+              "origin": "B2",
+              "destination": "C2",
+              "outcome": "relocating",
+              "eta": "",
+              "limit": "",
+              "route_units": ""
+            },
+            {
+              "rank": 1,
+              "taxi": "Taxi 03",
+              "origin": "C3",
+              "destination": "C2",
+              "outcome": "started",
+              "eta": "3.8830251454180233",
+              "limit": "30",
+              "route_units": "154.76846885681152"
+            }
+          ],
+          "actual_reposition_at_split": [
+            {
+              "event": "started",
+              "decision_minute": "435",
+              "event_minute": "435.000",
+              "taxi": "Taxi 03",
+              "origin": "C3",
+              "destination": "C2"
+            },
+            {
+              "event": "arrived",
+              "decision_minute": "435",
+              "event_minute": "439.079",
+              "taxi": "Taxi 03",
+              "origin": "C3",
+              "destination": "C2"
+            }
+          ],
+          "next_two_assignments": {
+            "Taxi 03": [
+              {
+                "event": "assigned",
+                "call_id": "2",
+                "request_minute": "442.350",
+                "event_minute": "444.310",
+                "origin": "B2",
+                "destination": "B3",
+                "passengers": "1",
+                "taxi": "Taxi 03",
+                "day_type": "weekday",
+                "seed": "1907"
+              },
+              {
+                "event": "assigned",
+                "call_id": "4",
+                "request_minute": "488.650",
+                "event_minute": "491.891",
+                "origin": "A3",
+                "destination": "A3",
+                "passengers": "1",
+                "taxi": "Taxi 03",
+                "day_type": "weekday",
+                "seed": "1907"
+              }
+            ]
+          },
+          "terminal_mean_wait": 17.977153778076172
+        },
+        "candidate": {
+          "outcome": "started",
+          "start": [
+            "Taxi 03",
+            "C3",
+            "A1"
+          ],
+          "waiting": 0,
+          "threshold": 0.08,
+          "points": [
+            {
+              "point_id": "A1",
+              "net_shortage": 0.0979139531531231,
+              "rank": 1,
+              "multiplier": 1.0195827906306243,
+              "idle_taxis": 0,
+              "inbound_taxis": 0
+            },
+            {
+              "point_id": "A2",
+              "net_shortage": 0.0824547978351476,
+              "rank": 4,
+              "multiplier": 1.0164909595670295,
+              "idle_taxis": 0,
+              "inbound_taxis": 0
+            },
+            {
+              "point_id": "B1",
+              "net_shortage": 0.0883263817923088,
+              "rank": 3,
+              "multiplier": 1.0176652763584615,
+              "idle_taxis": 0,
+              "inbound_taxis": 0
+            },
+            {
+              "point_id": "C2",
+              "net_shortage": 0.0928865043658138,
+              "rank": 2,
+              "multiplier": 1.018577300873163,
+              "idle_taxis": 0,
+              "inbound_taxis": 0
+            }
+          ],
+          "attempts": [
+            {
+              "rank": 1,
+              "taxi": "Taxi 01",
+              "origin": "A1",
+              "destination": "A1",
+              "outcome": "relocating",
+              "eta": "",
+              "limit": "",
+              "route_units": ""
+            },
+            {
+              "rank": 1,
+              "taxi": "Taxi 02",
+              "origin": "B2",
+              "destination": "A1",
+              "outcome": "relocating",
+              "eta": "",
+              "limit": "",
+              "route_units": ""
+            },
+            {
+              "rank": 1,
+              "taxi": "Taxi 03",
+              "origin": "C3",
+              "destination": "A1",
+              "outcome": "started",
+              "eta": "13.447202848902736",
+              "limit": "30",
+              "route_units": "562.66737008094788"
+            }
+          ],
+          "actual_reposition_at_split": [
+            {
+              "event": "started",
+              "decision_minute": "435",
+              "event_minute": "435.000",
+              "taxi": "Taxi 03",
+              "origin": "C3",
+              "destination": "A1"
+            },
+            {
+              "event": "arrived",
+              "decision_minute": "435",
+              "event_minute": "453.231",
+              "taxi": "Taxi 03",
+              "origin": "C3",
+              "destination": "A1"
+            }
+          ],
+          "next_two_assignments": {
+            "Taxi 03": [
+              {
+                "event": "assigned",
+                "call_id": "3",
+                "request_minute": "460.933",
+                "event_minute": "471.321",
+                "origin": "A3",
+                "destination": "C1",
+                "passengers": "1",
+                "taxi": "Taxi 03",
+                "day_type": "weekday",
+                "seed": "1907"
+              },
+              {
+                "event": "assigned",
+                "call_id": "5",
+                "request_minute": "507.450",
+                "event_minute": "511.872",
+                "origin": "B1",
+                "destination": "B1",
+                "passengers": "1",
+                "taxi": "Taxi 03",
+                "day_type": "weekday",
+                "seed": "1907"
+              }
+            ]
+          },
+          "terminal_mean_wait": 16.741912841796875
+        }
+      },
+      "first_changed_assignment_or_pickup_call": {
+        "date": "2025-02-12",
+        "call_id": "2",
+        "scheduled_minute": "442.350",
+        "origin": "B2",
+        "destination": "B3",
+        "passengers": 1,
+        "status": "after_first",
+        "E1_wait_minutes": "27.436",
+        "candidate_wait_minutes": "18.826",
+        "delta_wait_minutes": "-8.610",
+        "delta_sign": "negative",
+        "changed": "true",
+        "E1_requested_minute": "442.357",
+        "E1_assigned_minute": "444.310",
+        "E1_picked_up_minute": "469.786",
+        "E1_dropped_off_minute": "491.891",
+        "E1_assigned_taxi": "Taxi 03",
+        "E1_pickup_taxi": "Taxi 03",
+        "E1_dropoff_taxi": "Taxi 03",
+        "E1_terminal_status": "dropped_off",
+        "candidate_requested_minute": "442.357",
+        "candidate_assigned_minute": "452.332",
+        "candidate_picked_up_minute": "461.176",
+        "candidate_dropped_off_minute": "480.753",
+        "candidate_assigned_taxi": "Taxi 02",
+        "candidate_pickup_taxi": "Taxi 02",
+        "candidate_dropoff_taxi": "Taxi 02",
+        "candidate_terminal_status": "dropped_off",
+        "running_delta_minutes": "-27.243"
+      },
+      "calls": 24,
+      "changed_call_histories": 24,
+      "event_wait_totals": {
+        "E1": 431.453,
+        "candidate": 401.808
+      },
+      "event_wait_delta": -29.645
+    }
+  ],
+  "pooled": {
+    "calls": 45,
+    "event_wait_totals": {
+      "E1": 732.117,
+      "candidate": 738.148
+    },
+    "event_wait_means": {
+      "E1": 16.269266666666667,
+      "candidate": 16.403288888888888
+    },
+    "event_wait_delta": 6.031,
+    "event_wait_delta_sign": "positive",
+    "terminal_mean_times_calls": {
+      "E1": 732.115234375,
+      "candidate": 738.1455383300781
+    },
+    "terminal_weighted_means": {
+      "E1": 16.269227430555556,
+      "candidate": 16.403234185112847
+    }
+  },
+  "trace_verification": {
+    "passed": true,
+    "assembly_sha256": "78764df2d3dd4ec9245497ae015cb1138fbd330b2553a6865897931aefd1611d",
+    "cases": [
+      {
+        "arm": "E1",
+        "date": "2025-02-08",
+        "passed": true,
+        "off_on_csv_matches": 11,
+        "historic_csv_matches": 11,
+        "trace_rows": 180,
+        "starts": 31,
+        "eta_rows": 31
+      },
+      {
+        "arm": "E1",
+        "date": "2025-02-12",
+        "passed": true,
+        "off_on_csv_matches": 11,
+        "historic_csv_matches": 11,
+        "trace_rows": 180,
+        "starts": 54,
+        "eta_rows": 54
+      },
+      {
+        "arm": "candidate",
+        "date": "2025-02-08",
+        "passed": true,
+        "off_on_csv_matches": 11,
+        "historic_csv_matches": 11,
+        "trace_rows": 180,
+        "starts": 32,
+        "eta_rows": 32
+      },
+      {
+        "arm": "candidate",
+        "date": "2025-02-12",
+        "passed": true,
+        "off_on_csv_matches": 11,
+        "historic_csv_matches": 11,
+        "trace_rows": 180,
+        "starts": 53,
+        "eta_rows": 53
+      }
+    ]
+  },
+  "tla": {
+    "Normal": [
+      "Model checking completed. No error has been found.",
+      "146 states generated, 31 distinct states found, 0 states left on queue.",
+      "The depth of the complete state graph search is 3."
+    ],
+    "TraceMutates": [
+      "Error: Invariant Noninterference is violated.",
+      "2 states generated, 2 distinct states found, 0 states left on queue.",
+      "The depth of the complete state graph search is 2."
+    ],
+    "RankMutates": [
+      "Error: Invariant DeterministicOrder is violated.",
+      "14 states generated, 7 distinct states found, 5 states left on queue.",
+      "The depth of the complete state graph search is 2."
+    ],
+    "MissingTrace": [
+      "Error: Invariant TraceCorrect is violated.",
+      "3 states generated, 3 distinct states found, 1 states left on queue.",
+      "The depth of the complete state graph search is 2."
+    ],
+    "DoubleCommit": [
+      "Error: Invariant AtMostOne is violated.",
+      "4 states generated, 4 distinct states found, 2 states left on queue.",
+      "The depth of the complete state graph search is 2."
+    ]
+  }
+}

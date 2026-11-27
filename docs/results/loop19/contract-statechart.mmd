@@ -1,0 +1,19 @@
+---
+title: "Loop19: sample join and policy lock (bounded)"
+---
+stateDiagram-v2
+  s0: ready
+  s1: snapshot captured
+  s2: joined | exact past
+  s3: joined | missing
+  s4: calibration complete
+  s5: finalist pinned
+  s6: holdout after lock
+  [*] --> s0
+  s0 --> s1: classify snapshot
+  s1 --> s3: join exact key#59; separate outcome
+  s1 --> s2: join exact key#59; separate outcome
+  s2 --> s4: complete calibration
+  s3 --> s4: complete calibration
+  s4 --> s5: pin one finalist
+  s5 --> s6: read holdout

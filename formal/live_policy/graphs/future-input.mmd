@@ -1,0 +1,38 @@
+---
+title: "Live policy"
+---
+stateDiagram-v2
+  state "Legend" as legend {
+    lg0: Breaks ForecastUsesCompleted
+    lg1: Breaks ForecastUsesCompleted in some cases
+    lg2: Path to the ForecastUsesCompleted bug
+  }
+  class lg0 breaks
+  class lg1 mayBreak
+  class lg2 bugPath
+  s0: Choose inputs
+  s1: Inputs selected
+  s2: Forecast ready: completed
+  s3: Forecast ready: incomplete
+  s4: Stale response declined
+  s5: Current response: no repositioning
+  s6: Idle taxi repositioned
+  [*] --> s0
+  s0 --> s1: Choose inputs
+  s1 --> s2: Build completed forecast
+  s1 --> s3: Build incomplete forecast
+  s2 --> s4: Decline stale response
+  s3 --> s4: Decline stale response
+  s2 --> s5: Baseline mode or Passenger waiting or Busy taxi stays put
+  s3 --> s5: Baseline mode or Passenger waiting or Busy taxi stays put
+  s2 --> s6: Reposition idle taxi
+  s3 --> s6: Reposition idle taxi
+  classDef breaks fill:#ffecee,stroke:#e72e3b,stroke-width:2.5px,color:#cd2834
+  classDef mayBreak fill:#fff3e6,stroke:#e8730c,stroke-width:2.5px,color:#b85a06
+  class s0 bugPath
+  class s1 bugPath
+  class s3 breaks
+  class s3 bugPath
+  class s4 mayBreak
+  class s5 mayBreak
+  class s6 mayBreak

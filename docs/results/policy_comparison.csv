@@ -1,0 +1,15 @@
+metric,baseline,policy,delta_policy_minus_baseline
+requested_calls,24,24,0
+picked_up_calls,5,5,0
+pickup_share,0.20833333333333334,0.20833333333333334,0.0
+unpicked_calls,19,19,0
+completed_trips,3,2,-1
+wait_median_minutes,453.178,505.01099999999997,51.83299999999997
+wait_p90_minutes,539.5496,646.4824,106.93279999999993
+reposition_departures,0,1,1
+reposition_arrivals,0,1,1
+pickup_approach_units,2920.75999,2649.652318,-271.1076720000001
+reposition_units,0.0,511.839578,511.839578
+nonrevenue_units,2920.75999,3161.491896,240.73190599999998
+all_calls_wait_total_minutes,10025.138,10290.47,265.3319999999985
+all_calls_wait_mean_minutes,417.71408333333335,428.7695833333333,11.055499999999938

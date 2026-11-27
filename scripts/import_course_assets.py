@@ -9,6 +9,7 @@ import zipfile
 
 PACKAGES = (
     "animation/carwheel_move",
+    "animation/kickboard_fall",
     "effect/MapSetting_2",
     "map/street_main",
     "object/car_taxi",
@@ -17,7 +18,7 @@ PACKAGES = (
     "object/obs_kickboard",
 )
 ASSET_FOLDERS = {"00_Model", "Map", "object", "effect", "animation"}
-PROJECT = Path(__file__).resolve().parent.parent / "taxi-simulation"
+PROJECT = Path(__file__).resolve().parent.parent / "module1_simulation"
 
 
 def read_unitypackage(source):

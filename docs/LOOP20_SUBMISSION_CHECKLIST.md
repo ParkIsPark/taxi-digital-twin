@@ -45,7 +45,7 @@ Get-Content -LiteralPath $json -Raw | ConvertFrom-Json | Out-Null
 
 | 요구사항 | 범위와 저장소 근거 | 상태 |
 |---|---|---|
-| 공간 인덱싱·시간 분해·시계열 피처 | [모듈](../module2_preprocessing/), [감사](LOOP19_ASSIGNMENT_AUDIT.md): H3 모의 GPS 피처 7,440행, 오프라인 리플레이 | 로컬 확인; 실제 라이브 소스 대기 |
+| 공간 인덱싱·시간 분해·시계열 피처 | [모듈](../module2_preprocessing/), [감사](LOOP19_ASSIGNMENT_AUDIT.md): H3 모의 GPS 피처 7,440행, 오프라인 리플레이 | 로컬 확인; 라이브 소스 미연동 |
 | 외부 데이터 결합·결측 처리 | 같은 감사의 날씨·교통 지연 조인 5,184행. 이벤트는 게시 시각이 불명확해 HGB 입력에서 제외 | 범위 한정 |
 | 데이터 출처 | [data/](../data/)에는 소량 샘플과 로드 안내. 공식 NYC 택시 공개 데이터는 §7에서 허용하는 대체 데이터 | 로컬 확인 |
 
@@ -55,7 +55,7 @@ Get-Content -LiteralPath $json -Raw | ConvertFrom-Json | Out-Null
 |---|---|---|
 | 시간순 분할·모델 학습·평가 및 시각화 | [모듈](../module3_prediction/), [노트북](../notebooks/taxi_demand_analysis.ipynb), [README](../README.md), [REPORT](../REPORT.md) | 로컬 실행 증거 |
 | 피크 평가 | [메타데이터](results/loop19/peak-metadata.json): HGB 피크 중첩 윈도 1,716개에서 MAE 기준선 42.54, 모델 28.62. 고정 E1 Unity 배치와 별도 평가 | 범위 한정 |
-| 평가지표 | MAE 기준선 대비 결과를 확인. §6의 MAPE 등은 결과 예시이며 필수 점수 기준은 제시되지 않음 | 확인 |
+| 평가지표 | MAE 기준선 대비 결과를 확인. | 확인 |
 
 ## M4 · 동적 배차
 
@@ -68,9 +68,9 @@ Get-Content -LiteralPath $json -Raw | ConvertFrom-Json | Out-Null
 ## 제출물과 최종 확인
 
 - 필수 구조: [data/](../data/), [module1_simulation/](../module1_simulation/), [module2_preprocessing/](../module2_preprocessing/), [module3_prediction/](../module3_prediction/), [module4_dispatch/](../module4_dispatch/), [notebooks/](../notebooks/), [docs/](./), 루트 [README.md](../README.md), [REPORT.md](../REPORT.md).
-- [발표 자료](loop20/Taxi_Digital_Twin_Walkthrough.pptx)는 사용자 요청 제출물입니다. 과제의 필수 항목은 아닙니다. 동영상 제출 요구는 없습니다.
-- 선행 `d0d58be` 정확 클론 증명은 [추적된 증명](results/loop20/predecessor-candidate-proof.json)에 있습니다. Unity 6000.3.27f1 실행 로그와 노트북 실행 증거는 [Loop 19 감사](LOOP19_ASSIGNMENT_AUDIT.md)를 참조하며, 실행 증거의 소스 후보는 `4774fb8`입니다. 포장 전 최종 후보 해시는 확정하지 않습니다.
-- [Loop 20 인계](results/loop20/handoff.md)에서 로컬 클론의 폴더·링크와 PPTX 파일 확인 결과를 볼 수 있습니다. **GitHub 제출은 대기 중**입니다.
+- [발표 자료](loop20/Taxi_Digital_Twin_Walkthrough.pptx): 15장, 네이티브 차트 2개(8·14장). 증빙: [walkthrough-proof.json](results/loop20/walkthrough-proof.json)
+- 선행 `d0d58be` 정확 클론 증명은 [추적된 증명](results/loop20/predecessor-candidate-proof.json)에 있습니다. Unity 6000.3.27f1 실행 로그와 노트북 실행 증거는 [Loop 19 감사](LOOP19_ASSIGNMENT_AUDIT.md)를 참조하며, 실행 증거의 소스 후보는 `4774fb8`입니다.
+- 제출 저장소: https://github.com/ParkIsPark/taxi-digital-twin (`main`). 요약은 [Loop 20 인계](results/loop20/handoff.md)에 있습니다.
 
 ### 평가자 확인 순서
 
@@ -78,4 +78,3 @@ Get-Content -LiteralPath $json -Raw | ConvertFrom-Json | Out-Null
 - [ ] [정적 인벤토리](results/loop20/scene-census.json)의 필수 활성 이름과 [장면 화면](results/loop19/visual-pair.png)의 3×3 형태를 확인하고, 제공 클립·효과의 통합 및 런타임 재생을 별도로 확인한다.
 - [ ] 노트북과 보고서에서 MAE 기준선, 피크 평가 범위 및 E1 배치의 구분을 확인한다.
 - [ ] 홀드아웃 일별 결과와 2월 12일 P3 화면을 확인한다.
-- [ ] 최종 브랜치 검증 후 GitHub 제출 상태를 확인한다.

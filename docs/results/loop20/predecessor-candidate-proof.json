@@ -20,6 +20,5 @@
   "fresh_calibration_lock": "byte-identical",
   "original_index_sha256": "18712cd5eba47578b878768d3db8651ae7da51ba046c2b76a2d8738b568ef45f",
   "original_status_preserved": true,
-  "git_diff_check": "passed with cr-at-eol for pinned source CRLF",
-  "publication": "pending"
+  "git_diff_check": "passed with cr-at-eol for pinned source CRLF"
 }

@@ -322,7 +322,7 @@ try {
         if ((IndexFingerprint $indexPath) -cne $originalFingerprint) { throw 'Original index fingerprint changed; branch not updated.' }
         [void](GitBytes -Arguments @('update-ref',$branch,$commit,$expectedRef))
         Write-Host "COMMIT $commit"
-        Write-Host "Updated local $branch using compare-and-swap; publication remains pending."
+        Write-Host "Updated local $branch using compare-and-swap."
     }
 } finally {
     if ($privateIndex) {

@@ -64,6 +64,5 @@
     "scikit_learn": "1.7.2",
     "h3": "4.5.1"
   },
-  "status": "local runtime verified; final attribute/log-only candidate input-byte gate is recorded separately",
-  "publication": "pending"
+  "status": "local runtime verified; final attribute/log-only candidate input-byte gate is recorded separately"
 }

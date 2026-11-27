@@ -1,6 +1,6 @@
 # Loop 16 사용자 확인 인계
 
-상태는 사용자 확인 대기다. 상세 근거는 [audit.md](audit.md)에 있다.
+상세 근거는 [audit.md](audit.md)에 있다.
 
 ## 결론
 

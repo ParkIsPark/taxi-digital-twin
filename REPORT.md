@@ -251,7 +251,7 @@ Fable 최종 독립 검토는 제공된 증거 범위에서 차단급 결함을 
 
 ## 10. 루프 19 · 고정 정책 홀드아웃과 별도 평가
 
-로컬 검증의 커밋·복원·실행 범위는 [클린 클론 증거 원본](docs/results/loop19/clean-clone-proof.json)을 참고한다. 이 기록은 원격 게시를 뜻하지 않는다.
+로컬 검증의 커밋·복원·실행 범위는 [클린 클론 증거 원본](docs/results/loop19/clean-clone-proof.json)을 참고한다.
 
 보정 단계에서는 OFF가 우세했으나, 사전 고정한 활성 후보 Loop11/30은 아래 홀드아웃에서 사전등록된 일별 비악화, 풀링 서비스 개선과 비용 가드를 충족해 해당 범위에서 수락됐다. 대기는 예정 호출부터 승차 또는 종료까지의 경과 시간이며, 거리는 시뮬레이션 단위다. [정책 요약과 입력 해시](docs/results/loop19/loop19_policy_summary.json) · [프로토콜](docs/results/loop19/protocol.json)
 

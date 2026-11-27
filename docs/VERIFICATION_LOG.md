@@ -35,7 +35,7 @@
 - **pstack 그래프** · 기본 차트와 중복 배정 차트를 TLC에서 생성했다. 첫 렌더에서 SVG 색상 변수가 PNG 변환기에 해석되지 않아 상태 텍스트가 가려졌다. 색을 고정하고 다시 렌더링해 두 차트의 노드와 글자를 확인했다. [정상 상태](../formal/dispatch/graphs/normal.svg) · [중복 배정 반례](../formal/dispatch/graphs/counterexample.svg)
 - **독립 검수** · Opus가 Unity 상태 대응과 반례를 검토했다. Pleum의 `gpt-6.1-terra`는 모델, 설정, 해당 C# 코드와 실행 발췌를 검수해 `PASS`를 반환했다. [Terra 검수](../output/sdlc/pleum-review/dispatch-loop-1-review.txt)
 - **작업자 실행 검증** · Pleum의 Responses API와 함수 호출, Windows 자격 증명 관리자 재조회를 확인했다. Codex CLI 검수는 성공했고 해당 세션에서는 편집 도구가 열리지 않았다. 지정한 파일만 읽고 쓰는 함수 호출 실행기로 전환한 뒤 테스트 파일을 쓰고 다시 읽었다. 지휘자도 로컬 파일의 기대값을 확인했다. [프로젝트 작업자 지침](../AGENTS.md) · [실행 증거](../output/sdlc/pleum-review/scope-proof.txt)
-- **사용자 확인 대기** · 정상 그래프에서 하차 후 택시가 다시 배정 가능해지는 흐름과, 반례 그래프에서 빈 차 확인을 제거하면 중복 배정에 도달하는지 확인받는다. Unity 실제 재실행은 사용자 확인 뒤의 루프 2다.
+- **인계 내용** · 정상 그래프에서 하차 후 택시가 다시 배정 가능해지는 흐름과, 반례 그래프에서 빈 차 확인을 제거하면 중복 배정에 도달하는지를 확인 항목으로 인계했다. Unity 실제 재실행은 루프 2의 범위다.
 
 ## 루프 2 · 모듈 1 Unity 실제 실행 (2026-11-26)
 
@@ -48,7 +48,7 @@
 - **재실행과 실제 증거** · 이미지 옵션을 적용해 수요 씬을 재실행하고 종료 `0`을 확인했다. 요청 8건, 배정 4건, 승차 2건, 하차 1건을 기록했다. 동시에 배정된 택시는 최대 3대였고 미배정 대기 호출은 최대 5건이었다. 기본 검사가 첫 지점 간 하차에서 캡처를 종료해 그때 7건이 진행 중이었다. 같은 실행에서 나온 1400×1020 도시 카메라 그림을 확인했다. [실행 로그](../output/sdlc/unity/demand-evidence.log) · [운행 CSV](../output/sdlc/unity/taxi-events-evidence.csv) · [검사 결과](../output/sdlc/unity/evidence-verdict.txt) · [도시 화면](../output/sdlc/unity/demand-camera.png)
 - **정형 모델 대조** · `Taxi 03`은 호출 2에서 C3→C1을 운행했다. 하차 뒤 같은 시뮬레이션 시각인 622.515분에 호출 4가 배정됐다. 기록의 행 순서상 하차가 먼저였다. `boarding`은 별도 CSV 이벤트가 없어 상태 모델에서만 확인된다. 실제 캡처에서 호출 2의 `picked_up`을 제거하면 검사기가 하차 순서 오류를 내는 것도 확인했다. [관측 상태 그래프](../output/sdlc/unity/runtime-trace.svg) · [TLA+ 정상 그래프](../formal/dispatch/graphs/normal.svg) · [승차 누락 진단](../output/sdlc/unity/skip-pickup-verdict.txt)
 - **독립 검수** · 별도 Pleum `gpt-6.1-terra` 세션이 CSV, 검사기 및 Unity 캡처 코드를 읽고 `PASS`를 반환했다. Unity 실행과 그래프·화면 확인은 지휘자가 수행했다. [검수 보고](../output/sdlc/unity/terra-loop-2-review.txt)
-- **사용자 확인 대기** · 도시 화면의 3×3 배치와 관측 그래프에서 `Taxi 03`이 하차 뒤 다음 호출을 받는 순서를 확인받는다. 승인 후 루프 3에서 모듈 2를 실행한다.
+- **인계 내용** · 도시 화면의 3×3 배치와 관측 그래프에서 `Taxi 03`이 하차 뒤 다음 호출을 받는 순서를 확인 항목으로 인계했다. 모듈 2 실행은 루프 3의 범위다.
 
 ## 루프 3 · 모듈 2 시공간 데이터 (2026-11-26)
 
@@ -61,7 +61,7 @@
 - **시간 경계와 외부 조인** · 이후 시각에 북쪽 경계에 걸친 예제 호출을 추가했다. 이전 4,185행과 셀 목록이 그대로였고, 범위 안 출발만 집계됐다. 같은 셀의 첫 시차는 빈 칸, 이전 완료 시간에 호출이 없을 때는 `0`이었다. 공휴일 `1`·`0`·결측, 셀별 교통 자료의 우선 적용과 빈 셀 값 유지도 확인했다. [미래 호출 예제](../output/sdlc/preprocessing/gps-future-boundary.csv) · [셀별 교통 예제](../output/sdlc/preprocessing/traffic-cell-override.csv)
 - **정형 검사** · 셀 하나, 연속 세 시간, 시간당 호출 0·1의 범위에서 TLC가 고유 상태 43개를 확인했다. 현재 시간 건수를 쓰는 변형은 `LagIsPreviousHour`를 위배했다. 두 단계 반례는 관측 0을 준비하고 이를 첫 시간의 시차로 발행하는 경우다. 처음 반례의 전이 문구가 이전 이력을 읽는 것으로 표시돼 수정하고 두 그래프를 재생성했다. [정상 그래프](../formal/preprocessing/graphs/normal.svg) · [반례 그래프](../formal/preprocessing/graphs/counterexample.svg) · [재현 명령과 코드 대응](../formal/preprocessing/README.md)
 - **독립 검수** · Pleum `gpt-6.1-terra`가 H3 CLI, 실행 안내, TLA+ 모델과 핵심 증거를 읽기 전용으로 검수해 `PASS`를 반환했다. 구현 작업자 두 세션의 파일 변경과 수정 작업은 지휘자가 확인했다. [H3 구현 보고](../output/sdlc/preprocessing/terra-h3-worker.txt) · [수정 보고](../output/sdlc/preprocessing/terra-fix-worker.txt) · [검수 보고](../output/sdlc/preprocessing/terra-loop-3-review.txt)
-- **사용자 확인 대기** · H3 매핑 샘플과 시간 시차의 정상·반례 그래프를 인계한다. 승인 후 모듈 3에서 NYC TLC의 5분 테이블을 사용해 향후 여섯 구간을 예측한다.
+- **인계 내용** · H3 매핑 샘플과 시간 시차의 정상·반례 그래프를 인계했다. 다음 단계인 모듈 3은 NYC TLC의 5분 테이블을 사용해 향후 여섯 구간을 예측한다.
 
 ## 루프 4 · 모듈 3 수요 예측 (2026-11-26)
 
@@ -80,7 +80,7 @@
 - **모델 선택과 평가** · 검증 MAE가 가장 낮은 31잎 설정을 선택했다. 별도 배열 계산으로 기준선 지표를 검산했고, 실제값과 선택 예측으로 시험 지표를 다시 계산했다. 이번 시험에서 직전 관측값 대비 MAE가 19.79% 줄었다. 지역 9개, 시간대 24개, 예측 길이 6개 평가표와 A1의 첫 시험일 비교 그래프를 확인했다. [기준선 검산](../output/sdlc/prediction/independent-baselines.csv) · [평가표](../output/sdlc/prediction/metrics.csv) · [실제값 비교](../output/sdlc/prediction/actual_vs_predicted.png)
 - **정형 검사** · 기본 TLC 모델의 고유 상태 43개에서 분할·완전성 규칙을 통과했다. 분할 검사 제거 변형은 구간 2의 학습 발행에서 대상 2–7을 승인했다. 마지막 대상이 검증 구간 7에 속해 `AcceptedSameFold`를 위배한 두 단계 반례다. 두 그래프의 렌더를 확인했다. [정상 그래프](../formal/prediction/graphs/normal.svg) · [반례 그래프](../formal/prediction/graphs/counterexample.svg) · [재현 명령](../formal/prediction/README.md)
 - **독립 검수** · 별도 Pleum `gpt-6.1-terra`가 소스, 실행 안내, TLA+ 모델과 검증 출력을 읽고 `PASS`를 반환했다. 실제 실행 및 화면 확인은 지휘자가 맡았다. [검수 보고](../output/sdlc/prediction/terra-loop-4-review.txt)
-- **사용자 확인 대기** · 시험 평가표, 예측 그래프 및 시각 경계의 반례를 인계한다. 승인 후 모듈 4에서 같은 지역·발행 시각의 여섯 예측을 해당 시각의 빈 택시 스냅샷과 결합한다.
+- **인계 내용** · 시험 평가표, 예측 그래프 및 시각 경계의 반례를 인계했다. 다음 단계인 모듈 4는 같은 지역·발행 시각의 여섯 예측을 해당 시각의 빈 택시 스냅샷과 결합한다.
 
 ## 루프 5 · 모듈 4 공급 부족과 인센티브 (2026-11-26)
 
@@ -98,7 +98,7 @@
 
 - **입력 계약 검증** · 예측 6건·빈 차 2대에서 부족 4건과 1.4배를 확인했다. 상한을 1.25로 바꾼 실행에서 1.25배가 나왔다. 이전 시각이나 다른 지역, 누락·중복된 예측 구간, 대상 시각 불일치, 유한하지 않은 예측, 중복 공급은 종료 `2`로 거부했다. 모든 실패 사례에서 미리 둔 출력이 그대로였다. [검증 출력](../output/sdlc/policy/contract-verdict.txt) · [손계산 CSV](../output/sdlc/policy/hand-incentives.csv)
 - **독립 검수** · 별도 Pleum `gpt-6.1-terra`가 정책 소스, 실행 안내, 정형 명세와 검증 출력을 읽고 `PASS`를 반환했다. 실제 실행 및 그래프 확인은 지휘자가 맡았다. [검수 보고](../output/sdlc/policy/terra-loop-5-review.txt)
-- **사용자 확인 대기** · 예시 공급 3건의 계산 결과와 두 반례를 인계한다. 사용자 확인을 받은 뒤 통합 보고서, 제출용 실행 안내, 노트북과 발표 자료를 정리한다.
+- **인계 내용** · 예시 공급 3건의 계산 결과와 두 반례를 인계했다. 다음 단계는 통합 보고서, 제출용 실행 안내, 노트북과 발표 자료 정리다.
 
 ### 루프 5 확장 · Unity 정책 적용 전후 실험
 
@@ -139,7 +139,7 @@
 | 통합 보고서와 노트북 | 필수 산출물 누락 | 루트 `REPORT.md`와 제출용 분석·모델링 노트북을 찾지 못했다. 보고서에 시공간 EDA와 시각화, 모델 선택·시간대/지역별 성능 해석, 정책 설계와 실제 효과를 묶어야 한다. |
 | 저장소 구조와 루트 README | 부분 충족 | 코드는 `module1_simulation/`과 `module2_preprocessing/`에 있다. 명세의 `data/`, `module1_simulation/`, `module2_preprocessing/`, `notebooks/`가 없고 루트 README는 모듈 3·4와 ON/OFF 재현 경로, 데이터 출처·기간·특성을 한 흐름으로 안내하지 않는다. |
 
-- **재현성 보완 사항** · Python 서비스가 실험 날짜·시드·샘플률을 받아 `selection.json`에 기록하지만 비교기는 그 값을 Unity 실행 기록이나 사용한 모델 입력과 연결해 검사하지 않는다. 이번 검증은 문서의 기본값으로 만들어진 기록을 대상으로 했다. NYC TLC 기반 합성 수요로 진행한 단일 Unity 실험과 실측 TLC 백테스트를 별도로 해석한다. 깨끗한 클론의 종단 재현과 현재 작업본의 GitHub 제출 상태는 확인 대상에서 제외했다. [기록 재대조](../output/sdlc/assignment-audit/evidence-check.txt) · [예측 시각화](../output/sdlc/prediction/actual_vs_predicted.png)
+- **재현성 보완 사항** · Python 서비스가 실험 날짜·시드·샘플률을 받아 `selection.json`에 기록하지만 비교기는 그 값을 Unity 실행 기록이나 사용한 모델 입력과 연결해 검사하지 않는다. 이번 검증은 문서의 기본값으로 만들어진 기록을 대상으로 했다. NYC TLC 기반 합성 수요로 진행한 단일 Unity 실험과 실측 TLC 백테스트를 별도로 해석한다. 깨끗한 클론의 종단 재현은 확인 대상에서 제외했다. [기록 재대조](../output/sdlc/assignment-audit/evidence-check.txt) · [예측 시각화](../output/sdlc/prediction/actual_vs_predicted.png)
 
 ## 루프 6 · GPU Transformer와 Unity 정책 프리셋
 
@@ -156,7 +156,7 @@
 - **측정 해석** · 미승차 호출은 22:30까지의 대기를 포함한다. 탑승 사건은 승차 시간이 포함된 승차 완료 시점이다. 택시 3대, 한 날짜와 한 시드의 결과로 일반적인 최적 정책을 단정하지 않는다.
 - **화면 검증** · Opus 5.5 시안의 실제 우측 UI를 [dashboard.png](../output/sdlc/gpu-transformer/visual/dashboard.png)로 캡처해 지도와 지표를 확인했다. 425틱의 프리셋 1은 초기 선택 상태였다. 실제 창에서 프리셋 3, 2, OFF를 클릭했고 각각 655틱, 1145틱, 1300틱에 기록됐다. 180틱과 완료 UI를 확인한 뒤 레이아웃을 복원했다.
 - **정형 검사와 TDD** · PresetSwitch 정상 모델은 280상태, 769단계, 6규칙을 통과했고 조기 변경 변형은 1스텝 반례를 냈다. ForecastWindow를 재검사해 43상태 정상 및 분할 경계 넘김 반례를 확인했다. TDD는 모듈 부재로 RED를 확인한 뒤 2개 테스트 GREEN을 확인했다. [PresetSwitch 정상 차트](../output/sdlc/gpu-transformer/formal/preset-normal/chart.mmd) · [조기 변경 반례](../output/sdlc/gpu-transformer/formal/preset-early-switch/report.md)
-- **검수와 인계** · Sol과 Opus가 검수했다. 운영 모델은 Terra `gpt-6.1-terra`, Sol `gpt-6.2-sol`, Opus `claude-opus-5-5`이며 Pleum에서만 사용한다. [AGENTS.md](../AGENTS.md)에 기록했다. [루프 7 다도시 수요 계획](superpowers/plans/2026-11-26-loop7-multi-city-demand.md)은 계획 단계다. 사용자 확인을 기다린다.
+- **검수와 인계** · Sol과 Opus가 검수했다. 운영 모델은 Terra `gpt-6.1-terra`, Sol `gpt-6.2-sol`, Opus `claude-opus-5-5`이며 Pleum에서만 사용한다. [AGENTS.md](../AGENTS.md)에 기록했다. [루프 7 다도시 수요 계획](superpowers/plans/2026-11-26-loop7-multi-city-demand.md)은 계획 단계다.
 
 ## 루프 7 · Transformer 입력과 학습 검증
 
@@ -177,7 +177,7 @@
 - **정형 검사와 코드 검증** · TLC 정상 설정 7개가 통과했고 결함 설정 13개는 각각 지정된 규칙 위반을 검출했다. 전체 20개 검사에 pstack statechart를 남겼다. [정형 결과](../output/sdlc/loop8/formal-results.json)
 - **모듈과 씬** · M2 H3 CLI는 7,440행과 매핑 3건을 생성했다. unittest는 M2 4개와 M3 5개가 통과했다. 직렬화된 씬의 구성 개수와 기존 씬의 코스 맵 참조를 확인했다.
 - **Unity 짝 비교** · Loop7 frozen CSV를 그대로 사용해 새 ON·OFF 실행을 비교했다. 동일 호출 21건, 각 180틱과 예측 9,720행을 확인했고 이벤트 parser와 비교기가 성공했다. ON 프리셋 3은 재배치 2회를 실행했다. 미승차는 17→19건, 평균 대기는 425.72→474.48분, 공차 이동은 897.74단위 증가했다. 정책 작동은 확인했지만 이 한 쌍에서 개선은 확인되지 않았다. [비교 CSV](../output/sdlc/loop8/unity-pair/comparison.csv)
-- **독립 검토와 인계** · Pleum Fable `claude-fable-5-2`와 Astra `gpt-6.2-astra`의 독립 응답은 모두 HTTP 200이었다. 두 검토자는 Loop9에서 308분과 534분 재배치 및 짝 시나리오를 진단하고 REPORT, README, notebook을 현재 결과에 맞게 갱신하도록 권고했다. 사용자 승인 대기 중이다.
+- **독립 검토와 인계** · Pleum Fable `claude-fable-5-2`와 Astra `gpt-6.2-astra`의 독립 응답은 모두 HTTP 200이었다. 두 검토자는 Loop9에서 308분과 534분 재배치 및 짝 시나리오를 진단하고 REPORT, README, notebook을 현재 결과에 맞게 갱신하도록 권고했다.
 
 ## 루프 9 · 재배치 ETA 제한과 다일 비교
 
@@ -534,7 +534,7 @@ py -3 scripts/plot_loop15_matched.py --results-dir docs/results/loop15
 - 귀인: 02-08 11:55는 B1 목표 하한 통과, 02-12 07:15는 목적지 순위 변경. 이후 대기 차이는 연관 관찰.
 - 검수: gpt-6.2-sol, claude-opus-5-5 독립 검토 모두 종결.
 - 근거: [record.md](results/loop17/record.md), [summary.json](results/loop17/summary.json), [calls.csv](results/loop17/calls.csv), [formal-statechart.mmd](results/loop17/formal-statechart.mmd), [formal-DoubleCommit.mmd](results/loop17/formal-DoubleCommit.mmd)
-- 상태: 사용자 확인 대기. 후속 루프 없음.
+- 상태: 후속 루프 없음.
 
 ## Loop 18 — 과제 원문 전수 대조 감사 (2026-11-27)
 
@@ -632,7 +632,7 @@ py -3 scripts/plot_loop15_matched.py --results-dir docs/results/loop15
 - Carbon(gemini-4-carbon)이 간결한 한국어 슬라이드 문안을 작성했다.
 - Terra(gpt-6.1-terra)가 편집 가능한 PPTX, README, 체크리스트를 만들었다.
 - Terra가 에디터 전용 클래스 TaxiSubmissionAudit를 새로 추가했다. 이 클래스는 런타임 동작에 관여하지 않는다.
-- 산출물은 [발표 자료](loop20/Taxi_Digital_Twin.pptx), [제출 체크리스트](LOOP20_SUBMISSION_CHECKLIST.md), [씬 인벤토리](results/loop20/scene-census.json)이다.
+- 당시 산출물은 10장 발표 자료, [제출 체크리스트](LOOP20_SUBMISSION_CHECKLIST.md), [씬 인벤토리](results/loop20/scene-census.json)이다. 10장 덱은 이후 현재 경로에서 빠졌고, 최신 발표 자료는 [워크스루 덱](loop20/Taxi_Digital_Twin_Walkthrough.pptx)이다.
 
 ### 실행 테스트
 
@@ -656,9 +656,7 @@ py -3 scripts/plot_loop15_matched.py --results-dir docs/results/loop15
 
 ### 사용자 인계
 
-- 로컬 제출물 검토는 사용자 확인을 기다리고 있다.
 - 원본 에셋 파일은 제출물에 넣지 않았다.
-- 원격 저장소 게시는 수행하지 않았다. 게시 여부와 시점은 사용자가 결정한다.
 - 이 기록은 개별 확인 항목만 보고한다. 채점 기준 전체를 충족했다고 주장하지 않는다.
 - 항목별 상태는 [제출 체크리스트](LOOP20_SUBMISSION_CHECKLIST.md)에서 볼 수 있다.
 

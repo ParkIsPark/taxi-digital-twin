@@ -671,3 +671,11 @@ py -3 scripts/plot_loop15_matched.py --results-dir docs/results/loop15
 - 검증: 실제 PowerPoint에서 슬라이드 경계를 검증했고, 네이티브 편집 가능 차트 2개를 포함했다.
 - 범위: 시뮬레이션과 결과는 기존 산출물을 재사용했으며 런타임 시뮬레이션 동작은 변경하지 않았다. 덱에 감사 집계를 넣지 않았고 새 배포도 하지 않았다.
 - 보존: 기존 첫 번째 버전은 이력으로 그대로 둔다.
+
+### Loop 20 발표 문장·시각 개편
+
+- 원고와 노트만 받은 독립 첫 독자 Pleum Fable (claude-fable-5-2)과 Carbon (gemini-4-carbon)이 방어 문장과 맥락을 재검토하고 앞뒤 원고를 각각 작성했으며, 둘 다 수정 원고를 재검토함
+- 합성 GPS 연습 예시와 방어성 표현을 걷어내고, Unity에 쓰인 E1과 별도 예측 시험에 쓰인 HGB의 역할을 설명했으며, 2월 실험 공통 조건 1장을 추가해 14장에서 15장으로 늘림
+- Pleum (gpt-6.1-terra)이 시각 재설계와 PPT 작성을 맡아 실제 Unity 확대, 호출 타임라인, CSV별 행, 12/22분 판정, 비교 수치를 반영함
+- 실제 Microsoft PowerPoint에서 렌더 15장, 발표자 노트 15장, 0 기준선을 둔 편집형 차트 2개(8번, 14번 슬라이드), 글 넘침 0건을 확인함
+- 자료는 [발표 자료](loop20/Taxi_Digital_Twin_Walkthrough.pptx), [발표 원고](loop20/presentation-story.md), [PowerPoint 확인 기록](results/loop20/walkthrough-proof.json)에 있음

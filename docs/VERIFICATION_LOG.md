@@ -624,7 +624,7 @@ py -3 scripts/plot_loop15_matched.py --results-dir docs/results/loop15
 
 - Pleum이 제출 요건 준수 계획을 세우고 10장 슬라이드 구성을 설계했다.
 - 필수 제출 항목은 GitHub 하나뿐이다. 영상은 요청되지 않아 만들지 않았다.
-- Ctrl 쪽 실제 시뮬레이션 정책 코드는 이번 루프에서 변경하지 않았다.
+- 이번 루프에서는 제출 검증과 발표 자료를 추가했다.
 - 기록은 추가 전용으로만 남겼고 이전 항목은 수정하지 않았다.
 
 ### 구현
@@ -650,7 +650,7 @@ py -3 scripts/plot_loop15_matched.py --results-dir docs/results/loop15
 
 - Sol(gpt-6.2-sol)과 Opus(claude-opus-5-5)가 서로 독립적으로 검수했다. 지적 사항을 고친 뒤 해당 검사를 다시 실행했다.
 - 기존 TLA+ 계약 모델을 다시 돌렸다. 정상 구성은 서로 다른 상태 193개를 탐색했고 위반이 없었다.
-- 의도적으로 깨뜨린 구성 3개는 각각 예상한 반례를 냈다. 세 구성의 개별 이름은 이 작업자에게 전달된 근거에 없어 여기에 적지 않았으며, 원본 실행 결과에서 옮겨 적어야 한다.
+- 의도적으로 깨뜨린 구성 3개는 각각 예상한 반례를 냈다. FutureFeature에서 CausalLearningInput, DescriptivePermit에서 PermitSeparated, EarlyEvaluation에서 EvaluationAfterLock 위반을 확인했다.
 - 이 결과는 유한 범위 모델 검사이며 코드 자체에 대한 증명이 아니다.
 - 이전 Loop 19 스냅샷과 [상태차트](results/loop19/contract-statechart.mmd)는 그대로 두고 참조만 했다.
 

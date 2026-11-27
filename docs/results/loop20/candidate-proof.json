@@ -1,0 +1,20 @@
+{
+  "branch": "loop20-submission",
+  "commit": "db3b9fed3d57a9432bf905f394c4c85a22f0dcf8",
+  "tree": "f2c9be35b7b8c5c6267b778b03b05cf078632827",
+  "parent": "d0d58be4443ddb429f0f5727e702c2e2d92f01b2",
+  "clone": "fresh local Git clone, clean",
+  "required_dirs": [
+    "data",
+    "module1_simulation",
+    "module2_preprocessing",
+    "module3_prediction",
+    "module4_dispatch",
+    "notebooks",
+    "docs"
+  ],
+  "pptx_sha256": "2245bff8f6eefc2ed94da5bc60dd93d824c3c767c8a85f12f8495e255f54e265",
+  "original_head_and_index_preserved": true,
+  "readme_report_checklist_relative_links_exist": true,
+  "github": "publication pending"
+}

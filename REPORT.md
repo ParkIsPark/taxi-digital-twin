@@ -262,4 +262,4 @@ Fable 최종 독립 검토는 제공된 증거 범위에서 차단급 결함을 
 
 별도의 2월 12일 시각화 OFF/P3 비교에서는 재배치가 있었음에도 대기와 거리가 증가했다. 별도 피크 예측 평가에서 HGB의 30분 합 MAE는 **28.62**, 직전 관측 기준선은 **42.54**였다. 이는 서로 겹치는 지점별 예측 발행 1,716건에 대한 평가이며, Unity를 구동한 동결 E1 Transformer의 평가나 정책 효과가 아니다. [피크 평가 범위와 메타데이터](docs/results/loop19/peak-metadata.json)
 
-Module 2 [공개 결합 표본 매니페스트](data/loop19/tlc-exogenous-sample.csv.manifest.json)는 기상과 교통에 보수적인 시차를 적용하지만 실제 공표·수정 시각을 검증하지 않았다. 허가 행사는 기술용 사이드카에만 있으며 인과 학습 피처가 아니다. 원본 컬럼도 자동으로 안전한 입력은 아니다. 결합 재현 명령은 [README의 Loop19 절](README.md#루프-19--결과와-범위)에 있다. 결합·예측·피크 평가 인계 문서는 [`docs/results/loop19/handoff.md`](docs/results/loop19/handoff.md)에 추후 작성할 예정이다. 클린 클론 검증은 진행 중이다.
+Module 2 [공개 결합 표본 매니페스트](data/loop19/tlc-exogenous-sample.csv.manifest.json)는 기상과 교통에 보수적인 시차를 적용하지만 실제 공표·수정 시각을 검증하지 않았다. 허가 행사는 기술용 사이드카에만 있으며 인과 학습 피처가 아니다. 원본 컬럼도 자동으로 안전한 입력은 아니다. 결합 재현 명령은 [README의 Loop19 절](README.md#루프-19--결과와-범위)에 있다. 결합·예측·피크 평가 인계 문서는 [`docs/results/loop19/handoff.md`](docs/results/loop19/handoff.md)에 있다. 새 로컬 Git 클론 `4774fb8`에서 에셋 703개 경로 복원, 고정·동적 Unity 씬과 HDRP 캡처 확인, H3 7,440행, Jupyter 코드 셀 7개의 실행 및 M3/M4 출력 생성을 검증했다. [클린 클론 검증 기록](docs/results/loop19/clean-clone-proof.json)

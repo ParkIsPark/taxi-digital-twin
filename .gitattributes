@@ -1,0 +1,11 @@
+# Preserve registered bytes, including approved line endings, on all platforms.
+/docs/results/loop19/protocol.json -text
+/docs/results/loop12_daily.csv -text
+/docs/results/loop19/policy-lock.json -text
+/data/loop19/tlc-exogenous-sample.csv -text
+/data/loop19/tlc-exogenous-sample.csv.events-descriptive.csv -text
+/data/loop19/tlc-exogenous-sample.csv.manifest.json -text
+/module2_preprocessing/module2_output/observed_features.csv -text
+/module2_preprocessing/module2_output/noaa_example.csv -text
+/module2_preprocessing/module2_output/nyc_traffic_example.csv -text
+/module2_preprocessing/module2_output/nyc_events_example.csv -text

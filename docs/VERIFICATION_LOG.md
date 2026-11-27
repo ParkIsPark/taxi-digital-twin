@@ -560,3 +560,60 @@ py -3 scripts/plot_loop15_matched.py --results-dir docs/results/loop15
 - **검수 정정** 94·183줄(효과 검증과 결과 분리), 169·170·200줄(단독 범위), 177줄(실제 PNG), 101줄(HEAD 경로).
 - **역할** Fable(claude-fable-5-2)이 계획·줄 감사·최종 통합, gpt-6.2-sol과 claude-opus-5-5가 독립 검수 두 차례, Codex가 증거와 테스트 실행. Terra는 참여하지 않았다.
 - **문서** [감사 문서](LOOP18_ASSIGNMENT_AUDIT.md), [인계](results/loop18/handoff.md), [계획](superpowers/plans/2026-11-27-loop18-assignment-audit.md).
+
+## Loop 19
+
+**요약:** 과제 필수 16개 부분 충족 행을 닫는 루프다. 기본 정책은 바꾸지 않았고, GitHub 공개는 보류 상태다.
+
+**모델 경로 (Pleum):** 계획·문서 Fable `claude-fable-5-2`, 구현 Terra `gpt-6.1-terra`, 리뷰 Sol `gpt-6.2-sol`과 Opus `claude-opus-5-5`, 오케스트레이션 Codex.
+
+### 계획
+
+- Fable이 필수 16개 부분 충족 행을 계획으로 작성했다.
+- 평가 프로토콜 `loop19-v1`은 채점 전에 동결했다. 프로토콜 SHA는 `1eb984ec...`, 잠금 SHA는 `bfbcdf2f...`이다.
+
+### 구현
+
+- **Unity:** 2월 12일 OFF/P3 매칭 이미지 쌍을 확보했다. 첫 공간적 분기는 07:30이며 이 구간의 대기 시간은 악화되었다. 실제 바퀴·스쿠터 모델과 Effect 격리를 적용했다.
+- **M2 외생 변수:** TLC 5184행의 날씨·교통은 시차 피처로만 썼다. 허가(permit) 데이터는 공개 시점을 알 수 없어 기술적(descriptive) 용도로만 두었고 HGB 입력에서 제외했다.
+- **HGB 피크 예측 (E1과 별개 결과):** 고수요 1716행에서 MAE 42.54 → 28.62. 예측 정확도 지표이며 아래 배차 실험 E1의 근거로 쓰지 않았다.
+- **동결 SHA 실험 E1:** 입력 호출과 E1 파일을 SHA로 고정하고 OFF와 Loop11/30을 비교했다. 38건 모두 픽업되었다.
+
+| 범위 | 호출 | 총 대기(분) OFF → Loop11/30 | 비수익 거리 OFF → Loop11/30 |
+|---|---|---|---|
+| 2월 15일 | 21 | 373.111 → 364.965 | 12863.40 → 12611.18 |
+| 2월 16일 | 17 | 225.334 → 225.334 (동률) | 7732.40 → 7732.40 (동률) |
+| 합산 | 38 | 598.445 → 590.299 | 20595.80 → 20343.58 (-1.22%) |
+
+- 평균 대기는 15.75 → 15.53분이다. 2월 16일은 두 정책이 완전히 동률이어서 개선은 전부 2월 15일 하루에서 나왔다.
+- 사전 기준(일별 비악화, 합산 개선, 비용 가드 1.40)은 충족했다. 표본이 2일뿐이라 기본값 전환은 하지 않았다.
+
+### 실행 테스트
+
+- **클린 클론:** `git clone --no-local`로 만든 신규 클론 `4774fb8`에서 실행했다. 과제 에셋 아카이브에서 에셋·폴더 경로 703개를 복원했다.
+- **Unity 6000.3.27f1 오프스크린:** fixed 씬 통과(승객 1명 픽업·하차), demand 씬 통과(C3→C1 첫 구간 주행 완료). 프레임은 `clean-clone-unity.png`로 저장했으며 GUI 창은 필요하지 않다.
+- **전처리:** H3 피처 7440행, TLC 외생 5184행을 확인했다.
+- **노트북:** `notebooks/taxi_demand_analysis.ipynb`의 코드 셀 7개가 오류 0건으로 실행되었다.
+- **Windows:** `autocrlf` 줄바꿈 문제를 재현했고 대상 한정 `.gitattributes`로 수정했다.
+
+### 독립 검수·정형 검증
+
+- **TLC 모델 검사:** 고유 상태 193개, 생성 상태 241개. 뮤턴트 3개가 각각 의도한 불변식에서 검출되었다.
+
+| 뮤턴트 | 의도한 불변식 |
+|---|---|
+| FutureFeature | CausalLearningInput |
+| DescriptivePermit | PermitSeparated |
+| EarlyEvaluation | EvaluationAfterLock |
+
+- **Sol·Opus 리뷰 반영:** SHA 검증 강화, 런타임 3대 플릿 및 컷오프 확인, 시간 기준 분할, 렌더·에셋 수령 증빙, 비공개 Git 인덱스.
+
+### 사용자 인계
+
+- 기본 정책 전환 없음. GitHub 공개 보류.
+- 문서:
+  - [과제 감사](LOOP19_ASSIGNMENT_AUDIT.md)
+  - [인계 문서](results/loop19/handoff.md)
+  - [클린 클론 증명](results/loop19/clean-clone-proof.json)
+  - [상태차트](results/loop19/contract-statechart.mmd)
+- 다음 루프는 사용자가 위 결과를 확인한 뒤 시작한다.

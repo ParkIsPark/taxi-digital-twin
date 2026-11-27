@@ -122,7 +122,7 @@ function AssertNoLink([string] $Path) {
 function Allowed([string] $Path) {
     if ($Path -ceq 'scripts/pleum_readonly_review.py') { return $false }
     if ($Path -cmatch '^(data|module1_simulation|module2_preprocessing|module3_prediction|module4_dispatch|notebooks|docs|scripts|formal)/.+') { return $true }
-    return $Path -cin @('README.md','REPORT.md','requirements.txt','.gitignore')
+    return $Path -cin @('README.md','REPORT.md','requirements.txt','.gitignore','.gitattributes')
 }
 function Forbidden([string] $Path) {
     # Case-insensitive on purpose, including on case-sensitive filesystems.
@@ -187,9 +187,15 @@ try {
             [void](GitBytes -Private -Arguments @('update-index','--force-remove','--',$path))
         }
     }
+    $attributesPath = Join-Path $repo '.gitattributes'
+    if (-not (Test-Path -LiteralPath $attributesPath -PathType Leaf)) { throw 'Required root .gitattributes file missing.' }
+    $attributesItem = Get-Item -LiteralPath $attributesPath -Force
+    if ($attributesItem.PSIsContainer -or ($attributesItem.Attributes -band [System.IO.FileAttributes]::ReparsePoint) -ne 0) {
+        throw 'Root .gitattributes must be a real file.'
+    }
     $targets = @('data','module1_simulation','module2_preprocessing','module3_prediction',
         'module4_dispatch','notebooks','docs','scripts','formal','README.md','REPORT.md',
-        'requirements.txt','.gitignore')
+        'requirements.txt','.gitignore','.gitattributes')
     # git add can run configured clean filters. Refuse any path with a filter
     # attribute, rather than executing repository- or user-configured commands.
     $addTargets = [System.Collections.Generic.List[string]]::new()
@@ -280,7 +286,7 @@ try {
         foreach ($path in $violations) { Write-Host "Blocked path: $path" }
         throw 'Candidate failed path, mode, size, or credential checks.'
     }
-    foreach ($required in @('README.md','REPORT.md')) {
+    foreach ($required in @('README.md','REPORT.md','.gitattributes')) {
         if (-not $seen.Contains($required)) { throw "Required candidate file missing: $required" }
     }
     foreach ($module in @('module1_simulation','module2_preprocessing','module3_prediction','module4_dispatch')) {

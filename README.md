@@ -138,7 +138,7 @@ Module 2의 [공개 결합 표본과 매니페스트](data/loop19/tlc-exogenous-
     --output output/sdlc/loop19/data/tlc-exogenous-sample.csv
 ```
 
-예측 재실행은 [모듈 3 명령](#모듈-3-수요-예측)을 참고한다. 결합·예측·피크 평가 인계 문서는 [`docs/results/loop19/handoff.md`](docs/results/loop19/handoff.md)에 추후 작성할 예정이다. 클린 클론 검증은 진행 중이다.
+예측 재실행은 [모듈 3 명령](#모듈-3-수요-예측)을 참고한다. 결합·예측·피크 평가 인계 문서는 [`docs/results/loop19/handoff.md`](docs/results/loop19/handoff.md)에 있다. 새 로컬 Git 클론 `4774fb8`에서 에셋 703개 경로 복원, 고정·동적 Unity 씬과 HDRP 캡처 확인, H3 7,440행, Jupyter 코드 셀 7개의 실행 및 M3/M4 출력 생성을 검증했다. [클린 클론 검증 기록](docs/results/loop19/clean-clone-proof.json)
 
 ## 결과 확인
 

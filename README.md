@@ -2,7 +2,7 @@
 
 ## 채점자를 위한 안내
 
-- [Loop20 제출 체크리스트](docs/LOOP20_SUBMISSION_CHECKLIST.md)와 [발표 자료](docs/loop20/Taxi_Digital_Twin.pptx)를 확인하세요. 필수 7개 디렉터리 점검은 체크리스트에서 확인합니다.
+- [Loop20 제출 체크리스트](docs/LOOP20_SUBMISSION_CHECKLIST.md)와 [발표 자료](docs/loop20/Taxi_Digital_Twin_Walkthrough.pptx)를 확인하세요. 필수 7개 디렉터리 점검은 체크리스트에서 확인합니다.
 - [통합 보고서](REPORT.md) · [EDA 그림](docs/figures/eda_hour_zone.png) · [분석 노트북](notebooks/taxi_demand_analysis.ipynb) · [예측 성능 지표](docs/results/forecast_metrics.csv) · [정책 비교](docs/results/policy_comparison.csv) · [로컬 클린 클론 증거](docs/results/loop19/clean-clone-proof.json)
 
 Unity 6.3 HDRP의 3×3 도시에서 택시 호출과 승하차를 재현하고, 공개 NYC TLC 데이터로 학습한 30분 수요 예측을 빈 택시 재배치에 적용합니다. 실제 카카오모빌리티 호출 데이터는 사용하지 않습니다. 뉴욕의 택시 구역을 A1–C3에 대응시킨 교육용 시뮬레이션이며, 실제 NYC 도로를 재현한 것은 아닙니다.

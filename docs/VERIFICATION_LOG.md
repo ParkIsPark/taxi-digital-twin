@@ -661,3 +661,13 @@ py -3 scripts/plot_loop15_matched.py --results-dir docs/results/loop15
 - 원격 저장소 게시는 수행하지 않았다. 게시 여부와 시점은 사용자가 결정한다.
 - 이 기록은 개별 확인 항목만 보고한다. 채점 기준 전체를 충족했다고 주장하지 않는다.
 - 항목별 상태는 [제출 체크리스트](LOOP20_SUBMISSION_CHECKLIST.md)에서 볼 수 있다.
+
+### Loop 20 발표 흐름 개편
+
+- 성격: 사용자 지적에 따른 기존 Loop 20 보완이며, 새 번호의 루프를 추가하지 않는다.
+- 재검토: Pleum Fable(claude-fable-5-2)이 기존 발표 흐름을 다시 검토한 결과, 루브릭 집계와 폴더 구조가 앞에 나와 있었고, 설명보다 결과가 먼저 제시되었으며, E1과 HGB의 구분이 불명확했다.
+- 재작성: 14개 슬라이드와 발표자 노트를 [loop20/presentation-story.md](loop20/presentation-story.md)에 다시 썼고, Terra(gpt-6.1-terra)가 별도의 편집 가능한 PowerPoint [loop20/Taxi_Digital_Twin_Walkthrough.pptx](loop20/Taxi_Digital_Twin_Walkthrough.pptx)를 제작했다.
+- 순서: 호출 생애주기 → 필드·데이터·CSV 역할 → 예측 모드 → 5분 단위 인센티브와 제약 → 서로 분리된 두 가지 관측 비교 → 한계.
+- 검증: 실제 PowerPoint에서 슬라이드 경계를 검증했고, 네이티브 편집 가능 차트 2개를 포함했다.
+- 범위: 시뮬레이션과 결과는 기존 산출물을 재사용했으며 런타임 시뮬레이션 동작은 변경하지 않았다. 덱에 감사 집계를 넣지 않았고 새 배포도 하지 않았다.
+- 보존: 기존 첫 번째 버전은 이력으로 그대로 둔다.

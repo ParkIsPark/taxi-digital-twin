@@ -1,0 +1,19 @@
+{
+  "renderer": "native Microsoft PowerPoint",
+  "slides": 14,
+  "exports": 14,
+  "charts": [
+    {
+      "slide": 8,
+      "axisMin": 0.0
+    },
+    {
+      "slide": 13,
+      "axisMin": 0.0
+    }
+  ],
+  "notes": 14,
+  "worked_example_visible": true,
+  "text_overflows": [],
+  "pptx_sha256": "3bf13a9cd5ebfa487658b6c6bef7b04eea1e4398a10bdaf1787b5f725b68350f"
+}

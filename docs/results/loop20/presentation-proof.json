@@ -1,0 +1,25 @@
+{
+  "renderer": "native Microsoft PowerPoint",
+  "slides": 10,
+  "exports": 10,
+  "charts": [
+    {
+      "slide": 6,
+      "axisMin": 0.0,
+      "series": 2
+    },
+    {
+      "slide": 7,
+      "axisMin": 0.0,
+      "series": 2
+    },
+    {
+      "slide": 7,
+      "axisMin": 0.0,
+      "series": 2
+    }
+  ],
+  "all_required_folders_on_slide2": true,
+  "text_overflows": [],
+  "pptx_sha256": "2245bff8f6eefc2ed94da5bc60dd93d824c3c767c8a85f12f8495e255f54e265"
+}

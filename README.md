@@ -1,5 +1,10 @@
 # 택시 디지털 트윈의 수요 예측과 동적 배차
 
+## 채점자를 위한 안내
+
+- [Loop20 제출 체크리스트](docs/LOOP20_SUBMISSION_CHECKLIST.md)와 [발표 자료](docs/loop20/Taxi_Digital_Twin.pptx)를 확인하세요. 필수 7개 디렉터리 점검은 체크리스트에서 확인합니다.
+- [통합 보고서](REPORT.md) · [EDA 그림](docs/figures/eda_hour_zone.png) · [분석 노트북](notebooks/taxi_demand_analysis.ipynb) · [예측 성능 지표](docs/results/forecast_metrics.csv) · [정책 비교](docs/results/policy_comparison.csv) · [로컬 클린 클론 증거](docs/results/loop19/clean-clone-proof.json)
+
 Unity 6.3 HDRP의 3×3 도시에서 택시 호출과 승하차를 재현하고, 공개 NYC TLC 데이터로 학습한 30분 수요 예측을 빈 택시 재배치에 적용합니다. 실제 카카오모빌리티 호출 데이터는 사용하지 않습니다. 뉴욕의 택시 구역을 A1–C3에 대응시킨 교육용 시뮬레이션이며, 실제 NYC 도로를 재현한 것은 아닙니다.
 
 Python 환경을 준비한 뒤 Unity 씬 확인(모듈 1) → 입력과 피처 확인(모듈 2) → 예측 학습·평가(모듈 3) → 인센티브 계산(모듈 4) → Unity에서 정책 OFF/ON 비교 → 노트북과 보고서에서 결과 확인 순서로 진행합니다. Python만 실습한다면 Unity 설치와 에셋 복원을 건너뛸 수 있습니다.
@@ -19,7 +24,7 @@ py -3.13 -m venv .venv
 
 ### 모듈 1 화면 확인
 
-1. [Codyssey 강의 에셋 ZIP](https://download.codyssey.kr/Kakaomobility.zip)을 내려받아 저장소 루트에 `Kakaomobility.zip`으로 둡니다. Unity를 처음 열기 **전에** 원본 ZIP에서 에셋과 Unity GUID를 함께 복원합니다.
+1. 별도로 제공되는 [Codyssey 강의 에셋 ZIP](https://download.codyssey.kr/Kakaomobility.zip)을 내려받아 저장소 루트에 `Kakaomobility.zip`으로 둡니다. 이 강의 압축파일은 저장소와 별도이며, Unity를 처음 열기 **전에** 원본 ZIP에서 에셋과 Unity GUID를 함께 복원합니다.
 
    ```powershell
    .\.venv\Scripts\python.exe scripts/import_course_assets.py Kakaomobility.zip
@@ -28,7 +33,7 @@ py -3.13 -m venv .venv
 2. Unity Hub에 `module1_simulation` 폴더를 추가하고 에디터 **6000.3.27f1**로 엽니다.
 3. Project 창에서 `Assets/Scenes/TaxiDemandCity.unity`를 열고 **Play**를 누릅니다. **City overview**에서 A1–C3의 호출과 대기열을, **Follow taxi**에서 택시의 승차·하차 이동을 확인합니다. 고정 승하차 시연은 `Assets/Scenes/TaxiCity.unity`에서 볼 수 있습니다.
 
-`TaxiDemandCity`의 일반 에디터 **Play**는 아래 [루프 13 배치 재현](module1_simulation/README.md#:~:text=루프%2013)과 달리 동결된 Transformer 예측을 사용하지 않습니다. 먼저 [환경 준비](#환경-준비)에서 `requirements.txt`의 Python 패키지를 설치하세요. 일반 Play의 `auto` 모드는 저장소에 포함된 `observed_features.csv`를 입력으로 기존 온라인 예측기를 사용합니다. 동결된 Transformer 예측으로 재현하려면 링크의 배치 절차를 따르세요.
+`TaxiDemandCity`의 일반 에디터 **Play**는 동결된 Transformer 예측을 사용하지 않습니다. 먼저 [환경 준비](#환경-준비)에서 `requirements.txt`의 Python 패키지를 설치하세요. 일반 Play의 `auto` 모드는 저장소에 포함된 `observed_features.csv`를 입력으로 기존 온라인 예측기를 사용합니다. [모듈 1 안내](module1_simulation/README.md)의 **CSV·Transformer 실험** 절은 별도 실험을 구분합니다. 모듈 3의 HGB 평가는 오프라인 평가이며 Unity 동결 E1 재생과 별개입니다. 동결 E1 홀드아웃 재생에는 제공된 가중치만으로 충분하지 않고 원래 홀드아웃 중간 입력을 생성하거나 불러와야 합니다. 입력과 인계 범위는 [Loop19 인계 문서](docs/results/loop19/handoff.md)를 참고하세요.
 
 ### 모듈 1 배치 스모크 테스트
 
@@ -175,9 +180,9 @@ py -3 scripts/summarize_loop9_eta.py output/sdlc/loop9/replay
 
 ## 루프 10 재현 · Unity 주행시간 보정
 
-Fable이 설계하고 Sol이 실행을 맡았습니다. Pleum 최종 검수에서 Fable은 조건부 통과로 판정했고 Astra는 날짜별 비교가 기록으로 뒷받침된다고 확인했습니다. 두 검수 모두 차단급 구현 결함을 발견하지 않았습니다. [계획](docs/superpowers/plans/2026-11-26-loop10-unity-time-calibration.md) · [TLA+ 그래프](formal/reposition_eta/README.md) · [독립 검수](output/sdlc/loop10/fable-review.md) · [Astra 검수](output/sdlc/loop10/astra-review.md)
+Fable이 설계하고 Sol이 실행을 맡았습니다. Pleum 최종 검수에서 Fable은 조건부 통과로 판정했고 Astra는 날짜별 비교가 기록으로 뒷받침된다고 확인했습니다. 두 검수 모두 차단급 구현 결함을 발견하지 않았습니다. [계획](docs/superpowers/plans/2026-11-26-loop10-unity-time-calibration.md) · [TLA+ 그래프](formal/reposition_eta/README.md) · 독립 검수 `output/sdlc/loop10/fable-review.md` (재실행 시 생성되는 로컬 기록) · Astra 검수 `output/sdlc/loop10/astra-review.md` (재실행 시 생성되는 로컬 기록)
 
-저장소 루트에서 프로젝트의 CUDA 환경과 지정된 Unity 실행 환경을 준비합니다. Unity 실행 전 기존 외부 잠금 규약에 따라 동시 실행을 막습니다. 2025년 1월 TLC 원본 Parquet와 동결된 Loop7 카운트·체크포인트를 그대로 사용합니다. 재생 호출은 1월 30일 24건, 31일 23건이며 동결 예측은 날짜별 9,720행입니다. 코드와 설정은 수정하지 않습니다. [입력 메타데이터](output/sdlc/loop10/od/od_durations.json) · [검증 로그](output/sdlc/loop10/calibration-check.txt)
+저장소 루트에서 프로젝트의 CUDA 환경과 지정된 Unity 실행 환경을 준비합니다. Unity 실행 전 기존 외부 잠금 규약에 따라 동시 실행을 막습니다. 2025년 1월 TLC 원본 Parquet와 동결된 Loop7 카운트·체크포인트를 그대로 사용합니다. 재생 호출은 1월 30일 24건, 31일 23건이며 동결 예측은 날짜별 9,720행입니다. 코드와 설정은 수정하지 않습니다. 입력 메타데이터 `output/sdlc/loop10/od/od_durations.json` (재실행 시 생성되는 로컬 기록) · 검증 로그 `output/sdlc/loop10/calibration-check.txt` (재실행 시 생성되는 로컬 기록)
 
 PowerShell에서 각 명령이 성공한 뒤 다음 줄을 실행합니다. Unity 승객 탑승 경로 프로브를 먼저 수집하고 로컬 OD 집계와 보정을 마친 뒤 재생과 요약을 진행합니다.
 
@@ -190,11 +195,11 @@ pwsh -File scripts/run_loop10_scale.ps1 -Phase All -ScaleFile "$r/scale.json" -O
 py -3 scripts/summarize_loop10_scale.py "$r/run" --scale-file "$r/scale.json" --output-dir "$r/summary"
 ```
 
-`-ScaleFile`을 전달한 실행에만 `minutes_per_second` 값 `0.23251647577353432`를 적용합니다. Unity 씬의 기본값 `5.0`은 유지됩니다. [보정 보고서](output/sdlc/loop10/scale.json)
+`-ScaleFile`을 전달한 실행에만 `minutes_per_second` 값 `0.23251647577353432`를 적용합니다. Unity 씬의 기본값 `5.0`은 유지됩니다. 보정 보고서 `output/sdlc/loop10/scale.json` (재실행 시 생성되는 로컬 기록)
 
-1월 30일 OFF만 반복했으며 `events.csv`, `ticks.csv`, `predictions.csv`, `fleet.csv`가 원 실행과 바이트 단위로 일치했습니다. [재확인 기록](output/sdlc/loop10/review-recheck.txt)은 k 파일의 SHA-256과 평가 명령보다 앞선 UTC 최종 기록 시각, 동결 예측 선택 파일과 E1 체크포인트의 SHA-256을 담고 있습니다. 당시 작업 트리는 `dirty` 상태였으므로 기준 커밋만으로 동일 재현을 보장하지 않습니다.
+1월 30일 OFF만 반복했으며 `events.csv`, `ticks.csv`, `predictions.csv`, `fleet.csv`가 원 실행과 바이트 단위로 일치했습니다. 재확인 기록 `output/sdlc/loop10/review-recheck.txt` (재실행 시 생성되는 로컬 기록)은 k 파일의 SHA-256과 평가 명령보다 앞선 UTC 최종 기록 시각, 동결 예측 선택 파일과 E1 체크포인트의 SHA-256을 담고 있습니다. 당시 작업 트리는 `dirty` 상태였으므로 기준 커밋만으로 동일 재현을 보장하지 않습니다.
 
-보정 재생에서 재배치 105건이 시작됐고 관측된 105건 모두 30분 이내에 도착했습니다. 두 날짜를 합친 수락 후보의 최대 ETA는 21.59분이었고, 최대 실제 도착 소요시간은 1월 30일 28.271분, 31일 28.581분이었습니다. 보정한 두 날짜 모두 30분 상한으로 거절된 후보는 없었습니다. 별도로 수행한 1월 27일 기존 기본값 재생에서는 Unity ETA가 30분을 초과한 후보 46건이 거절됐으며 재배치는 시작되지 않았습니다. [휴대용 비교 데이터](docs/results/loop10_comparison.csv) · [기존 게이트 검증 로그](output/sdlc/loop10/legacy-gate-check.txt)
+보정 재생에서 재배치 105건이 시작됐고 관측된 105건 모두 30분 이내에 도착했습니다. 두 날짜를 합친 수락 후보의 최대 ETA는 21.59분이었고, 최대 실제 도착 소요시간은 1월 30일 28.271분, 31일 28.581분이었습니다. 보정한 두 날짜 모두 30분 상한으로 거절된 후보는 없었습니다. 별도로 수행한 1월 27일 기존 기본값 재생에서는 Unity ETA가 30분을 초과한 후보 46건이 거절됐으며 재배치는 시작되지 않았습니다. [휴대용 비교 데이터](docs/results/loop10_comparison.csv) · 기존 게이트 검증 로그 `output/sdlc/loop10/legacy-gate-check.txt` (재실행 시 생성되는 로컬 기록)
 
 1월 30일은 정책이, 31일은 기준선이 평균 대기시간에서 이겼습니다. 양일 모두 미픽업은 0건이었고 정책의 공차 이동 비용은 증가했습니다. [날짜별 비교 결과](docs/results/loop10_comparison.csv)
 
@@ -216,7 +221,7 @@ Unity에 직접 `-taxiLoopRemainingDemandFilter true`를 넘기는 비대화형 
 
 변형은 날짜당 한 번 실행했고 두 날짜 모두 사전등록 기준을 충족했다. 1월 30일과 31일 모두 OFF와 미승차 수가 같았고, 평균 대기는 OFF 대비 각각 0.35분과 0.54분 줄었다. 이는 재생에서 측정한 차이이며 일반적인 인과 효과를 보장하지 않는다. 공차거리는 기존 P3 대비 각각 69.75%와 71.10% 줄었으나 OFF 대비 각각 4.45%와 2.60% 늘었다. 1월 30일에는 기존 P3의 평균 대기가 변형보다 짧았다. 비교 CSV의 `day_verdict`는 해당 날짜의 변형 판정을 같은 날짜의 모든 행(OFF·P3·변형)에 반복한 값이며, 개별 실험군의 통과를 뜻하지 않는다.
 
-Editor 단위 테스트는 운영 코드의 잔여 수요 합산 함수에서 버킷·ETA 및 잔여 임계값 경계와 유휴·유입 공급의 각 1회 차감을 검사했다. 후보 폴백과 틱당 최대 한 건 출발은 실제 후보·이벤트 기록과 TLA+ 모델에서 확인했다. Fable 최종 독립 검수는 차단급 결함을 발견하지 않았으며, 명시적으로 켜는 후보와 두 날짜의 사전등록 기준 통과에 한해 결론을 지지했다. 기본값 변경이나 기본 정책 채택을 뒷받침하는 결론은 아니다. [Fable 최종 검수](output/sdlc/loop11/fable-final-review.md) · [검수 재확인](output/sdlc/loop11/review-recheck.txt) [현재 실행 보고](output/sdlc/loop11/artifact-check.txt) · [날짜별 비교](docs/results/loop11_comparison.csv) · [지표 차이](output/sdlc/loop11/metric-deltas.txt)
+Editor 단위 테스트는 운영 코드의 잔여 수요 합산 함수에서 버킷·ETA 및 잔여 임계값 경계와 유휴·유입 공급의 각 1회 차감을 검사했다. 후보 폴백과 틱당 최대 한 건 출발은 실제 후보·이벤트 기록과 TLA+ 모델에서 확인했다. Fable 최종 독립 검수는 차단급 결함을 발견하지 않았으며, 명시적으로 켜는 후보와 두 날짜의 사전등록 기준 통과에 한해 결론을 지지했다. 기본값 변경이나 기본 정책 채택을 뒷받침하는 결론은 아니다. Fable 최종 검수 `output/sdlc/loop11/fable-final-review.md` (재실행 시 생성되는 로컬 기록) · 검수 재확인 `output/sdlc/loop11/review-recheck.txt` (재실행 시 생성되는 로컬 기록) 현재 실행 보고 `output/sdlc/loop11/artifact-check.txt` (재실행 시 생성되는 로컬 기록) · [날짜별 비교](docs/results/loop11_comparison.csv) · 지표 차이 `output/sdlc/loop11/metric-deltas.txt` (재실행 시 생성되는 로컬 기록)
 
 ## 루프 12 재현 · 대표 인센티브 정책 3종
 
@@ -261,4 +266,4 @@ if ($LASTEXITCODE -ne 0) { throw 'Loop12 validation failed; verdict withheld.' }
 
 판정 기준 시각은 매일 **22:30 (`EndMinute=1350`)**이다. 전체 호출 평균 대기에는 승차 호출의 실제 대기와 미승차 호출의 `1350−요청분`을 포함한다. 각 변형은 7일 모두 `(미승차 수, 전체 호출 평균 대기)`가 같은 날 OFF 이하로 사전식 비교되고 공차거리 `PickupUnits + RepositionUnits`가 같은 날 P3/30보다 엄격히 작아야 한다. 여기에 7일 합산 서비스 `(미승차 총수, 전체 대기 합 ÷ 전체 호출 수)`도 OFF보다 사전식으로 엄격히 작아야 권고 대상이 된다. 둘 다 충족하면 P3/15를 우선하고, 하나만 충족하면 해당 정책을 권고하며, 둘 다 미충족이면 변경하지 않는다. 증거가 불완전하면 판정을 보류한다. [동결 계획 및 판정 명세](docs/superpowers/plans/2026-11-26-loop12-incentive-profiles.md) · [형식 검증](formal/incentive_profiles/README.md)
 
-2025년 2월 1~7일의 Unity 실행 28건을 검증했다. Loop11/30과 P3/15는 모두 7일 평가의 채택 기준을 충족하지 못해 기본 정책 변경을 권고하지 않는다. [일별 결과](docs/results/loop12_daily.csv) · [시간대별 결과](docs/results/loop12_cohorts.csv) · [판정 요약](output/sdlc/loop12/summary/loop12_summary.json) · [보고서](REPORT.md)
+2025년 2월 1~7일의 Unity 실행 28건을 검증했다. Loop11/30과 P3/15는 모두 7일 평가의 채택 기준을 충족하지 못해 기본 정책 변경을 권고하지 않는다. [일별 결과](docs/results/loop12_daily.csv) · [시간대별 결과](docs/results/loop12_cohorts.csv) · 판정 요약 `output/sdlc/loop12/summary/loop12_summary.json` (재실행 시 생성되는 로컬 기록) · [보고서](REPORT.md)

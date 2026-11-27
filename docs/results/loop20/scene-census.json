@@ -1,0 +1,151 @@
+{
+    "schemaVersion": 1,
+    "status": "passed_static_census",
+    "scope": "Static edit-mode evidence; active GameObjects in TaxiCity only. No runtime behavior was observed.",
+    "scene": "Assets/Scenes/TaxiCity.unity",
+    "sceneOpened": true,
+    "censusPassed": true,
+    "census": [
+        {
+            "category": "passengers",
+            "requiredNames": 5,
+            "presentNames": 5,
+            "activeMatchingObjects": 5,
+            "missingNames": [],
+            "passed": true
+        },
+        {
+            "category": "taxis",
+            "requiredNames": 3,
+            "presentNames": 3,
+            "activeMatchingObjects": 3,
+            "missingNames": [],
+            "passed": true
+        },
+        {
+            "category": "sedans",
+            "requiredNames": 5,
+            "presentNames": 5,
+            "activeMatchingObjects": 5,
+            "missingNames": [],
+            "passed": true
+        },
+        {
+            "category": "suvs",
+            "requiredNames": 5,
+            "presentNames": 5,
+            "activeMatchingObjects": 5,
+            "missingNames": [],
+            "passed": true
+        },
+        {
+            "category": "vans",
+            "requiredNames": 5,
+            "presentNames": 5,
+            "activeMatchingObjects": 5,
+            "missingNames": [],
+            "passed": true
+        },
+        {
+            "category": "pickups",
+            "requiredNames": 5,
+            "presentNames": 5,
+            "activeMatchingObjects": 5,
+            "missingNames": [],
+            "passed": true
+        },
+        {
+            "category": "autonomous vehicles",
+            "requiredNames": 1,
+            "presentNames": 1,
+            "activeMatchingObjects": 1,
+            "missingNames": [],
+            "passed": true
+        },
+        {
+            "category": "obstacles",
+            "requiredNames": 2,
+            "presentNames": 2,
+            "activeMatchingObjects": 2,
+            "missingNames": [],
+            "passed": true
+        }
+    ],
+    "grid": {
+        "mapRootName": "Codyssey 3×3 City",
+        "activeMapRoots": 1,
+        "source": "TaxiCityBuilder imports street_main_1.prefab as Codyssey 3×3 City",
+        "evidenceKind": "nine distinct existing active descendant names containing block; candidates only",
+        "labels": [
+            "Block_01",
+            "Block_02",
+            "Block_03",
+            "Block_04",
+            "Block_05",
+            "Block_06",
+            "Block_07",
+            "Block_08",
+            "Block_09"
+        ],
+        "distinctCandidateBlockNames": 9,
+        "geometryVerified": false
+    },
+    "cityDependencies": {
+        "scene": "Assets/Scenes/TaxiCity.unity",
+        "sceneExists": true,
+        "checkedSuccessfully": true
+    },
+    "demandDependencies": {
+        "scene": "Assets/Scenes/TaxiDemandCity.unity",
+        "sceneExists": true,
+        "checkedSuccessfully": true
+    },
+    "wheel": {
+        "path": "Assets/animation/carwheel_move_1.anim",
+        "assetExists": true,
+        "cityDirectDependency": false,
+        "cityReachableDependency": false,
+        "demandDirectDependency": false,
+        "demandReachableDependency": false,
+        "activeAnimatorsReferencingClip": 0,
+        "enabledAnimatorsReferencingClip": 0,
+        "activePrefabInstanceRoots": 0,
+        "runtimePlaybackObserved": false
+    },
+    "effect": {
+        "path": "Assets/effect/Kakao_MapSetting.prefab",
+        "assetExists": true,
+        "cityDirectDependency": false,
+        "cityReachableDependency": false,
+        "demandDirectDependency": false,
+        "demandReachableDependency": false,
+        "activeAnimatorsReferencingClip": 0,
+        "enabledAnimatorsReferencingClip": 0,
+        "activePrefabInstanceRoots": 0,
+        "runtimePlaybackObserved": false
+    },
+    "scooterClips": [
+        {
+            "path": "Assets/animation/kickboard_fall_1.anim",
+            "assetExists": true,
+            "cityDirectDependency": false,
+            "cityReachableDependency": false,
+            "demandDirectDependency": false,
+            "demandReachableDependency": false,
+            "activeAnimatorsReferencingClip": 0,
+            "enabledAnimatorsReferencingClip": 0,
+            "activePrefabInstanceRoots": 0,
+            "runtimePlaybackObserved": false
+        }
+    ],
+    "scooterSearchCompleted": true,
+    "scooterResultsTruncated": false,
+    "activeAnimators": 15,
+    "activeAnimatorsWithController": 15,
+    "runtimeBehaviorObserved": false,
+    "warnings": [
+        "The 3×3 map name is builder evidence, not a geometric verification; candidate names or rule labels do not establish nine physical blocks.",
+        "Dependency reachability is not proof of an instantiated effect or animation playback; controller clip references are configuration, not observed playback.",
+        "The TaxiDemandCity dependency graph is inspected without opening that scene; its runtime instances and controllers are not inspected."
+    ]
+}

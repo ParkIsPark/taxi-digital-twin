@@ -1,0 +1,25 @@
+{
+  "branch": "loop19-submission",
+  "candidate_commit": "d0d58be4443ddb429f0f5727e702c2e2d92f01b2",
+  "candidate_tree": "d5a06b602c48cc1a2843ddc87359659660358517",
+  "earlier_runtime_sandbox_commit": "4774fb82ec9803951becfe88aeb175e9397a6b12",
+  "fresh_windows_clone": "clean before and after, core.autocrlf=true on clone",
+  "immutable_inputs_sha256": {
+    "docs/results/loop19/protocol.json": "1eb984eceb9e5863c30fc63af033a6a39011dcc49e046ac09736757ac21ad2e7",
+    "docs/results/loop12_daily.csv": "7276532b04b4e548f398bf90b288f6290b4ea182b490f0240c23537b4efcd1d7",
+    "docs/results/loop19/policy-lock.json": "bfbcdf2fbedee67cc69d4d1b6ba71ada89526b22029f0916392ee97df2560bfc",
+    "data/loop19/tlc-exogenous-sample.csv": "cd275d3255aecc20243ff92087dce8b97177c83fee65b70f859e8337df6e91e7",
+    "data/loop19/tlc-exogenous-sample.csv.events-descriptive.csv": "23835d2d134b6b466787b6ba213fd4c92e32ca634fa7c19b0b62e77786999244",
+    "data/loop19/tlc-exogenous-sample.csv.manifest.json": "47119c668a4e83206a460779e7f2544578b5ac10823d93dc2bf32451ce80e321",
+    "module2_preprocessing/module2_output/observed_features.csv": "2917ccb663cac3cdcde1fba19ada6b97352ba0697dd2d8b450137f40cae04aea",
+    "module2_preprocessing/module2_output/noaa_example.csv": "4daead0c7d3b8f2a88522244b3927bd02bf9973cb833d6ff9b0f4c80ce0c1345",
+    "module2_preprocessing/module2_output/nyc_traffic_example.csv": "883e6ec1739cf1830353944a3051707e65f824130f7d2cc68c2ae51c7af062fa",
+    "module2_preprocessing/module2_output/nyc_events_example.csv": "b57768c7eb02a2ab57f26a04396731931072a833c38a374fa382c1f3ca0c916e"
+  },
+  "fresh_exogenous_outputs": "two CSVs byte-identical",
+  "fresh_calibration_lock": "byte-identical",
+  "original_index_sha256": "18712cd5eba47578b878768d3db8651ae7da51ba046c2b76a2d8738b568ef45f",
+  "original_status_preserved": true,
+  "git_diff_check": "passed with cr-at-eol for pinned source CRLF",
+  "publication": "pending"
+}

@@ -135,7 +135,7 @@ MAE와 RMSE의 단위는 모두 **건/지점/5분**이다. MAE는 절대 오차�
 
 ### OFF 대비 쌍별 결과
 
-01/27은 기존 무제한 실험의 정확 재현과 제한 적용 비교에 사용했다. 무제한 재실행의 대응 이벤트·재배치·플릿 파일은 기존 산출물과 바이트 단위로 일치했다. 01/28과 01/29는 신규 평가다. [기존 산출물과 재실행의 원시 바이트 대조 기록](output/sdlc/loop9/repro-check.txt)과 [비교 CSV](docs/results/loop9_eta_comparison.csv)를 함께 참조한다. 이벤트 바이트 일치 열은 같은 날짜·조건 실험군 안의 OFF와 ON을 비교한다. 미승차가 적은 쪽을 우선하며 같을 때만 전체 호출의 평균 관측 대기가 짧은 쪽을 우선한다. 각 호출의 대기는 로그에 기록된 전체 정밀도의 예정 시각 `request_minute`부터 승차 이벤트 시각까지이며, 미승차면 1350분에서 자른다. 요청 이벤트의 `event_minute`는 시뮬레이션 프레임 시각으로, 대기 시작점이 아니다. [재확인 기록](output/sdlc/loop9/review-recheck.txt)은 두 시작점으로 다시 계산해 대기값 차이가 시각 기준에서 비롯됐으며 표는 예정 시각 기준임을 확인했다.
+01/27은 기존 무제한 실험의 정확 재현과 제한 적용 비교에 사용했다. 무제한 재실행의 대응 이벤트·재배치·플릿 파일은 기존 산출물과 바이트 단위로 일치했다. 01/28과 01/29는 신규 평가다. 기존 산출물과 재실행의 원시 바이트 대조 기록 `output/sdlc/loop9/repro-check.txt` (재실행 시 생성되는 로컬 기록)과 [비교 CSV](docs/results/loop9_eta_comparison.csv)를 함께 참조한다. 이벤트 바이트 일치 열은 같은 날짜·조건 실험군 안의 OFF와 ON을 비교한다. 미승차가 적은 쪽을 우선하며 같을 때만 전체 호출의 평균 관측 대기가 짧은 쪽을 우선한다. 각 호출의 대기는 로그에 기록된 전체 정밀도의 예정 시각 `request_minute`부터 승차 이벤트 시각까지이며, 미승차면 1350분에서 자른다. 요청 이벤트의 `event_minute`는 시뮬레이션 프레임 시각으로, 대기 시작점이 아니다. 재확인 기록 `output/sdlc/loop9/review-recheck.txt` (재실행 시 생성되는 로컬 기록)은 두 시작점으로 다시 계산해 대기값 차이가 시각 기준에서 비롯됐으며 표는 예정 시각 기준임을 확인했다.
 
 | 날짜·조건 | 요청 | 미승차 OFF → ON | 종료 시 평균 대기(분) OFF → ON | 이벤트 바이트 일치 | 시작 / 거절 / 도착 / 30분 초과 / 종료 시 이동 중 |
 |---|---:|---:|---:|:---:|---:|
@@ -165,21 +165,21 @@ MAE와 RMSE의 단위는 모두 **건/지점/5분**이다. MAE는 절대 오차�
 pwsh -File scripts/run_loop9_eta.ps1 -OutputRoot output/sdlc/loop9/replay
 ```
 
-[Fable 독립 검토](output/sdlc/loop9/fable-review.md) · [Astra 독립 검토](output/sdlc/loop9/astra-review.md) · [검토 재확인 기록](output/sdlc/loop9/review-recheck.txt)
+Fable 독립 검토 `output/sdlc/loop9/fable-review.md` (재실행 시 생성되는 로컬 기록) · Astra 독립 검토 `output/sdlc/loop9/astra-review.md` (재실행 시 생성되는 로컬 기록) · 검토 재확인 기록 `output/sdlc/loop9/review-recheck.txt` (재실행 시 생성되는 로컬 기록)
 
 ## 7. 루프 10 · 주행시간 보정과 정책 비교
 
-Fable이 설계하고 Sol이 실행했다. Pleum 최종 검수에서 Fable은 조건부 통과로 판정했고 Astra는 날짜별 비교가 기록으로 뒷받침된다고 확인했다. 두 검수 모두 차단급 구현 결함을 발견하지 않았다. [계획](docs/superpowers/plans/2026-11-26-loop10-unity-time-calibration.md) · [독립 검수](output/sdlc/loop10/fable-review.md) · [Astra 검수](output/sdlc/loop10/astra-review.md) · [README](README.md)
+Fable이 설계하고 Sol이 실행했다. Pleum 최종 검수에서 Fable은 조건부 통과로 판정했고 Astra는 날짜별 비교가 기록으로 뒷받침된다고 확인했다. 두 검수 모두 차단급 구현 결함을 발견하지 않았다. [계획](docs/superpowers/plans/2026-11-26-loop10-unity-time-calibration.md) · 독립 검수 `output/sdlc/loop10/fable-review.md` (재실행 시 생성되는 로컬 기록) · Astra 검수 `output/sdlc/loop10/astra-review.md` (재실행 시 생성되는 로컬 기록) · [README](README.md)
 
 ### 주행시간 환산
 
-기본 시계는 Unity 1초당 5분으로 유지했다. 명시적으로 선택한 실험에만 Unity 1초당 0.23251647577353432분을 적용했다. 차량 속도, 도로 형상, 기본 설정은 그대로 두었다. 교통이 없는 Unity 승객 탑승 경로를 결정적으로 두 번 실행해 재현성을 확인했다. 경로 측정 CSV는 방향별 출발·도착 허브와 반복 측정 시간을 기록하며, 72개 방향쌍에 3회씩 총 216행이다. 보정표 CSV는 기간별·일별 OD 건수와 주행시간 중앙값을, 환산 JSON은 적용 계수와 분할별 오차를 남긴다. [경로 측정 CSV](output/sdlc/loop10/experiment/probe_routes.csv) · [재현 점검](output/sdlc/loop10/calibration-check.txt) · [OD 보정표](output/sdlc/loop10/od/od_durations.csv) · [일별 OD 보정표](output/sdlc/loop10/od/od_durations_daily.csv) · [환산 JSON](output/sdlc/loop10/scale.json)
+기본 시계는 Unity 1초당 5분으로 유지했다. 명시적으로 선택한 실험에만 Unity 1초당 0.23251647577353432분을 적용했다. 차량 속도, 도로 형상, 기본 설정은 그대로 두었다. 교통이 없는 Unity 승객 탑승 경로를 결정적으로 두 번 실행해 재현성을 확인했다. 경로 측정 CSV는 방향별 출발·도착 허브와 반복 측정 시간을 기록하며, 72개 방향쌍에 3회씩 총 216행이다. 보정표 CSV는 기간별·일별 OD 건수와 주행시간 중앙값을, 환산 JSON은 적용 계수와 분할별 오차를 남긴다. 경로 측정 CSV `output/sdlc/loop10/experiment/probe_routes.csv` (재실행 시 생성되는 로컬 기록) · 재현 점검 `output/sdlc/loop10/calibration-check.txt` (재실행 시 생성되는 로컬 기록) · OD 보정표 `output/sdlc/loop10/od/od_durations.csv` (재실행 시 생성되는 로컬 기록) · 일별 OD 보정표 `output/sdlc/loop10/od/od_durations_daily.csv` (재실행 시 생성되는 로컬 기록) · 환산 JSON `output/sdlc/loop10/scale.json` (재실행 시 생성되는 로컬 기록)
 
-TLC의 실제 승차부터 하차까지 걸린 시간에는 실제 교통이 포함된다. 이 시간을 방향성 허브 OD별로 묶어 Unity의 무교통 승객 탑승 경로 시간과 비교하는 대리지표로 사용했다. 집계에 남은 운행은 175,101건이며, 2025년 1월 1–19일 적합 구간과 1월 20–26일 날짜 점검 구간에서 각각 OD당 30건 이상을 요구했다. 날짜 점검의 72개 OD에서 각 OD의 시간 중앙값 간 절대오차를 구한 뒤 다시 중앙값을 취하면 317.03분에서 4.81분으로 줄었다. 별도 OD 점검은 18개 방향쌍을 제외한 54개로 0.24613708267513887분/Unity초를 다시 적합해 제외한 쌍에서 평가했다. 이 수치는 개별 운행 오차나 실제 도로에서의 검증 결과가 아니다. 지리 차이는 남으며, Unity 교통을 켜면 지연이 중복 반영될 수 있다. [TLC 집계 조건](output/sdlc/loop10/od/od_durations.json) · [분할별 보정 결과](output/sdlc/loop10/scale.json)
+TLC의 실제 승차부터 하차까지 걸린 시간에는 실제 교통이 포함된다. 이 시간을 방향성 허브 OD별로 묶어 Unity의 무교통 승객 탑승 경로 시간과 비교하는 대리지표로 사용했다. 집계에 남은 운행은 175,101건이며, 2025년 1월 1–19일 적합 구간과 1월 20–26일 날짜 점검 구간에서 각각 OD당 30건 이상을 요구했다. 날짜 점검의 72개 OD에서 각 OD의 시간 중앙값 간 절대오차를 구한 뒤 다시 중앙값을 취하면 317.03분에서 4.81분으로 줄었다. 별도 OD 점검은 18개 방향쌍을 제외한 54개로 0.24613708267513887분/Unity초를 다시 적합해 제외한 쌍에서 평가했다. 이 수치는 개별 운행 오차나 실제 도로에서의 검증 결과가 아니다. 지리 차이는 남으며, Unity 교통을 켜면 지연이 중복 반영될 수 있다. TLC 집계 조건 `output/sdlc/loop10/od/od_durations.json` (재실행 시 생성되는 로컬 기록) · 분할별 보정 결과 `output/sdlc/loop10/scale.json` (재실행 시 생성되는 로컬 기록)
 
 ### 같은 날짜 입력을 사용한 정책 비교
 
-1월 30일과 31일 각각 기준 프리셋 0과 정책 프리셋 3에 같은 날의 호출과 고정 E1 예측 9,720행을 동일하게 공급했다. 두 실행 모두 보정 시계를 사용했다. 1월 30일 OFF만 반복했으며 `events.csv`, `ticks.csv`, `predictions.csv`, `fleet.csv`가 원 실행과 바이트 단위로 일치했다. [재확인 기록](output/sdlc/loop10/review-recheck.txt)에 따르면 k를 담은 파일의 SHA-256은 `3fdf219b017575f13b49bc9db4fd91620bdcefbdffb761096cab5236c5882f79`이며 최종 기록 시각은 `2026-11-26T12:44:43.951894+00:00`으로 네 평가 명령(`2026-11-26T12:46:13.657465+00:00`~`2026-11-26T12:49:13.790827+00:00`)보다 앞선다. 같은 기록에 동결 예측 선택 파일과 E1 체크포인트(시드 1907·1908·1909)의 SHA-256도 남겼다. 당시 작업 트리는 `dirty` 상태였으므로 기준 커밋만으로 동일 재현을 보장하지 않는다. 목표 순위는 미픽업 호출 수 최소화가 첫째이고, 동률이면 전체 호출 평균 대기 최소화가 둘째다. 대기는 예약 호출 시점부터 관측 픽업까지이며, 미픽업 호출은 관측 종료까지로 계산한다. 공차 주행량은 승객 없이 이동한 거리의 합으로, 단위는 Unity 거리 단위다. 공차 주행량과 배율은 비용 부담을 살피는 지표이며 순위에는 넣지 않았다. [입력 점검](output/sdlc/loop10/calibration-check.txt) · [짝지은 비교 CSV](docs/results/loop10_comparison.csv)
+1월 30일과 31일 각각 기준 프리셋 0과 정책 프리셋 3에 같은 날의 호출과 고정 E1 예측 9,720행을 동일하게 공급했다. 두 실행 모두 보정 시계를 사용했다. 1월 30일 OFF만 반복했으며 `events.csv`, `ticks.csv`, `predictions.csv`, `fleet.csv`가 원 실행과 바이트 단위로 일치했다. 재확인 기록 `output/sdlc/loop10/review-recheck.txt` (재실행 시 생성되는 로컬 기록)에 따르면 k를 담은 파일의 SHA-256은 `3fdf219b017575f13b49bc9db4fd91620bdcefbdffb761096cab5236c5882f79`이며 최종 기록 시각은 `2026-11-26T12:44:43.951894+00:00`으로 네 평가 명령(`2026-11-26T12:46:13.657465+00:00`~`2026-11-26T12:49:13.790827+00:00`)보다 앞선다. 같은 기록에 동결 예측 선택 파일과 E1 체크포인트(시드 1907·1908·1909)의 SHA-256도 남겼다. 당시 작업 트리는 `dirty` 상태였으므로 기준 커밋만으로 동일 재현을 보장하지 않는다. 목표 순위는 미픽업 호출 수 최소화가 첫째이고, 동률이면 전체 호출 평균 대기 최소화가 둘째다. 대기는 예약 호출 시점부터 관측 픽업까지이며, 미픽업 호출은 관측 종료까지로 계산한다. 공차 주행량은 승객 없이 이동한 거리의 합으로, 단위는 Unity 거리 단위다. 공차 주행량과 배율은 비용 부담을 살피는 지표이며 순위에는 넣지 않았다. 입력 점검 `output/sdlc/loop10/calibration-check.txt` (재실행 시 생성되는 로컬 기록) · [짝지은 비교 CSV](docs/results/loop10_comparison.csv)
 
 | 날짜 | 호출 수 | 미픽업 기준 → 정책 | 전체 호출 평균 대기 기준 → 정책 (분) | 대기 차이 정책−기준 (분) | 공차 주행량 기준 → 정책 (Unity 단위) | 공차 배율 정책/기준 | 목표 순위 우세 |
 |---|---:|---:|---:|---:|---:|---:|---|
@@ -190,17 +190,17 @@ TLC의 실제 승차부터 하차까지 걸린 시간에는 실제 교통이 포
 
 ### 30분 제한과 재실행
 
-보정 시계의 정책 실행에서 재배치 105건이 시작됐고 모두 30분 이내에 도착했다. 두 날짜를 합친 수락 후보의 최대 ETA는 21.59분이었다. 최대 실제 도착 소요시간은 1월 30일 28.271분, 31일 28.581분이었다. 첫 표본은 ETA 12.905분, 실제 소요시간 13.482분이었다. 보정한 두 날짜 모두 30분 상한으로 거절된 후보가 없었으므로 보정 시계에서의 거절 동작은 관측하지 못했다. 별도로 1월 27일에 기존 5분/Unity초로 Unity를 재실행했을 때 ETA가 30분을 넘은 후보 46건이 실제로 거절됐고 재배치는 시작되지 않았다. 이 재실행의 `events.csv`, `reposition.csv`, `fleet.csv`, `eta_candidates.csv`, `eta_settings.csv`는 루프 9와 바이트 단위로 일치했다. [재배치 경로 추적](output/sdlc/loop10/experiment/probe_routes.csv) · [짝지은 비교 CSV](docs/results/loop10_comparison.csv) · [기존 시계 거절 추적](output/sdlc/loop10/legacy-gate-check.txt)
+보정 시계의 정책 실행에서 재배치 105건이 시작됐고 모두 30분 이내에 도착했다. 두 날짜를 합친 수락 후보의 최대 ETA는 21.59분이었다. 최대 실제 도착 소요시간은 1월 30일 28.271분, 31일 28.581분이었다. 첫 표본은 ETA 12.905분, 실제 소요시간 13.482분이었다. 보정한 두 날짜 모두 30분 상한으로 거절된 후보가 없었으므로 보정 시계에서의 거절 동작은 관측하지 못했다. 별도로 1월 27일에 기존 5분/Unity초로 Unity를 재실행했을 때 ETA가 30분을 넘은 후보 46건이 실제로 거절됐고 재배치는 시작되지 않았다. 이 재실행의 `events.csv`, `reposition.csv`, `fleet.csv`, `eta_candidates.csv`, `eta_settings.csv`는 루프 9와 바이트 단위로 일치했다. 재배치 경로 추적 `output/sdlc/loop10/experiment/probe_routes.csv` (재실행 시 생성되는 로컬 기록) · [짝지은 비교 CSV](docs/results/loop10_comparison.csv) · 기존 시계 거절 추적 `output/sdlc/loop10/legacy-gate-check.txt` (재실행 시 생성되는 로컬 기록)
 
-TLA+ 재실행에서 `Normal`과 `Boundary30`은 각각 고유 상태 3,001개와 4개를 오류 없이 탐색했고, `NoGate`는 한 번의 전이로 예산 불변식을 위반했다. 차트는 바이트 단위로 동일했다. 이 결과는 추상 모델의 검증이며 Unity의 30분 경계 실측을 대신하지 않는다. [TLA+ 그래프](formal/reposition_eta/README.md) · [pstack](output/sdlc/loop10/formal-statechart/) · [전체 TLC 로그](output/sdlc/loop10/formal-statechart/)
+TLA+ 재실행에서 `Normal`과 `Boundary30`은 각각 고유 상태 3,001개와 4개를 오류 없이 탐색했고, `NoGate`는 한 번의 전이로 예산 불변식을 위반했다. 차트는 바이트 단위로 동일했다. 이 결과는 추상 모델의 검증이며 Unity의 30분 경계 실측을 대신하지 않는다. [TLA+ 그래프](formal/reposition_eta/README.md) · pstack `output/sdlc/loop10/formal-statechart/` (재실행 시 생성되는 로컬 기록) · 전체 TLC 로그 `output/sdlc/loop10/formal-statechart/` (재실행 시 생성되는 로컬 기록)
 
 ## 8. 루프 11 · 도착 후 잔여 수요
 
 루프 10의 P3는 1월 30일 57건, 31일 48건으로 총 105건의 재배치를 시작했다. OFF 대비 공차거리는 각각 3.45배와 3.55배였고, 평균 대기는 첫날 1.91분 줄고 둘째 날 2.16분 늘었다. 30분 수요 합계에 도착 전에 소진될 수요가 섞여 불필요한 이동을 유발했을 가능성이 있다. 이는 검증할 기전이지 관측된 차이의 확정 원인은 아니다. [루프 10 비교](docs/results/loop10_comparison.csv) · [사전등록 계획](docs/superpowers/plans/2026-11-26-loop11-remaining-demand.md)
 
-Fable과 Astra는 독립적으로 설계안을 검토한 뒤 의견을 교환했다. Carbon이 제안한 후보별 검사와 기록, 탈락 시 다음 후보 검사, 고정 임계값을 반영했다. 버킷 내부의 수요 발생률을 가정하지 않도록 버킷 시작 시각이 ETA와 같거나 그 이후인 온전한 5분 구간만 합산하고, 걸친 구간의 안분은 미뤘다. 고정 P3의 ETA 상한 30분과 임계값 0.08은 유지했다. 기존 검사와 목적지·택시 순서를 바꾸지 않고, ETA를 통과한 후보의 잔여 수요에서 목적지 유휴 차량과 유입 예정 차량을 틱 스냅샷 기준으로 각각 한 번 차감했다. 잔여값이 0.08 이상인 첫 후보만 시작하며, 탈락하면 같은 목적지의 다음 택시를, 그 목적지의 후보가 모두 탈락하면 다음 목적지를 검사했다. [Fable 설계 검토](output/sdlc/loop11/cross-fable.md) · [Astra 설계 검토](output/sdlc/loop11/cross-astra.md) · [Carbon 제안](output/sdlc/loop11/carbon-ideas.md) · [사전등록 계획](docs/superpowers/plans/2026-11-26-loop11-remaining-demand.md)
+Fable과 Astra는 독립적으로 설계안을 검토한 뒤 의견을 교환했다. Carbon이 제안한 후보별 검사와 기록, 탈락 시 다음 후보 검사, 고정 임계값을 반영했다. 버킷 내부의 수요 발생률을 가정하지 않도록 버킷 시작 시각이 ETA와 같거나 그 이후인 온전한 5분 구간만 합산하고, 걸친 구간의 안분은 미뤘다. 고정 P3의 ETA 상한 30분과 임계값 0.08은 유지했다. 기존 검사와 목적지·택시 순서를 바꾸지 않고, ETA를 통과한 후보의 잔여 수요에서 목적지 유휴 차량과 유입 예정 차량을 틱 스냅샷 기준으로 각각 한 번 차감했다. 잔여값이 0.08 이상인 첫 후보만 시작하며, 탈락하면 같은 목적지의 다음 택시를, 그 목적지의 후보가 모두 탈락하면 다음 목적지를 검사했다. Fable 설계 검토 `output/sdlc/loop11/cross-fable.md` (재실행 시 생성되는 로컬 기록) · Astra 설계 검토 `output/sdlc/loop11/cross-astra.md` (재실행 시 생성되는 로컬 기록) · Carbon 제안 `output/sdlc/loop11/carbon-ideas.md` (재실행 시 생성되는 로컬 기록) · [사전등록 계획](docs/superpowers/plans/2026-11-26-loop11-remaining-demand.md)
 
-동일 신규 빌드로 날짜별 OFF와 P3 대조군 네 개를 새로 실행했다. 네 대조군 모두 일곱 종류의 CSV에서 루프 10 결과를 바이트 단위로 재현했다. 변형도 재생성하지 않은 동일한 루프 10 원본 동결 입력을 사용했고 입력 SHA256 일치를 확인했다. [실제 재현 확인](output/sdlc/loop11/artifact-check.txt) · [비교 결과 CSV](docs/results/loop11_comparison.csv)
+동일 신규 빌드로 날짜별 OFF와 P3 대조군 네 개를 새로 실행했다. 네 대조군 모두 일곱 종류의 CSV에서 루프 10 결과를 바이트 단위로 재현했다. 변형도 재생성하지 않은 동일한 루프 10 원본 동결 입력을 사용했고 입력 SHA256 일치를 확인했다. 실제 재현 확인 `output/sdlc/loop11/artifact-check.txt` (재실행 시 생성되는 로컬 기록) · [비교 결과 CSV](docs/results/loop11_comparison.csv)
 
 | 날짜 | 정책 | 미승차 | 평균 대기(분) | 공차거리(원본 단위, 약) | 재배치 시작 |
 |---|---|---:|---:|---:|---:|
@@ -211,7 +211,7 @@ Fable과 Astra는 독립적으로 설계안을 검토한 뒤 의견을 교환했
 | 2025-01-31 | P3 | 0 | 15.825435 | 38,037 | 48 |
 | 2025-01-31 | 잔여 수요 | 0 | 13.120478 | 10,992 | 1 |
 
-변형의 OFF 대비 평균 대기 차이는 날짜순으로 −0.349458분과 −0.541522분이었다. 1월 30일에는 기존 P3의 평균 대기 13.28분이 변형의 14.84분보다 짧았다. 변형의 공차거리 변화율은 P3 대비 −69.74988%와 −71.10158%였으며, OFF 대비로는 여전히 +4.45323%와 +2.59742%였다. 변형에서 시작한 5건과 1건은 모두 완료됐고, 여섯 건의 실제 이동시간 최댓값은 7.658분이었다. 두 날짜 모두 미승차 우선 및 동률 시 평균 대기로 비교한 OFF 대비 비악화 조건과 P3 대비 공차거리 감소 조건을 충족해 사전등록된 일별 기준을 통과했다. 이 판정은 날짜당 한 번 실행한 변형의 두 재생에 한정된다. OFF 대비 대기 감소는 이 재생에서 측정한 차이이며 일반적인 인과 효과를 보장하지 않는다. 비교 CSV의 `day_verdict`는 해당 날짜의 변형 판정을 같은 날짜의 모든 행(OFF·P3·변형)에 반복한 값이며, 개별 실험군의 통과를 뜻하지 않는다. Fable 최종 독립 검수는 차단급 결함을 발견하지 않았으며, 명시적으로 켜는 후보와 두 날짜의 사전등록 기준 통과에 한해 결론을 지지했다. 기본값 변경이나 기본 정책 채택을 뒷받침하는 결론은 아니다. [Fable 최종 검수](output/sdlc/loop11/fable-final-review.md) · [검수 재확인](output/sdlc/loop11/review-recheck.txt) [비교 결과 CSV](docs/results/loop11_comparison.csv) · [지표 차이와 실제 이동시간](output/sdlc/loop11/metric-deltas.txt) · [사전등록 판정 기준](docs/superpowers/plans/2026-11-26-loop11-remaining-demand.md)
+변형의 OFF 대비 평균 대기 차이는 날짜순으로 −0.349458분과 −0.541522분이었다. 1월 30일에는 기존 P3의 평균 대기 13.28분이 변형의 14.84분보다 짧았다. 변형의 공차거리 변화율은 P3 대비 −69.74988%와 −71.10158%였으며, OFF 대비로는 여전히 +4.45323%와 +2.59742%였다. 변형에서 시작한 5건과 1건은 모두 완료됐고, 여섯 건의 실제 이동시간 최댓값은 7.658분이었다. 두 날짜 모두 미승차 우선 및 동률 시 평균 대기로 비교한 OFF 대비 비악화 조건과 P3 대비 공차거리 감소 조건을 충족해 사전등록된 일별 기준을 통과했다. 이 판정은 날짜당 한 번 실행한 변형의 두 재생에 한정된다. OFF 대비 대기 감소는 이 재생에서 측정한 차이이며 일반적인 인과 효과를 보장하지 않는다. 비교 CSV의 `day_verdict`는 해당 날짜의 변형 판정을 같은 날짜의 모든 행(OFF·P3·변형)에 반복한 값이며, 개별 실험군의 통과를 뜻하지 않는다. Fable 최종 독립 검수는 차단급 결함을 발견하지 않았으며, 명시적으로 켜는 후보와 두 날짜의 사전등록 기준 통과에 한해 결론을 지지했다. 기본값 변경이나 기본 정책 채택을 뒷받침하는 결론은 아니다. Fable 최종 검수 `output/sdlc/loop11/fable-final-review.md` (재실행 시 생성되는 로컬 기록) · 검수 재확인 `output/sdlc/loop11/review-recheck.txt` (재실행 시 생성되는 로컬 기록) [비교 결과 CSV](docs/results/loop11_comparison.csv) · 지표 차이와 실제 이동시간 `output/sdlc/loop11/metric-deltas.txt` (재실행 시 생성되는 로컬 기록) · [사전등록 판정 기준](docs/superpowers/plans/2026-11-26-loop11-remaining-demand.md)
 
 잔여 기준에서 탈락한 후보 검사 건수는 날짜순으로 856건과 538건이었다. 여러 틱에서 같은 경로를 다시 검사할 수 있으므로 고유 경로 수가 아니다. 앞선 후보가 탈락한 뒤 후속 후보를 선택한 폴백은 날짜별 한 틱에서 관측됐다. 실제 로그에서 425분의 A1→C1은 ETA 12.905분과 잔여값 0.04563으로 탈락했고, 445분의 C3→C2는 ETA 3.883분과 잔여값 0.08343으로 통과했다. [후보 로그 검증 코드](scripts/summarize_loop11_remaining.py) · [기록 및 검증 계획](docs/superpowers/plans/2026-11-26-loop11-remaining-demand.md)
 
@@ -221,7 +221,7 @@ Fable과 Astra는 독립적으로 설계안을 검토한 뒤 의견을 교환했
 
 [NYC TLC 공식 FHVHV 운행 기록](https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page)의 신규 평가일인 2025년 2월 1~7일에 실제 Unity 실행 28건을 수행했다. 주말 2일과 평일 5일에 각각 네 군을 실행했고, 군마다 동일한 155개 호출을 재생했다. 같은 날짜의 호출 일정·예측·관측과 스케일 `0.23251647577353432`를 네 군에 동일하게 적용했으며, 동결 E1과 동일한 차량 3대를 유지했다.
 
-OFF는 재배치 없는 대조군이다. 대표 정책은 잔여 필터를 끈 P3/30(ETA 상한 30분), 도착 후 잔여 수요가 `0.08` 이상일 때만 허용하는 Loop11/30(ETA 상한 30분), 잔여 필터를 끈 P3/15(ETA 상한 15분)다. 15분 상한은 결과를 보기 전에 30분 예측창의 2분의 1로 고정했다. P3/30을 공통 기준으로 ETA 상한 단축 효과와 잔여 필터 효과를 따로 비교했다. 모든 실행의 실제 ETA 상한 설정은 런타임 `eta_settings.csv`에서 확인했으며, 관측 결과를 바탕으로 추가 튜닝하지 않았다. [실행 설정 검증 요약](output/sdlc/loop12/artifact-check.txt)
+OFF는 재배치 없는 대조군이다. 대표 정책은 잔여 필터를 끈 P3/30(ETA 상한 30분), 도착 후 잔여 수요가 `0.08` 이상일 때만 허용하는 Loop11/30(ETA 상한 30분), 잔여 필터를 끈 P3/15(ETA 상한 15분)다. 15분 상한은 결과를 보기 전에 30분 예측창의 2분의 1로 고정했다. P3/30을 공통 기준으로 ETA 상한 단축 효과와 잔여 필터 효과를 따로 비교했다. 모든 실행의 실제 ETA 상한 설정은 런타임 `eta_settings.csv`에서 확인했으며, 관측 결과를 바탕으로 추가 튜닝하지 않았다. 실행 설정 검증 요약 `output/sdlc/loop12/artifact-check.txt` (재실행 시 생성되는 로컬 기록)
 
 종료 기준은 **22:30**(`EndMinute=1350`)이다. 풀링 평균 대기는 승차 호출의 실제 대기와 미승차 호출의 종료 시각까지의 대기를 합산해 전체 호출 수로 나눈 값이다. 공차거리는 픽업 접근과 재배치 거리의 합이며, 표의 단위는 시뮬레이션 거리 단위로 달러가 아니다.
 
@@ -245,11 +245,13 @@ Loop11/30은 주말 이틀 각각 재배치 출발이 0건이었고 주말 평�
 
 사전등록 일별 게이트는 미승차 수를 먼저, 동률이면 전체 호출 평균 대기를 비교해 당일 OFF보다 나쁘지 않고, 공차거리는 당일 P3/30보다 엄격히 작을 것을 요구했다. 채택에는 7일 모두 통과하고 같은 순서로 비교한 풀링 서비스가 OFF보다 엄격히 좋아야 했다. 두 변형 모두 일별 조건과 풀링 조건을 충족하지 못해 채택하지 않았다. 기본값은 유지하고 대표 정책 세 프로필은 재사용 가능한 상태로 보존한다. 판정 범위는 이 7일과 차량 3대, 동결 스케일에 한정한다.
 
-재현 근거는 [원본 SHA-256 동결 목록](output/sdlc/loop12/freeze.json), [이식 가능한 일별 CSV](docs/results/loop12_daily.csv), [코호트·차이 집계](output/sdlc/loop12/metric-deltas.txt), [검증 요약](output/sdlc/loop12/artifact-check.txt)에 있다. 요약에는 원시 케이스 28건과 코호트 84행, 동결 입력 및 소스 확인이 기록돼 있다. TLA+ 정상 모델은 144개 상태를 검증했고, 단축 상한 가드를 변경한 `NoShortCap` 변이 모델은 한 번의 전이로 `ShortCapSafety`를 위반했다. 이 결과는 추상 모델에 한정되며 Unity 구현과의 동등성을 증명하지 않는다. [형식 검증 모델과 결과](formal/incentive_profiles/README.md)
+재현 근거는 원본 SHA-256 동결 목록 `output/sdlc/loop12/freeze.json` (재실행 시 생성되는 로컬 기록), [이식 가능한 일별 CSV](docs/results/loop12_daily.csv), 코호트·차이 집계 `output/sdlc/loop12/metric-deltas.txt` (재실행 시 생성되는 로컬 기록), 검증 요약 `output/sdlc/loop12/artifact-check.txt` (재실행 시 생성되는 로컬 기록)에 있다. 요약에는 원시 케이스 28건과 코호트 84행, 동결 입력 및 소스 확인이 기록돼 있다. TLA+ 정상 모델은 144개 상태를 검증했고, 단축 상한 가드를 변경한 `NoShortCap` 변이 모델은 한 번의 전이로 `ShortCapSafety`를 위반했다. 이 결과는 추상 모델에 한정되며 Unity 구현과의 동등성을 증명하지 않는다. [형식 검증 모델과 결과](formal/incentive_profiles/README.md)
 
-Fable 최종 독립 검토는 제공된 증거 범위에서 차단급 결함을 발견하지 않았으며, 채택 권고가 `none`(채택 없음)이라는 결론을 조건부로 지지했다. 이 판정은 단일 시드 1907, 동일 차량 3대, 평가일 7일에 한정되며 다른 조건에서의 정책 효과로 일반화하지 않는다. [Fable 최종 독립 검토](output/sdlc/loop12/fable-final-review.md) · [검증 기록](docs/VERIFICATION_LOG.md)
+Fable 최종 독립 검토는 제공된 증거 범위에서 차단급 결함을 발견하지 않았으며, 채택 권고가 `none`(채택 없음)이라는 결론을 조건부로 지지했다. 이 판정은 단일 시드 1907, 동일 차량 3대, 평가일 7일에 한정되며 다른 조건에서의 정책 효과로 일반화하지 않는다. Fable 최종 독립 검토 `output/sdlc/loop12/fable-final-review.md` (재실행 시 생성되는 로컬 기록) · [검증 기록](docs/VERIFICATION_LOG.md)
 
 ## 10. 루프 19 · 고정 정책 홀드아웃과 별도 평가
+
+로컬 검증의 커밋·복원·실행 범위는 [클린 클론 증거 원본](docs/results/loop19/clean-clone-proof.json)을 참고한다. 이 기록은 원격 게시를 뜻하지 않는다.
 
 보정 단계에서는 OFF가 우세했으나, 사전 고정한 활성 후보 Loop11/30은 아래 홀드아웃에서 사전등록된 일별 비악화, 풀링 서비스 개선과 비용 가드를 충족해 해당 범위에서 수락됐다. 대기는 예정 호출부터 승차 또는 종료까지의 경과 시간이며, 거리는 시뮬레이션 단위다. [정책 요약과 입력 해시](docs/results/loop19/loop19_policy_summary.json) · [프로토콜](docs/results/loop19/protocol.json)
 
